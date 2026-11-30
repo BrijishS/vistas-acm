@@ -8,6 +8,8 @@ import DomainsSection from "@/components/sections/DomainsSection";
 import EventsSection from "@/components/sections/EventsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import TeamSection from "@/components/sections/TeamSection";
+import LegacySection from "@/components/sections/LegacySection";
+import MembershipSection from "@/components/sections/MembershipSection";
 import SocialSection from "@/components/sections/SocialSection";
 
 const NeuralIntro = dynamic(() => import("@/components/intro/NeuralIntro"), { ssr: false });
@@ -25,6 +27,8 @@ export default function HomePage() {
         <EventsSection />
         <ProjectsSection />
         <TeamSection />
+        <LegacySection />
+        <MembershipSection />
         <SocialSection />
       </div>
     </>
