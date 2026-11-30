@@ -1,0 +1,161 @@
+"use client";
+
+import Link from "next/link";
+import { chapterInfo } from "@/data/chapter";
+import NeuralBg from "@/components/ui/NeuralBg";
+import { FadeUp } from "@/components/ui/Animated";
+
+export default function AboutPage() {
+  return (
+    <div className="bg-[#020817] text-[#f2f7ff] min-h-screen">
+      {/* Hero */}
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        <NeuralBg opacity={0.3} />
+        <div className="absolute inset-0 grid-bg pointer-events-none opacity-50" aria-hidden />
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
+          <FadeUp>
+            <p className="font-mono text-[10px] text-[#19a8ff] uppercase tracking-[0.5em] mb-6">VISTAS ACM / About</p>
+          </FadeUp>
+          <FadeUp delay={0.1}>
+            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
+              Curiosity<br /><span className="gradient-blue">makes.</span>
+            </h1>
+          </FadeUp>
+          <FadeUp delay={0.2}>
+            <p className="font-body text-xl text-[#9aacc4] max-w-2xl leading-relaxed">
+              A student community where computing is explored through shared learning, ambitious ideas, and hands-on making.
+            </p>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Stats bar */}
+      <section className="bg-[#040d1e] border-y border-[rgba(150,200,255,0.06)] py-10">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-3 gap-6">
+          {[
+            { value: "10", label: "Team Members" },
+            { value: "5", label: "Computing Domains" },
+            { value: "∞", label: "Ideas to Explore" },
+          ].map((s, i) => (
+            <FadeUp key={s.label} delay={i * 0.1}>
+              <div className="text-center">
+                <p className="font-display font-black text-5xl gradient-blue">{s.value}</p>
+                <p className="font-mono text-[10px] text-[#6b8aaa] uppercase tracking-widest mt-2">{s.label}</p>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+      </section>
+
+      {/* Learn / Make */}
+      <section className="py-24 bg-[#020817]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+            <div>
+              <FadeUp>
+                <h2 className="font-display font-black text-[clamp(2rem,5vw,3.5rem)] leading-[0.95] tracking-tight text-white mb-6">
+                  Learn it.<br /><span className="gradient-blue">Make it real.</span>
+                </h2>
+              </FadeUp>
+              <FadeUp delay={0.1}>
+                <p className="font-body text-[#9aacc4] text-lg leading-relaxed mb-8">
+                  VISTAS ACM is a place to connect with people who enjoy asking questions and building useful things. We make room for learning at every level and for ideas to grow through collaboration.
+                </p>
+              </FadeUp>
+              <div className="flex flex-col gap-4">
+                {[
+                  { n: "01", title: "Explore", desc: "Discover a new topic, ask a better question, and learn alongside your peers." },
+                  { n: "02", title: "Make", desc: "Turn a thought into a prototype, a project, or a shared experience." },
+                  { n: "03", title: "Share", desc: "Exchange what you know and make the community stronger for the next person." },
+                ].map((item, i) => (
+                  <FadeUp key={item.n} delay={0.2 + i * 0.1}>
+                    <div className="glass-card rounded-xl p-5 flex gap-4">
+                      <span className="font-mono text-[#19a8ff] font-bold text-sm">{item.n}</span>
+                      <div>
+                        <h3 className="font-heading font-semibold text-white mb-1">{item.title}</h3>
+                        <p className="font-body text-sm text-[#9aacc4] leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              {[
+                { n: "01", label: "Our Mission", heading: "Make learning active.", text: chapterInfo.mission },
+                { n: "02", label: "Our Vision", heading: "Make ideas matter.", text: chapterInfo.vision },
+              ].map((item, i) => (
+                <FadeUp key={item.n} delay={i * 0.15}>
+                  <div className="glass-card rounded-2xl p-7">
+                    <span className="font-mono text-[9px] text-[#19a8ff] uppercase tracking-widest block mb-3">{item.n} / {item.label}</span>
+                    <h3 className="font-heading font-semibold text-white text-xl mb-3">{item.heading}</h3>
+                    <p className="font-body text-[#9aacc4] text-sm leading-relaxed">{item.text}</p>
+                  </div>
+                </FadeUp>
+              ))}
+
+              <div className="grid grid-cols-2 gap-3">
+                {chapterInfo.pillars.map((p, i) => (
+                  <FadeUp key={p.title} delay={0.2 + i * 0.08}>
+                    <div className="glass-card rounded-xl p-5">
+                      <h4 className="font-heading font-semibold text-white mb-1">{p.title}</h4>
+                      <p className="font-body text-[10px] text-[#9aacc4] leading-relaxed">{p.description}</p>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How we move forward */}
+      <section className="py-24 bg-[#040d1e]">
+        <div className="max-w-6xl mx-auto px-6">
+          <FadeUp className="text-center mb-16">
+            <p className="font-mono text-[10px] text-[#19a8ff] uppercase tracking-[0.5em] mb-4">How We Move Forward</p>
+            <h2 className="font-display font-black text-[clamp(2rem,5vw,3.5rem)] leading-[0.95] tracking-tight text-white">
+              Ideas into <span className="gradient-blue">impact.</span>
+            </h2>
+          </FadeUp>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {chapterInfo.principles.map((p, i) => (
+              <FadeUp key={p.step} delay={i * 0.1}>
+                <div className="glass-card rounded-2xl p-7 relative overflow-hidden group h-full">
+                  <span className="absolute top-4 right-4 font-mono text-5xl text-white/[0.03] font-black">{p.step}</span>
+                  <div className="mb-4">
+                    <span className="font-mono text-[9px] text-[#19a8ff] uppercase tracking-widest">{p.step} / {p.title}</span>
+                  </div>
+                  <h3 className="font-heading font-semibold text-white text-lg mb-3">{p.subtitle}</h3>
+                  <p className="font-body text-sm text-[#9aacc4] leading-relaxed">{p.description}</p>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-[#020817] text-center">
+        <div className="max-w-2xl mx-auto px-6">
+          <FadeUp>
+            <h2 className="font-display font-black text-4xl text-white mb-6">
+              A community built around <span className="gradient-blue">curiosity.</span>
+            </h2>
+            <p className="font-body text-[#9aacc4] mb-8 leading-relaxed">Not just learning technology. Building with it.</p>
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Link href="/contact" className="px-6 py-3 rounded-xl bg-[#19a8ff] hover:bg-[#087bff] text-[#020817] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_20px_rgba(25,168,255,0.4)]">
+                Join the chapter ↗
+              </Link>
+              <Link href="/team" className="px-6 py-3 rounded-xl border border-[rgba(25,168,255,0.3)] text-[#f2f7ff] font-heading font-semibold text-sm hover:border-[#19a8ff] transition-all duration-300">
+                Meet the team →
+              </Link>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+    </div>
+  );
+}
