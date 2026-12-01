@@ -1,0 +1,67 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const videoPath = "/videos/hero-ambient-loop.mp4";
+const posterPath = "/videos/hero-poster.svg";
+
+export default function CinematicHeroBackground() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopViewport = window.matchMedia("(min-width: 900px)");
+
+    const updatePlayback = () => {
+      if (motionPreference.matches || !desktopViewport.matches) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        setIsReady(false);
+        return;
+      }
+
+      if (video.getAttribute("src") !== videoPath) {
+        video.src = videoPath;
+        video.load();
+      }
+
+      void video.play().catch(() => setIsReady(false));
+    };
+
+    updatePlayback();
+    motionPreference.addEventListener("change", updatePlayback);
+    desktopViewport.addEventListener("change", updatePlayback);
+
+    return () => {
+      motionPreference.removeEventListener("change", updatePlayback);
+      desktopViewport.removeEventListener("change", updatePlayback);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, []);
+
+  return (
+    <div className="cinematic-hero-bg" aria-hidden="true">
+      <video
+        ref={videoRef}
+        className={`cinematic-hero-video${isReady ? " is-ready" : ""}`}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={posterPath}
+        tabIndex={-1}
+        onCanPlay={() => setIsReady(true)}
+        onError={() => setIsReady(false)}
+      />
+      <div className="cinematic-hero-overlay" />
+    </div>
+  );
+}

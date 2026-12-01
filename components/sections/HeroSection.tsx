@@ -2,20 +2,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import AtmosphericBg from "@/components/ui/AtmosphericBg";
+import CinematicHeroBackground from "@/components/ui/CinematicHeroBackground";
 import { domains } from "@/data/domains";
 import { teamMembers } from "@/data/team";
 
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#070610]">
-      <AtmosphericBg opacity={0.5} />
-      <div className="hero-volumetric-light" aria-hidden="true" />
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at center, rgba(139,53,255,0.08) 0%, transparent 70%)" }}
-        aria-hidden
-      />
+      <CinematicHeroBackground />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
@@ -118,7 +112,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.5 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-[rgba(155,92,255,0.5)] to-transparent animate-pulse" />
