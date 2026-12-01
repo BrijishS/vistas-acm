@@ -3,6 +3,7 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
 
 export const metadata: Metadata = {
   title: "NEON SYNDICATE · VISTAS ACM",
@@ -44,12 +45,15 @@ export default function RootLayout({
         />
       </head>
       <body className="text-[#F6F3FA] antialiased">
-        <SmoothScrollProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </SmoothScrollProvider>
-        <div className="film-grain" aria-hidden="true" />
+        <GlobalCinematicBackground />
+        <div className="site-content">
+          <SmoothScrollProvider>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScrollProvider>
+          <div className="film-grain" aria-hidden="true" />
+        </div>
       </body>
     </html>
   );

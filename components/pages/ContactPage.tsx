@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import AtmosphericBg from "@/components/ui/AtmosphericBg";
 import { FadeUp } from "@/components/ui/Animated";
 
 const interests = [
@@ -29,7 +28,6 @@ export default function ContactPage() {
   return (
     <div className="bg-[#070610] text-[#F6F3FA] min-h-screen">
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
-        <AtmosphericBg opacity={0.45} />
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Connect</p></FadeUp>
           <FadeUp delay={0.1}>

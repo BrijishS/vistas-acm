@@ -2,15 +2,12 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import CinematicHeroBackground from "@/components/ui/CinematicHeroBackground";
 import { domains } from "@/data/domains";
 import { teamMembers } from "@/data/team";
 
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#070610]">
-      <CinematicHeroBackground />
-
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>

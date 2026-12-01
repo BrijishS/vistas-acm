@@ -4,7 +4,6 @@ import Link from "next/link";
 import { chapterInfo } from "@/data/chapter";
 import { domains } from "@/data/domains";
 import { teamMembers } from "@/data/team";
-import AtmosphericBg from "@/components/ui/AtmosphericBg";
 import { FadeUp } from "@/components/ui/Animated";
 
 export default function AboutPage() {
@@ -12,7 +11,6 @@ export default function AboutPage() {
     <div className="bg-[#070610] text-[#F6F3FA] min-h-screen">
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden">
-        <AtmosphericBg opacity={0.45} />
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp>
             <p className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em] mb-6">VISTAS ACM / About</p>

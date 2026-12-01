@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const videoPath = "/videos/hero-ambient-loop.mp4";
 const posterPath = "/videos/hero-poster.svg";
 
-export default function CinematicHeroBackground() {
+export default function GlobalCinematicBackground() {
+  const pathname = usePathname();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isReady, setIsReady] = useState(false);
+  const firstPathSegment = pathname?.split("/")[1] || "home";
+  const page =
+    firstPathSegment === "crew"
+      ? "team"
+      : firstPathSegment.startsWith("join") || firstPathSegment === "membership"
+        ? "join"
+        : firstPathSegment;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -47,10 +56,10 @@ export default function CinematicHeroBackground() {
   }, []);
 
   return (
-    <div className="cinematic-hero-bg" aria-hidden="true">
+    <div className="global-cinematic-bg" data-page={page} aria-hidden="true">
       <video
         ref={videoRef}
-        className={`cinematic-hero-video${isReady ? " is-ready" : ""}`}
+        className={`global-cinematic-video${isReady ? " is-ready" : ""}`}
         autoPlay
         muted
         loop
@@ -61,7 +70,9 @@ export default function CinematicHeroBackground() {
         onCanPlay={() => setIsReady(true)}
         onError={() => setIsReady(false)}
       />
-      <div className="cinematic-hero-overlay" />
+      <div className="global-cinematic-aurora" />
+      <div className="global-cinematic-overlay" />
+      <div className="global-cinematic-particles" />
     </div>
   );
 }
