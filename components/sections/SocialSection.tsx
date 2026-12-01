@@ -4,30 +4,30 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function SocialSection() {
   return (
-    <section className="py-28 sm:py-36 bg-[#040d1e] relative overflow-hidden">
+    <section className="liquid-light py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
         aria-hidden
       >
         <div
           className="w-[600px] h-[400px] rounded-full opacity-50"
-          style={{ background: "radial-gradient(ellipse at center, rgba(25,168,255,0.08) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse at center, rgba(155,92,255,0.08) 0%, transparent 70%)" }}
         />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <FadeUp className="flex items-center justify-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#19a8ff] uppercase tracking-[0.5em]">07 / Social Connect</span>
+          <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">07 / Social Connect</span>
         </FadeUp>
 
         <FadeUp delay={0.1}>
           <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-6">
-            Follow the <span className="gradient-blue">journey.</span>
+            Follow the <span className="gradient-neon">journey.</span>
           </h2>
         </FadeUp>
 
         <FadeUp delay={0.2}>
-          <p className="font-body text-[#9aacc4] text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
+          <p className="font-body text-[#C5BFD0] text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
             Discover our latest workshops, events, projects, behind-the-scenes
             moments, and everything happening at VISTAS ACM.
           </p>
@@ -47,14 +47,14 @@ export default function SocialSection() {
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-mono text-[9px] text-[#6b8aaa] uppercase tracking-widest">Instagram</p>
+                <p className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Instagram</p>
                 <p className="font-heading font-semibold text-white text-sm">@vistas_acm</p>
               </div>
             </div>
-            <p className="font-body text-[#9aacc4] text-sm leading-relaxed text-left mb-4">
+            <p className="font-body text-[#C5BFD0] text-sm leading-relaxed text-left mb-4">
               Life at VISTAS. Workshops. Ideas. People. Possibilities.
             </p>
-            <span className="font-mono text-xs text-[#19a8ff] group-hover:text-white transition-colors uppercase tracking-widest">
+            <span className="font-mono text-xs text-[#9B5CFF] group-hover:text-white transition-colors uppercase tracking-widest">
               Follow on Instagram ↗
             </span>
           </a>

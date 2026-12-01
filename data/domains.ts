@@ -18,7 +18,7 @@ export const domains: Domain[] = [
     tagline: "THINK / TRAIN / TRANSFORM",
     description: "Explore intelligent systems, data-driven ideas, and the tools shaping how people interact with technology. Turn data and ideas into tools that solve meaningful problems.",
     tags: ["Machine Learning", "Generative AI", "Neural Networks"],
-    actions: ["Learn", "Experiment"], color: "#19a8ff",
+    actions: ["Learn", "Experiment"], color: "#9B5CFF",
   },
   {
     id: 2, slug: "cybersecurity", icon: "⌁", shortName: "Cybersecurity",
@@ -26,7 +26,7 @@ export const domains: Domain[] = [
     tagline: "ANALYSE / DEFEND / SECURE",
     description: "Understand vulnerabilities, secure systems and develop the mindset needed to protect people, platforms and information. Build the skills behind safer technology.",
     tags: ["Network Security", "Ethical Hacking", "Digital Forensics"],
-    actions: ["Test", "Protect"], color: "#19a8ff",
+    actions: ["Test", "Protect"], color: "#9B5CFF",
   },
   {
     id: 3, slug: "web-dev", icon: "</>", shortName: "Web Dev",
@@ -34,7 +34,7 @@ export const domains: Domain[] = [
     tagline: "DESIGN / DEVELOP / DEPLOY",
     description: "Turn ideas into useful digital experiences through design, code, and thoughtful engineering. Build products from responsive websites to full-stack platforms.",
     tags: ["Frontend", "Backend", "Mobile Apps"],
-    actions: ["Design", "Develop"], color: "#087bff",
+    actions: ["Design", "Develop"], color: "#EA2FFF",
   },
   {
     id: 4, slug: "data-science", icon: "▥", shortName: "Data Science",
@@ -42,7 +42,7 @@ export const domains: Domain[] = [
     tagline: "COLLECT / ANALYSE / VISUALISE",
     description: "Discover how information is structured, analysed and made meaningful. Build data pipelines, visualise insights and uncover patterns that drive better decisions.",
     tags: ["Data Analytics", "Statistics", "Visualisation"],
-    actions: ["Analyse", "Discover"], color: "#087bff",
+    actions: ["Analyse", "Discover"], color: "#EA2FFF",
   },
   {
     id: 5, slug: "cloud-computing", icon: "☁", shortName: "Cloud",
@@ -50,7 +50,7 @@ export const domains: Domain[] = [
     tagline: "DEPLOY / SCALE / AUTOMATE",
     description: "Explore scalable infrastructure, cloud-native applications and modern DevOps practices. Learn to build, deploy and manage systems that scale beyond limits.",
     tags: ["Cloud Platforms", "DevOps", "Databases"],
-    actions: ["Deploy", "Scale"], color: "#19a8ff",
+    actions: ["Deploy", "Scale"], color: "#9B5CFF",
   },
   {
     id: 6, slug: "emerging-tech", icon: "⌘", shortName: "Emerging Tech",
@@ -58,6 +58,6 @@ export const domains: Domain[] = [
     tagline: "QUESTION / EXPERIMENT / CREATE",
     description: "Stay curious about evolving fields, experiment with new tools and explore ideas that may shape the next generation of computing.",
     tags: ["IoT", "AR / VR", "Blockchain"],
-    actions: ["Discover", "Build"], color: "#087bff",
+    actions: ["Discover", "Build"], color: "#EA2FFF",
   },
 ];

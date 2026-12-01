@@ -38,17 +38,17 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-5 py-3">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg border border-[rgba(25,168,255,0.4)] flex items-center justify-center transition-all duration-300 group-hover:border-[#19a8ff] group-hover:shadow-[0_0_12px_rgba(25,168,255,0.4)]">
-              <span className="font-mono text-xs text-[#19a8ff] font-medium">
-                ACM
+            <div className="w-8 h-8 rounded-lg border border-[rgba(155,92,255,0.4)] flex items-center justify-center transition-all duration-300 group-hover:border-[#9B5CFF] group-hover:shadow-[0_0_12px_rgba(155,92,255,0.4)]">
+              <span className="font-mono text-xs text-[#9B5CFF] font-medium">
+                NS
               </span>
             </div>
             <div>
-              <span className="font-heading font-semibold text-sm text-[#f2f7ff] leading-none block">
-                VISTAS ACM
+              <span className="font-heading font-semibold text-sm text-[#F6F3FA] leading-none block">
+                NEON SYNDICATE
               </span>
-              <span className="font-mono text-[9px] text-[#6b8aaa] uppercase tracking-widest">
-                Student Chapter
+              <span className="hidden font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest sm:block">
+                VISTAS ACM · STUDENT CHAPTER
               </span>
             </div>
           </Link>
@@ -59,7 +59,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="relative px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#9aacc4] hover:text-[#f2f7ff] transition-colors duration-200 link-underline"
+                  className="relative px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#C5BFD0] hover:text-[#F6F3FA] transition-colors duration-200 link-underline"
                 >
                   {link.label}
                 </Link>
@@ -71,14 +71,14 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#19a8ff] hover:bg-[#087bff] text-[#020817] font-heading font-semibold text-xs transition-all duration-300 hover:shadow-[0_0_20px_rgba(25,168,255,0.4)]"
+              className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#9B5CFF] hover:bg-[#EA2FFF] text-[#070610] font-heading font-semibold text-xs transition-all duration-300 hover:shadow-[0_0_20px_rgba(155,92,255,0.4)]"
             >
               Join ACM
               <span className="text-xs">↗</span>
             </Link>
 
             <button
-              className="lg:hidden p-2 text-[#9aacc4] hover:text-[#f2f7ff] transition-colors"
+              className="lg:hidden p-2 text-[#C5BFD0] hover:text-[#F6F3FA] transition-colors"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
             >
@@ -127,10 +127,10 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between py-4 border-b border-[rgba(150,200,255,0.08)] font-heading text-xl text-[#f2f7ff] hover:text-[#19a8ff] transition-colors"
+                    className="flex items-center justify-between py-4 border-b border-[rgba(198,190,211,0.08)] font-heading text-xl text-[#F6F3FA] hover:text-[#9B5CFF] transition-colors"
                   >
                     {link.label}
-                    <span className="text-[#19a8ff] text-sm">→</span>
+                    <span className="text-[#9B5CFF] text-sm">→</span>
                   </Link>
                 </motion.li>
               ))}
@@ -139,17 +139,17 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="block w-full text-center px-6 py-3 rounded-xl bg-[#19a8ff] text-[#020817] font-heading font-semibold transition-all duration-300"
+                className="block w-full text-center px-6 py-3 rounded-xl bg-[#9B5CFF] text-[#070610] font-heading font-semibold transition-all duration-300"
               >
                 Join ACM ↗
               </Link>
             </div>
-            <div className="mt-auto flex items-center gap-2 text-[#6b8aaa]">
+            <div className="mt-auto flex items-center gap-2 text-[#A69AB5]">
               <a
                 href="https://www.instagram.com/vistas_acm/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs hover:text-[#19a8ff] transition-colors"
+                className="font-mono text-xs hover:text-[#9B5CFF] transition-colors"
               >
                 @vistas_acm
               </a>

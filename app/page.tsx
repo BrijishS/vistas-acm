@@ -12,14 +12,14 @@ import LegacySection from "@/components/sections/LegacySection";
 import MembershipSection from "@/components/sections/MembershipSection";
 import SocialSection from "@/components/sections/SocialSection";
 
-const NeuralIntro = dynamic(() => import("@/components/intro/NeuralIntro"), { ssr: false });
+const AtmosphericIntro = dynamic(() => import("@/components/intro/AtmosphericIntro"), { ssr: false });
 
 export default function HomePage() {
   const [introComplete, setIntroComplete] = useState(false);
 
   return (
     <>
-      {!introComplete && <NeuralIntro onComplete={() => setIntroComplete(true)} />}
+      {!introComplete && <AtmosphericIntro onComplete={() => setIntroComplete(true)} />}
       <div className={`transition-opacity duration-700 ${introComplete ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <HeroSection />
         <AboutSection />

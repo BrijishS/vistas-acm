@@ -8,8 +8,8 @@ A premium, production-ready website for the VISTAS ACM Student Chapter at Vels I
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion |
-| 3D / Neural Intro | Three.js (Canvas API) |
+| Animation | Framer Motion + GSAP |
+| Intro animation | GSAP atmospheric reveal |
 | Smooth Scroll | Lenis |
 | Fonts | Space Grotesk, Sora, Inter, IBM Plex Mono |
 
@@ -27,17 +27,19 @@ vistas-acm/
 │   ├── team/page.tsx
 │   ├── gallery/page.tsx
 │   └── contact/page.tsx
+│   ├── admin/              # Server-authenticated, read-only admin view
+│   └── api/admin/          # Admin session endpoints
 ├── components/
-│   ├── intro/              # Neural network intro animation
+│   ├── intro/              # Atmospheric intro animation
 │   ├── layout/             # Navbar, Footer
 │   ├── pages/              # Full page components
 │   ├── providers/          # Lenis smooth scroll
 │   ├── sections/           # Homepage sections
-│   └── ui/                 # Reusable UI (NeuralBg, Animated)
+│   └── ui/                 # Reusable UI (atmospheric backgrounds, Animated)
 ├── data/                   # Content data files (TypeScript)
 │   ├── chapter.ts          # Verified ACM chapter info
 │   ├── team.ts             # 10 real team members
-│   ├── domains.ts          # 5 technical domains
+│   ├── domains.ts          # 6 technical domains
 │   ├── events.ts           # Events (populate as confirmed)
 │   ├── projects.ts         # Projects (populate as confirmed)
 │   └── gallery.ts          # Gallery (populate as confirmed)
@@ -65,7 +67,7 @@ npm start
 1. Push to GitHub
 2. Connect repo to Vercel
 3. Set framework to Next.js (auto-detected)
-4. Deploy — no environment variables needed for base version
+4. Set `ADMIN_PASSWORD` (at least 12 characters) and `ADMIN_SESSION_SECRET` (at least 32 bytes) as deployment secrets to enable admin sign-in.
 
 ## 📝 Adding Content
 
@@ -116,28 +118,30 @@ Place images in `public/images/gallery/`.
 
 | Token | Value |
 |---|---|
-| Background | `#020817` |
-| Deep surface | `#040d1e` |
-| Surface | `#06162b` |
-| Primary blue | `#19a8ff` |
-| Electric blue | `#087bff` |
-| Text | `#f2f7ff` |
-| Muted | `#9aacc4` |
+| Background | `#070610` |
+| Deep surface | `#0B0815` |
+| Surface | `#110D20` |
+| Raised surface | `#1A1230` |
+| Violet | `#9B5CFF` |
+| Magenta | `#EA2FFF` |
+| Text | `#F6F3FA` |
+| Muted | `#A69AB5` |
+| Display / heading / body | Sora / Space Grotesk / Inter |
 
 ## ✅ Features
 
-- [x] Cinematic AI Neural Network intro animation (6 scenes)
+- [x] Atmospheric intro reveal animated with GSAP
 - [x] Skip intro / session memory (no repeat on page reload)
 - [x] Responsive design (mobile / tablet / desktop)
 - [x] Smooth scroll (Lenis)
 - [x] Animated homepage sections with scroll triggers
 - [x] Interactive domains explorer
 - [x] Team directory with bio modal
-- [x] Gallery with lightbox and category filter
-- [x] Contact form with validation
+- [x] Gallery lightbox and category filter when images are published
+- [x] Contact form with native validation (client-side demo; message delivery is not configured)
+- [x] Server-verified admin sign-in and read-only dashboard
 - [x] Reduced-motion support
 - [x] Zero TypeScript errors
-- [x] Static pre-rendering on all 9 routes
 - [x] Ready for Vercel deployment
 
 ## 📧 Chapter Info

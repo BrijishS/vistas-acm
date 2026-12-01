@@ -5,9 +5,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "VISTAS ACM · Student Chapter",
+  title: "NEON SYNDICATE · VISTAS ACM",
   description:
-    "VISTAS ACM Student Chapter — A community of innovators, developers and technology enthusiasts at Vels Institute of Science, Technology and Advanced Studies, Chennai. Build. Lead. Create. Connect.",
+    "NEON SYNDICATE — VISTAS ACM Student Chapter at Vels Institute of Science, Technology and Advanced Studies, Chennai. Explore computing, build practical skills and create through shared experiences.",
   keywords: [
     "VISTAS ACM",
     "ACM Student Chapter",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Technology",
   ],
   openGraph: {
-    title: "VISTAS ACM · Student Chapter",
+    title: "NEON SYNDICATE · VISTAS ACM",
     description: "Ideas into Impact. Build. Lead. Create. Connect.",
     type: "website",
   },
@@ -43,12 +43,13 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#020817] text-[#f2f7ff] antialiased">
+      <body className="text-[#F6F3FA] antialiased">
         <SmoothScrollProvider>
           <Navbar />
           <main>{children}</main>
           <Footer />
         </SmoothScrollProvider>
+        <div className="film-grain" aria-hidden="true" />
       </body>
     </html>
   );
