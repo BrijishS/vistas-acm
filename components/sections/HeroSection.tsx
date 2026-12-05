@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { domains } from "@/data/domains";
@@ -8,6 +8,8 @@ import { teamDirectoryMembers } from "@/data/team";
 import { chapterInfo } from "@/data/chapter";
 
 export default function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#070610]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
@@ -19,14 +21,6 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
               className="flex items-center gap-3 mb-7"
             >
-              <Image
-                src="/images/vistas-acm-blue-logo.jpg"
-                alt=""
-                width={500}
-                height={500}
-                sizes="40px"
-                className="h-10 w-auto mix-blend-screen object-contain lg:hidden"
-              />
               <div className="w-7 h-px bg-[#28B8FF]" />
               <span className="font-mono text-[8px] text-[#A7DFFF] uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.38em]">
                 VISTAS ACM · STUDENT CHAPTER
@@ -94,26 +88,29 @@ export default function HeroSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45, ease: "easeOut" }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.72,
+              delay: prefersReducedMotion ? 0 : 0.35,
+              ease: "easeOut",
+            }}
             className="relative hidden lg:flex"
           >
-            <div className="relative flex aspect-square max-h-[500px] items-center justify-center overflow-hidden">
-              <div className="absolute inset-[12%] rounded-full bg-[#147DCC]/20 blur-[90px]" aria-hidden="true" />
-              <div className="absolute inset-[24%] rounded-full bg-[#28B8FF]/15 blur-[75px]" aria-hidden="true" />
-              <div className="absolute inset-[34%] rounded-full bg-[#7DD3FC]/10 blur-[45px]" aria-hidden="true" />
-              <div className="hero-logo-orbit hero-logo-orbit-outer" aria-hidden="true" />
-              <div className="hero-logo-orbit hero-logo-orbit-inner" aria-hidden="true" />
+            <div className="relative flex min-h-[280px] w-full items-center justify-center lg:min-h-[340px]">
+              <div
+                className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#147DCC]/15 blur-[72px]"
+                aria-hidden="true"
+              />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <Image
-                  src="/images/vistas-acm-blue-logo.jpg"
+                  src="/images/vistas-acm-blue-logo-transparent.png"
                   alt="VISTAS ACM Student Chapter official logo"
-                  width={500}
-                  height={500}
-                  sizes="(min-width: 1280px) 224px, 192px"
+                  width={442}
+                  height={374}
+                  sizes="(min-width: 1280px) 192px, 176px"
                   priority
-                  className="h-auto w-48 mix-blend-screen object-contain xl:w-56"
+                  className="h-auto w-44 object-contain xl:w-48"
                 />
                 <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.32em] text-[#A7DFFF]">
                   Ideas into impact

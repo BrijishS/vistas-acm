@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/images/vistas-acm-blue-logo.jpg",
+    icon: "/images/vistas-acm-blue-logo-transparent.png",
   },
 };
 

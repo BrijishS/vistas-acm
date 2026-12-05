@@ -58,12 +58,12 @@ export default function AdminLoginForm() {
       >
         <div className="mb-8 flex items-center gap-4">
           <Image
-            src="/images/vistas-acm-blue-logo.jpg"
+            src="/images/vistas-acm-blue-logo-transparent.png"
             alt="VISTAS ACM Student Chapter"
-            width={500}
-            height={500}
+            width={442}
+            height={374}
             sizes="48px"
-            className="h-12 w-12 mix-blend-screen object-contain"
+            className="h-12 w-12 object-contain"
           />
           <div>
             <h1 id="admin-login-title" className="font-heading text-lg font-semibold text-white">Admin sign in</h1>

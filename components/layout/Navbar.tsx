@@ -59,13 +59,13 @@ export default function Navbar() {
             className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
             <Image
-              src="/images/vistas-acm-blue-logo.jpg"
+              src="/images/vistas-acm-blue-logo-transparent.png"
               alt=""
-              width={500}
-              height={500}
+              width={442}
+              height={374}
               sizes="(min-width: 640px) 44px, 40px"
               priority
-              className="h-10 w-10 shrink-0 mix-blend-screen object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-11"
+              className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
             />
             <span className="flex flex-col leading-none">
               <span className="font-heading text-sm font-semibold tracking-tight text-[#F8F7FF] transition-colors group-hover:text-[#7DD3FC]">
@@ -188,7 +188,7 @@ export default function Navbar() {
               href="https://www.instagram.com/vistas_acm/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-auto pt-8 font-mono text-xs text-[#C8C5D5] transition-colors hover:text-[#8B35FF]"
+              className="mt-auto pt-8 font-mono text-xs text-[#C8C5D5] transition-colors hover:text-[#7DD3FC]"
             >
               @vistas_acm ↗
             </a>

@@ -28,12 +28,12 @@ export default function Footer() {
               className="mb-4 inline-flex items-center gap-3"
             >
               <Image
-                src="/images/vistas-acm-blue-logo.jpg"
+                src="/images/vistas-acm-blue-logo-transparent.png"
                 alt=""
-                width={500}
-                height={500}
+                width={442}
+                height={374}
                 sizes="44px"
-                className="h-11 w-11 shrink-0 mix-blend-screen object-contain"
+                className="h-11 w-11 shrink-0 object-contain"
               />
               <span className="flex flex-col leading-none">
                 <span className="font-heading text-sm font-semibold text-[#F8F7FF]">
@@ -99,7 +99,7 @@ export default function Footer() {
                 <span className="block font-mono text-[10px] text-[#A69AB5] uppercase tracking-wider mb-0.5">Faculty Contact</span>
                 <a
                   href="mailto:nudayakumar.se@vistas.ac.in"
-                  className="text-[#8B35FF] hover:text-white transition-colors"
+                  className="text-[#28B8FF] hover:text-white transition-colors"
                 >
                   nudayakumar.se@vistas.ac.in
                 </a>
@@ -116,7 +116,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <Link
               href="/#membership"
-              className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest hover:text-[#8B35FF] transition-colors"
+              className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest hover:text-[#7DD3FC] transition-colors"
             >
               Join the chapter ↗
             </Link>
