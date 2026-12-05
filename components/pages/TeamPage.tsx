@@ -130,10 +130,14 @@ function MemberCard({
   return (
     <FadeUp>
       <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1">
-        <div className="aspect-[4/5] overflow-hidden">
-          <ProfilePortrait member={member} className="h-full w-full" />
-        </div>
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
+        {member.showPortrait !== false && (
+          <div className="aspect-[4/5] overflow-hidden">
+            <ProfilePortrait member={member} className="h-full w-full" />
+          </div>
+        )}
+        <div
+          className={`flex flex-1 flex-col p-5 sm:p-6 ${member.showPortrait === false ? "justify-center" : ""}`}
+        >
           <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
             {member.department}
           </p>

@@ -7,6 +7,7 @@ export interface TeamMember {
   bio?: string;
   responsibilities?: string;
   email?: string;
+  showPortrait?: boolean;
   linkedin?: string;
   github?: string;
   instagram?: string;
@@ -252,8 +253,7 @@ export const teamDirectoryMembers: TeamMember[] = [
     bio: "A Computer Science student passionate about technology, creativity, and digital innovation. As the Public Relations & Media Head of the VISTAS ACM Student Chapter, I lead communication, branding, and media initiatives, focusing on strengthening the chapter's digital presence and connecting the student community. I enjoy combining technology and creativity to bring ideas to life.",
     responsibilities:
       "Handles publicity, event announcements, media communication, social media updates, and dissemination of chapter achievements.",
-    image:
-      "https://zwxjuhologbhmicfzrvx.supabase.co/storage/v1/object/public/vistas-media/team/25c4d898-7847-4251-9d67-4aa2399c686f.png",
+    showPortrait: false,
     linkedin: "https://www.linkedin.com/in/shaun-shantanav-78ab303aa/",
     github: "https://github.com/idcshaun",
     instagram: "https://www.instagram.com/_.5haun._/",
