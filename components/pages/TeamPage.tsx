@@ -98,26 +98,19 @@ function ScrollReveal({
   );
 }
 
+const ALL_MEMBERS = "All Members";
 const leadershipMembers = teamMembers.filter(
   (member) =>
     member.category === "Executive Council" ||
     member.category === "Faculty Advisory",
 );
-const featuredLeader =
-  leadershipMembers.find((member) => member.role === "Student Chairperson") ??
-  leadershipMembers[0];
-const supportingLeaders = leadershipMembers.filter(
-  (member) => member.id !== featuredLeader?.id,
-);
-const directoryMembers = teamMembers.filter(
-  (member) => !leadershipMembers.some((leader) => leader.id === member.id),
-);
-const categories = [
-  "Technical & Projects",
-  "Creative & Design",
-  "PR, Media & Industry",
-].filter((category) =>
-  directoryMembers.some((member) => member.category === category),
+const leadershipMemberIds = new Set(leadershipMembers.map((member) => member.id));
+const categories = Array.from(
+  new Set(
+    teamMembers
+      .map((member) => member.category?.trim())
+      .filter((category): category is string => Boolean(category)),
+  ),
 );
 
 function getInitials(name: string) {
@@ -260,7 +253,7 @@ function MemberCard({
 export default function TeamPage() {
   const [selected, setSelected] = useState<TeamMember | null>(null);
   const [directoryQuery, setDirectoryQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState(ALL_MEMBERS);
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -280,6 +273,37 @@ export default function TeamPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selected]);
+
+  const normalizedQuery = directoryQuery.trim().toLowerCase();
+  const visibleMembers = teamMembers.filter((member) => {
+    const matchesCategory =
+      selectedCategory === ALL_MEMBERS || member.category === selectedCategory;
+    const matchesQuery =
+      !normalizedQuery ||
+      [member.name, member.role, member.category ?? "", member.department].some(
+        (value) => value.toLowerCase().includes(normalizedQuery),
+      );
+
+    return matchesCategory && matchesQuery;
+  });
+  const visibleLeadershipMembers = visibleMembers.filter((member) =>
+    leadershipMemberIds.has(member.id),
+  );
+  const visibleDirectoryMembers = visibleMembers.filter(
+    (member) => !leadershipMemberIds.has(member.id),
+  );
+  const featuredLeader =
+    visibleLeadershipMembers.find(
+      (member) => member.role === "Student Chairperson",
+    ) ?? visibleLeadershipMembers[0];
+  const supportingLeaders = visibleLeadershipMembers.filter(
+    (member) => member.id !== featuredLeader?.id,
+  );
+  const visibleCategories = categories.filter((category) =>
+    visibleDirectoryMembers.some((member) => member.category === category),
+  );
+  const hasActiveFilters =
+    normalizedQuery.length > 0 || selectedCategory !== ALL_MEMBERS;
 
   return (
     <>
@@ -353,7 +377,7 @@ export default function TeamPage() {
 
             <ScrollReveal delay={0.24}>
               <a
-                href="#team-leadership"
+                href="#team-directory"
                 className="team-scroll-link mt-14 inline-flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.25em] text-[#C8C5D5]/75 transition-colors hover:text-[#F8F7FF] sm:mt-16"
               >
                 <span className="team-scroll-indicator flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(200,197,213,0.22)] text-[#8B35FF]">
@@ -364,6 +388,108 @@ export default function TeamPage() {
             </ScrollReveal>
           </div>
         </section>
+
+      <section
+        id="team-directory"
+        className="scroll-mt-24 pb-8 pt-10 sm:pb-10 sm:pt-14"
+        aria-label="Search and filter the team directory"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <ScrollReveal>
+            <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#28B8FF]">
+                  Chapter / People
+                </p>
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
+                  Team directory.
+                </h2>
+              </div>
+              <div className="flex items-center gap-4">
+                <p
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5]/70"
+                >
+                  {String(visibleMembers.length).padStart(2, "0")} /{" "}
+                  {String(teamMembers.length).padStart(2, "0")} members
+                </p>
+                {(directoryQuery.length > 0 ||
+                  selectedCategory !== ALL_MEMBERS) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDirectoryQuery("");
+                      setSelectedCategory(ALL_MEMBERS);
+                    }}
+                    className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white"
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08}>
+            <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] bg-[rgba(17,13,32,0.46)] p-3 sm:p-4">
+              <label className="relative block min-w-0">
+                <span className="sr-only">
+                  Search members by name, designation, or team category
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7DD3FC]"
+                >
+                  <circle
+                    cx="8.75"
+                    cy="8.75"
+                    r="5.75"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="m13 13 4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <input
+                  type="search"
+                  value={directoryQuery}
+                  onChange={(event) => setDirectoryQuery(event.target.value)}
+                  placeholder="Search name, designation, or category"
+                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#070610]/70 pl-11 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
+                />
+              </label>
+              <div
+                role="group"
+                aria-label="Filter members by team category"
+                className="mt-3 flex max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-1"
+              >
+                {[ALL_MEMBERS, ...categories].map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    aria-pressed={selectedCategory === category}
+                    className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${
+                      selectedCategory === category
+                        ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
+                        : "border-[rgba(200,197,213,0.12)] text-[#C8C5D5] hover:border-[rgba(40,184,255,0.35)] hover:text-[#7DD3FC]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
 
       {featuredLeader && (
         <section
@@ -382,12 +508,19 @@ export default function TeamPage() {
                   </h2>
                 </div>
                 <span className="hidden pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/65 sm:block">
-                  {String(leadershipMembers.length).padStart(2, "0")} members
+                  {String(visibleLeadershipMembers.length).padStart(2, "0")}{" "}
+                  {visibleLeadershipMembers.length === 1 ? "member" : "members"}
                 </span>
               </div>
             </ScrollReveal>
 
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)]">
+            <div
+              className={`grid gap-5 ${
+                supportingLeaders.length > 0
+                  ? "lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)]"
+                  : "max-w-3xl"
+              }`}
+            >
               <article className="glass-card grid h-full overflow-hidden rounded-2xl md:grid-cols-[0.8fr_1.2fr]">
                 <ScrollReveal
                   effect="clip"
@@ -482,135 +615,75 @@ export default function TeamPage() {
         </section>
       )}
 
-      <section
-        id="team-directory"
-        className="scroll-mt-24 pb-24 pt-16 sm:pb-32 sm:pt-20"
-      >
-        <div className="mx-auto max-w-6xl px-6">
-          <ScrollReveal>
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
-              <div>
-                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
+      {visibleMembers.length === 0 && (
+        <section
+          className="mx-auto max-w-6xl px-6 pb-24 pt-4 sm:pb-32"
+          role="status"
+        >
+          <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] px-6 py-12 text-center">
+            <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
+              No matching team members
+            </p>
+            <p className="mt-2 font-body text-sm text-[#C8C5D5]">
+              Try another name, designation, or category.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {visibleDirectoryMembers.length > 0 && (
+        <section
+          id="team-directory-results"
+          className="scroll-mt-24 pb-24 pt-4 sm:pb-32 sm:pt-8"
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <ScrollReveal>
+              <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
+                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#28B8FF]">
                   02 / Chapter teams
                 </p>
-                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
-                  Team directory.
-                </h2>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/70">
+                  {String(visibleDirectoryMembers.length).padStart(2, "0")}{" "}
+                  {hasActiveFilters ? "matching" : "additional"} members
+                </p>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/70">
-                {String(directoryMembers.length).padStart(2, "0")} additional
-                members
-              </p>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
 
-          <ScrollReveal delay={0.08}>
-            <div className="mb-8 grid gap-3 rounded-2xl border border-[rgba(200,197,213,0.1)] bg-[rgba(17,13,32,0.46)] p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-              <label className="relative block">
-                <span className="sr-only">Search team members</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-sm text-[#8B35FF]"
-                >
-                  /
-                </span>
-                <input
-                  type="search"
-                  value={directoryQuery}
-                  onChange={(event) => setDirectoryQuery(event.target.value)}
-                  placeholder="Search by name"
-                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#070610]/70 pl-10 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
-                />
-              </label>
-              <div className="flex max-w-full gap-2 overflow-x-auto pb-1 sm:pb-0">
-                {["All", ...categories].map((category) => (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    aria-pressed={selectedCategory === category}
-                    className={`shrink-0 rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
-                      selectedCategory === category
-                        ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
-                        : "border-[rgba(200,197,213,0.12)] text-[#C8C5D5] hover:border-[rgba(40,184,255,0.35)]"
-                    }`}
-                  >
-                    {category === "All" ? "All" : category.replace(" & ", " / ")}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
+            <div className="space-y-12">
+              {visibleCategories.map((category) => {
+                const members = visibleDirectoryMembers.filter(
+                  (member) => member.category === category,
+                );
 
-          {(() => {
-            const normalizedQuery = directoryQuery.trim().toLowerCase();
-            const visibleMembers = directoryMembers.filter(
-              (member) =>
-                (selectedCategory === "All" ||
-                  member.category === selectedCategory) &&
-                (!normalizedQuery ||
-                  member.name.toLowerCase().includes(normalizedQuery)),
-            );
-
-            if (visibleMembers.length === 0) {
-              return (
-                <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] px-6 py-12 text-center">
-                  <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
-                    No matching team members
-                  </p>
-                  <p className="mt-2 font-body text-sm text-[#C8C5D5]">
-                    Try a different name or category.
-                  </p>
-                </div>
-              );
-            }
-
-            return (
-              <div className="space-y-12">
-            {categories.map((category) => {
-              if (selectedCategory !== "All" && selectedCategory !== category) {
-                return null;
-              }
-
-              const normalizedQuery = directoryQuery.trim().toLowerCase();
-              const members = directoryMembers.filter(
-                (member) =>
-                  member.category === category &&
-                  (!normalizedQuery ||
-                    member.name.toLowerCase().includes(normalizedQuery)),
-              );
-              if (members.length === 0) return null;
-
-              return (
-                <section key={category} aria-label={`${category} team`}>
-                  <ScrollReveal>
-                    <div className="mb-5 flex items-center justify-between gap-4">
-                      <h3 className="font-heading text-sm font-medium text-[#C8C5D5] sm:text-base">
-                        {category}
-                      </h3>
-                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C8C5D5]/60">
-                        {String(members.length).padStart(2, "0")}
-                      </span>
+                return (
+                  <section key={category} aria-label={`${category} team`}>
+                    <ScrollReveal>
+                      <div className="mb-5 flex items-center justify-between gap-4">
+                        <h3 className="font-heading text-sm font-medium text-[#C8C5D5] sm:text-base">
+                          {category}
+                        </h3>
+                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C8C5D5]/60">
+                          {String(members.length).padStart(2, "0")}
+                        </span>
+                      </div>
+                    </ScrollReveal>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {members.map((member, index) => (
+                        <MemberCard
+                          key={member.id}
+                          member={member}
+                          onOpen={() => setSelected(member)}
+                          delay={(index % 3) * 0.06}
+                        />
+                      ))}
                     </div>
-                  </ScrollReveal>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {members.map((member, index) => (
-                      <MemberCard
-                        key={member.id}
-                        member={member}
-                        onOpen={() => setSelected(member)}
-                        delay={(index % 3) * 0.06}
-                      />
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-              </div>
-            );
-          })()}
-        </div>
-      </section>
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <AnimatePresence>
         {selected && (
