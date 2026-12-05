@@ -1,0 +1,25 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+
+export default function Template({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const body = document.body;
+    body.classList.remove("route-transition-active");
+    let timeoutId: number | undefined;
+    const frameId = window.requestAnimationFrame(() => {
+      body.classList.add("route-transition-active");
+      timeoutId = window.setTimeout(
+        () => body.classList.remove("route-transition-active"),
+        420,
+      );
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
+
+  return <div className="page-transition-shell">{children}</div>;
+}

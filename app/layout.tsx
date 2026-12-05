@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
 import { IntroProvider } from "@/components/providers/IntroProvider";
+import { MotionConfig } from "framer-motion";
 
 export const metadata: Metadata = {
   title: "VISTAS ACM · STUDENT CHAPTER",
@@ -49,16 +50,18 @@ export default function RootLayout({
         />
       </head>
       <body className="text-[#F8F7FF] antialiased">
-        <GlobalCinematicBackground />
-        <div className="site-content">
-          <IntroProvider>
-            <SmoothScrollProvider>
-              <Navbar />
-              <main>{children}</main>
-              <Footer />
-            </SmoothScrollProvider>
-          </IntroProvider>
-        </div>
+        <MotionConfig reducedMotion="user">
+          <GlobalCinematicBackground />
+          <div className="site-content">
+            <IntroProvider>
+              <SmoothScrollProvider>
+                <Navbar />
+                <main>{children}</main>
+                <Footer />
+              </SmoothScrollProvider>
+            </IntroProvider>
+          </div>
+        </MotionConfig>
       </body>
     </html>
   );

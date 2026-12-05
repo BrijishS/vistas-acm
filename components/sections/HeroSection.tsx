@@ -6,19 +6,28 @@ import Link from "next/link";
 import { domains } from "@/data/domains";
 import { teamDirectoryMembers } from "@/data/team";
 import { chapterInfo } from "@/data/chapter";
+import { useIntroComplete } from "@/components/providers/IntroProvider";
 
 export default function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
+  const introComplete = useIntroComplete();
+  const revealContent = introComplete || prefersReducedMotion;
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#070610]">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
+    <section className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#070610]">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-24 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              animate={
+                revealContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.42,
+                delay: prefersReducedMotion ? 0 : 0.04,
+                ease: "easeOut",
+              }}
               className="flex items-center gap-3 mb-7"
             >
               <div className="w-7 h-px bg-[#28B8FF]" />
@@ -29,8 +38,14 @@ export default function HeroSection() {
 
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+              animate={
+                revealContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.58,
+                delay: prefersReducedMotion ? 0 : 0.12,
+                ease: "easeOut",
+              }}
               className="font-display font-black text-[clamp(2.5rem,8vw,3.8rem)] lg:text-[clamp(3rem,6.8vw,6.5rem)] leading-[0.9] tracking-[-0.06em] text-white mb-7"
             >
               BREAK
@@ -40,8 +55,14 @@ export default function HeroSection() {
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }}
+              animate={
+                revealContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.5,
+                delay: prefersReducedMotion ? 0 : 0.24,
+                ease: "easeOut",
+              }}
               className="font-body text-base sm:text-lg text-[#D8D2DF] leading-relaxed max-w-xl mb-9"
             >
               A student-led computing community where curiosity becomes collaboration
@@ -50,8 +71,14 @@ export default function HeroSection() {
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7, ease: "easeOut" }}
+              animate={
+                revealContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.4,
+                delay: prefersReducedMotion ? 0 : 0.36,
+                ease: "easeOut",
+              }}
               className="flex flex-wrap gap-3"
             >
               <Link
@@ -70,8 +97,12 @@ export default function HeroSection() {
 
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
+              animate={revealContent ? { opacity: 1 } : { opacity: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.45,
+                delay: prefersReducedMotion ? 0 : 0.52,
+                ease: "easeOut",
+              }}
               className="mt-12 pt-6 grid grid-cols-3 gap-5 max-w-lg"
             >
               {[
@@ -89,7 +120,11 @@ export default function HeroSection() {
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            animate={
+              revealContent
+                ? { opacity: 1, scale: 1, y: 0 }
+                : { opacity: 0, scale: 0.98, y: 8 }
+            }
             transition={{
               duration: prefersReducedMotion ? 0 : 0.72,
               delay: prefersReducedMotion ? 0 : 0.35,
@@ -123,8 +158,11 @@ export default function HeroSection() {
 
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.5 }}
+        animate={revealContent ? { opacity: 1 } : { opacity: 0 }}
+        transition={{
+          delay: prefersReducedMotion ? 0 : 0.72,
+          duration: prefersReducedMotion ? 0 : 0.35,
+        }}
         className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Scroll</span>
