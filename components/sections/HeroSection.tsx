@@ -98,7 +98,7 @@ export default function HeroSection() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.32em] text-[#C8C1D2]">Ideas into impact</p>
                 <p className="mt-8 font-display text-4xl font-semibold leading-tight text-white">Make it matter.</p>
                 <p className="mt-3 font-body text-sm text-[#D8D2DF]">Learn · Explore · Create</p>
-                <p className="mt-12 font-mono text-[9px] tracking-[0.28em] text-[#C4A3FF]">NEON / SYNDICATE</p>
+                <p className="mt-12 font-mono text-[9px] uppercase tracking-[0.28em] text-[#C4A3FF]">VISTAS ACM · STUDENT CHAPTER</p>
               </div>
             </div>
           </motion.div>

@@ -6,9 +6,9 @@ import Footer from "@/components/layout/Footer";
 import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
 
 export const metadata: Metadata = {
-  title: "NEON SYNDICATE · VISTAS ACM",
+  title: "VISTAS ACM · STUDENT CHAPTER",
   description:
-    "NEON SYNDICATE — VISTAS ACM Student Chapter at Vels Institute of Science, Technology and Advanced Studies, Chennai. Explore computing, build practical skills and create through shared experiences.",
+    "VISTAS ACM Student Chapter at Vels Institute of Science, Technology and Advanced Studies, Chennai. Explore computing, build practical skills and create through shared experiences.",
   keywords: [
     "VISTAS ACM",
     "ACM Student Chapter",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Technology",
   ],
   openGraph: {
-    title: "NEON SYNDICATE · VISTAS ACM",
+    title: "VISTAS ACM · STUDENT CHAPTER",
     description: "Ideas into Impact. Build. Lead. Create. Connect.",
     type: "website",
   },

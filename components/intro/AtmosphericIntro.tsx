@@ -89,13 +89,15 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
         ref={revealRef}
         className="relative z-10 flex flex-col items-center px-6 text-center opacity-0"
       >
-        <p className="mb-8 font-mono text-sm font-medium tracking-[0.3em] text-[#C4A3FF]">NS</p>
+        <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(155,92,255,0.5)] font-mono text-[11px] font-medium tracking-tight text-[#C4A3FF] shadow-[0_0_18px_rgba(155,92,255,0.18)]">
+          ACM
+        </div>
         <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.42em] text-[#C5BFD0]">
-          VISTAS ACM · STUDENT CHAPTER
+          STUDENT CHAPTER
         </p>
         <h1 className="font-display text-[clamp(2rem,7vw,4.5rem)] font-black leading-[0.96] tracking-[-0.06em] text-white">
-          NEON
-          <span className="gradient-neon block">SYNDICATE</span>
+          VISTAS
+          <span className="gradient-neon block">ACM</span>
         </h1>
         <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.32em] text-[#C4A3FF]">
           Break the ordinary.

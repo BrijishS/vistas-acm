@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-export const ADMIN_SESSION_COOKIE = "neon_syndicate_admin";
+export const ADMIN_SESSION_COOKIE = "vistas_acm_admin";
 export const ADMIN_SESSION_MAX_AGE_SECONDS = 60 * 60 * 8;
 
 interface AdminAuthConfig {

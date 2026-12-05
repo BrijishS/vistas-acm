@@ -39,16 +39,16 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-8 h-8 rounded-lg border border-[rgba(155,92,255,0.4)] flex items-center justify-center transition-all duration-300 group-hover:border-[#9B5CFF] group-hover:shadow-[0_0_12px_rgba(155,92,255,0.4)]">
-              <span className="font-mono text-xs text-[#9B5CFF] font-medium">
-                NS
+              <span className="font-mono text-[10px] text-[#9B5CFF] font-medium tracking-tight">
+                ACM
               </span>
             </div>
             <div>
               <span className="font-heading font-semibold text-sm text-[#F6F3FA] leading-none block">
-                NEON SYNDICATE
+                VISTAS ACM
               </span>
               <span className="hidden font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest sm:block">
-                VISTAS ACM · STUDENT CHAPTER
+                STUDENT CHAPTER
               </span>
             </div>
           </Link>

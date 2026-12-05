@@ -58,7 +58,7 @@ export default function AdminLoginForm() {
       >
         <div className="mb-8 flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(155,92,255,0.42)] bg-[rgba(155,92,255,0.1)] font-mono text-sm text-[#C4A3FF]">
-            NS
+            ACM
           </div>
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#A69AB5]">VISTAS ACM</p>

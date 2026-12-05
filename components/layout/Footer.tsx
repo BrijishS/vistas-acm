@@ -29,10 +29,10 @@ export default function Footer() {
               </div>
               <div>
                 <span className="font-heading font-semibold text-sm text-[#F6F3FA] leading-none block">
-                  NEON SYNDICATE
+                  VISTAS ACM
                 </span>
                 <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">
-                  VISTAS ACM · STUDENT CHAPTER
+                  STUDENT CHAPTER
                 </span>
               </div>
             </Link>

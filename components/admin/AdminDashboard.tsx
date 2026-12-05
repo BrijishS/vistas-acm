@@ -82,7 +82,7 @@ export default function AdminDashboard() {
           </div>
           {sidebarOpen && (
             <div>
-              <p className="font-heading font-semibold text-white text-xs">NEON / ADMIN</p>
+              <p className="font-heading font-semibold text-white text-xs">VISTAS ACM / ADMIN</p>
               <p className="font-mono text-[8px] text-[#9B90A7] uppercase tracking-widest">Dashboard</p>
             </div>
           )}
