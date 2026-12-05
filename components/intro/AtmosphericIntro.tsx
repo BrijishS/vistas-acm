@@ -1,16 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 
 const SKIP_KEY = "vistas_acm_intro_seen";
 
-export default function AtmosphericIntro({ onComplete }: { onComplete: () => void }) {
-  const revealRef = useRef<HTMLDivElement>(null);
+export default function AtmosphericIntro({
+  onComplete,
+}: {
+  onComplete: () => void;
+}) {
+  const orbitRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const identityRef = useRef<HTMLParagraphElement>(null);
   const completeRef = useRef(onComplete);
   const finishRef = useRef<(() => void) | null>(null);
-  const [showSkip, setShowSkip] = useState(false);
+  const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
     completeRef.current = onComplete;
@@ -19,6 +26,7 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
   useEffect(() => {
     let finished = false;
     let timeline: gsap.core.Timeline | undefined;
+    let fallbackTimer: number | undefined;
 
     const finish = () => {
       if (finished) return;
@@ -26,7 +34,9 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
       try {
         window.sessionStorage.setItem(SKIP_KEY, "1");
       } catch (error) {
-        if (!(error instanceof DOMException && error.name === "SecurityError")) throw error;
+        if (!(error instanceof DOMException && error.name === "SecurityError")) {
+          throw error;
+        }
       }
       completeRef.current();
     };
@@ -36,32 +46,57 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
     try {
       if (window.sessionStorage.getItem(SKIP_KEY)) {
         finish();
-        return;
+        return () => {
+          finishRef.current = null;
+        };
       }
     } catch (error) {
-      if (!(error instanceof DOMException && error.name === "SecurityError")) throw error;
+      if (!(error instanceof DOMException && error.name === "SecurityError")) {
+        throw error;
+      }
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finish();
-      return;
-    }
-
-    const skipTimer = window.setTimeout(() => setShowSkip(true), 900);
-    if (revealRef.current) {
+      fallbackTimer = window.setTimeout(finish, 600);
+    } else if (orbitRef.current && logoRef.current && identityRef.current) {
       timeline = gsap.timeline({ onComplete: finish });
       timeline.fromTo(
-        revealRef.current,
-        { opacity: 0, y: 18, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out" },
+        orbitRef.current,
+        { autoAlpha: 0, scale: 0.78, rotation: -14 },
+        {
+          autoAlpha: 1,
+          scale: 1,
+          rotation: 0,
+          duration: 0.9,
+          ease: "power3.out",
+        },
       );
-      timeline.to({}, { duration: 3.2 });
+      timeline.fromTo(
+        logoRef.current,
+        { autoAlpha: 0, y: 18, scale: 0.88, filter: "blur(10px)" },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.72,
+          ease: "power3.out",
+        },
+        "-=0.45",
+      );
+      timeline.fromTo(
+        identityRef.current,
+        { autoAlpha: 0, y: 8 },
+        { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" },
+        "-=0.12",
+      );
+      timeline.to({}, { duration: 0.3 });
     } else {
       finish();
     }
 
     return () => {
-      if (skipTimer !== undefined) window.clearTimeout(skipTimer);
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
       timeline?.kill();
       finishRef.current = null;
     };
@@ -70,39 +105,53 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
   return (
     <motion.div
       id="atmospheric-intro"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
+      initial={false}
+      exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.015 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: "easeOut" }}
+      className="intro-screen fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
+      aria-label="VISTAS ACM Student Chapter introduction"
+      role="dialog"
+      aria-modal="true"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") finishRef.current?.();
+      }}
     >
-      <div
-        ref={revealRef}
-        className="relative z-10 flex flex-col items-center px-6 text-center opacity-0"
-      >
-        <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(139,53,255,0.5)] font-mono text-[11px] font-medium tracking-tight text-[#C4A3FF] shadow-[0_0_18px_rgba(139,53,255,0.18)]">
-          ACM
+      <div className="intro-ambient" aria-hidden="true" />
+      <div className="intro-orbit intro-orbit-outer" aria-hidden="true" />
+      <div ref={orbitRef} className="intro-orbit intro-orbit-inner" aria-hidden="true" />
+      <div className="intro-particles" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, index) => (
+          <span key={index} />
+        ))}
+      </div>
+
+      <div className="relative z-10 flex flex-col items-center px-6 text-center">
+        <div ref={logoRef} className="intro-logo-card">
+          <Image
+            src="/images/vistas-acm-student-chapter.png"
+            alt="VISTAS ACM Student Chapter"
+            width={235}
+            height={241}
+            priority
+            className="h-auto w-40 sm:w-48 md:w-56"
+          />
         </div>
-        <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.42em] text-[#C8C5D5]">
-          STUDENT CHAPTER
-        </p>
-        <h1 className="font-display text-[clamp(2rem,7vw,4.5rem)] font-black leading-[0.96] tracking-[-0.06em] text-white">
-          VISTAS
-          <span className="gradient-neon block">ACM</span>
-        </h1>
-        <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.32em] text-[#C4A3FF]">
-          Break the ordinary.
+        <p
+          ref={identityRef}
+          className="mt-7 font-mono text-[10px] uppercase tracking-[0.32em] text-[#A7DFFF] sm:text-xs"
+        >
+          BREAK THE ORDINARY.
         </p>
       </div>
 
-      {showSkip && (
-        <button
-          type="button"
-          onClick={() => finishRef.current?.()}
-          className="absolute bottom-7 right-6 z-20 rounded-full border border-[rgba(200,197,213,0.16)] px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8C5D5] transition-colors hover:border-[rgba(139,53,255,0.55)] hover:text-white sm:bottom-9 sm:right-9"
-        >
-          Skip intro <span aria-hidden>→</span>
-        </button>
-      )}
+      <button
+        type="button"
+        autoFocus
+        onClick={() => finishRef.current?.()}
+        className="absolute bottom-7 right-6 z-20 rounded-full border border-blue-200/20 bg-blue-950/30 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-blue-100/80 transition-colors hover:border-cyan-200/50 hover:text-white sm:bottom-9 sm:right-9"
+      >
+        Skip intro <span aria-hidden>→</span>
+      </button>
     </motion.div>
   );
 }

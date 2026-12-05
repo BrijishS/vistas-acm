@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface LoginResponse {
@@ -56,11 +57,14 @@ export default function AdminLoginForm() {
         aria-labelledby="admin-login-title"
       >
         <div className="mb-8 flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(139,53,255,0.42)] bg-[rgba(139,53,255,0.1)] font-mono text-sm text-[#C4A3FF]">
-            ACM
-          </div>
+          <Image
+            src="/images/vistas-acm-student-chapter.png"
+            alt="VISTAS ACM Student Chapter"
+            width={235}
+            height={241}
+            className="h-16 w-[3.95rem] bg-white object-contain"
+          />
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#A69AB5]">VISTAS ACM</p>
             <h1 id="admin-login-title" className="font-heading text-lg font-semibold text-white">Admin sign in</h1>
           </div>
         </div>

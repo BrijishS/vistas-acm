@@ -125,16 +125,98 @@ html.lenis { height: auto; }
 /* ─── Focus ─────────────────────────────────────────────── */
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
 
-/* ─── Intro Screen ──────────────────────────────────────── */
-#atmospheric-intro {
-  position: fixed;
+/* ─── Cinematic Intro ───────────────────────────────────── */
+.intro-screen {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 52% 54% at 50% 46%, rgba(12, 72, 130, 0.48), transparent 76%),
+    radial-gradient(ellipse 80% 75% at 50% 50%, rgba(4, 24, 53, 0.92), transparent 100%),
+    #020713;
+  touch-action: none;
+}
+
+.intro-ambient {
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 28% 22% at 50% 42%, rgba(31, 166, 255, 0.2), transparent 75%),
+    radial-gradient(ellipse 48% 38% at 50% 52%, rgba(4, 94, 171, 0.15), transparent 72%);
+  filter: blur(26px);
+  animation: intro-ambient-breathe 3s ease-in-out infinite alternate;
+}
+
+.intro-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(75, 186, 255, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.intro-orbit-outer {
+  width: min(84vw, 460px);
+  box-shadow: 0 0 34px rgba(34, 157, 255, 0.07), inset 0 0 32px rgba(34, 157, 255, 0.035);
+}
+
+.intro-orbit-inner {
+  width: min(66vw, 350px);
+  border-color: rgba(57, 191, 255, 0.28);
+  border-style: dashed;
+  animation: intro-orbit-spin 24s linear infinite;
+}
+
+.intro-logo-card {
+  background: #fff;
+  box-shadow: 0 0 32px rgba(30, 157, 255, 0.14), 0 0 90px rgba(15, 103, 205, 0.15);
+  will-change: transform, opacity, filter;
+}
+
+.intro-particles {
+  position: absolute;
   inset: 0;
-  z-index: 9999;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-particles span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #86d8ff;
+  box-shadow: 0 0 10px rgba(75, 190, 255, 0.8);
+  animation: intro-particle-glint 2.4s ease-in-out infinite alternate;
+}
+
+.intro-particles span:nth-child(1) { transform: rotate(12deg) translateX(min(39vw, 215px)); animation-delay: -0.3s; }
+.intro-particles span:nth-child(2) { transform: rotate(49deg) translateX(min(36vw, 195px)); animation-delay: -1.2s; }
+.intro-particles span:nth-child(3) { transform: rotate(87deg) translateX(min(42vw, 230px)); animation-delay: -0.8s; }
+.intro-particles span:nth-child(4) { transform: rotate(126deg) translateX(min(34vw, 185px)); animation-delay: -1.7s; }
+.intro-particles span:nth-child(5) { transform: rotate(163deg) translateX(min(40vw, 220px)); animation-delay: -0.5s; }
+.intro-particles span:nth-child(6) { transform: rotate(201deg) translateX(min(35vw, 190px)); animation-delay: -1.4s; }
+.intro-particles span:nth-child(7) { transform: rotate(239deg) translateX(min(43vw, 235px)); animation-delay: -0.9s; }
+.intro-particles span:nth-child(8) { transform: rotate(277deg) translateX(min(36vw, 195px)); animation-delay: -2s; }
+.intro-particles span:nth-child(9) { transform: rotate(315deg) translateX(min(41vw, 225px)); animation-delay: -0.6s; }
+.intro-particles span:nth-child(10) { transform: rotate(345deg) translateX(min(33vw, 180px)); animation-delay: -1.5s; }
+
+@keyframes intro-orbit-spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes intro-ambient-breathe {
+  from { opacity: 0.65; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes intro-particle-glint {
+  from { opacity: 0.18; filter: brightness(0.8); }
+  to { opacity: 0.9; filter: brightness(1.4); }
 }
 /* ─── Animated Underline ────────────────────────────────── */
 .link-underline {
@@ -230,6 +312,11 @@ html.lenis { height: auto; }
     animation: none;
   }
   .team-scroll-indicator { animation: none; }
+  .intro-ambient,
+  .intro-orbit-inner,
+  .intro-particles span {
+    animation: none;
+  }
   .team-scroll-reveal {
     opacity: 1 !important;
     clip-path: none !important;

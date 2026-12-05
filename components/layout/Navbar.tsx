@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const primaryLinks = [
@@ -52,18 +53,19 @@ export default function Navbar() {
         aria-label="Primary navigation"
       >
         <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(139,53,255,0.45)] font-mono text-[10px] font-medium tracking-tight text-[#8B35FF] transition-colors group-hover:border-[#8B35FF]">
-              ACM
-            </span>
-            <span>
-              <span className="block font-heading text-sm font-semibold leading-none text-[#F8F7FF]">
-                VISTAS ACM
-              </span>
-              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.16em] text-[#C8C5D5] sm:block">
-                Student Chapter
-              </span>
-            </span>
+          <Link
+            href="/"
+            aria-label="VISTAS ACM Student Chapter home"
+            className="group flex shrink-0 items-center"
+          >
+            <Image
+              src="/images/vistas-acm-student-chapter.png"
+              alt="VISTAS ACM Student Chapter"
+              width={235}
+              height={241}
+              priority
+              className="h-12 w-[2.95rem] bg-white object-contain transition-transform group-hover:scale-[1.03] sm:h-14 sm:w-[3.45rem]"
+            />
           </Link>
 
           <ul className="hidden items-center gap-0.5 xl:flex">

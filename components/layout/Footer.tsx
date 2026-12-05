@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const footerLinks = [
   { label: "Home", href: "/" },
@@ -21,18 +22,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-2 group mb-4">
-              <div className="w-9 h-9 rounded-lg border border-[rgba(139,53,255,0.4)] flex items-center justify-center">
-                <span className="font-mono text-xs text-[#8B35FF] font-medium">ACM</span>
-              </div>
-              <div>
-                <span className="font-heading font-semibold text-sm text-[#F8F7FF] leading-none block">
-                  VISTAS ACM
-                </span>
-                <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">
-                  STUDENT CHAPTER
-                </span>
-              </div>
+            <Link
+              href="/"
+              aria-label="VISTAS ACM Student Chapter home"
+              className="mb-4 inline-flex items-center"
+            >
+              <Image
+                src="/images/vistas-acm-student-chapter.png"
+                alt="VISTAS ACM Student Chapter"
+                width={235}
+                height={241}
+                className="h-16 w-[3.95rem] bg-white object-contain"
+              />
             </Link>
             <p className="font-body text-sm text-[#A69AB5] leading-relaxed mt-4 max-w-xs">
               A student community at Vels Institute of Science, Technology and

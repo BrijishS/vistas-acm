@@ -4,6 +4,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
+import { IntroProvider } from "@/components/providers/IntroProvider";
 
 export const metadata: Metadata = {
   title: "VISTAS ACM · STUDENT CHAPTER",
@@ -22,6 +23,9 @@ export const metadata: Metadata = {
     title: "VISTAS ACM · STUDENT CHAPTER",
     description: "Ideas into Impact. Build. Lead. Create. Connect.",
     type: "website",
+  },
+  icons: {
+    icon: "/images/vistas-acm-student-chapter.png",
   },
 };
 
@@ -47,11 +51,13 @@ export default function RootLayout({
       <body className="text-[#F8F7FF] antialiased">
         <GlobalCinematicBackground />
         <div className="site-content">
-          <SmoothScrollProvider>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </SmoothScrollProvider>
+          <IntroProvider>
+            <SmoothScrollProvider>
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+            </SmoothScrollProvider>
+          </IntroProvider>
         </div>
       </body>
     </html>
