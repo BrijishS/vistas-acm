@@ -27,7 +27,7 @@ vistas-acm/
 │   ├── team/page.tsx
 │   ├── gallery/page.tsx
 │   └── contact/page.tsx
-│   ├── admin/              # Server-authenticated, read-only admin view
+│   ├── admin/              # Server-authenticated admin tools
 │   └── api/admin/          # Admin session endpoints
 ├── components/
 │   ├── intro/              # Atmospheric intro animation
@@ -67,7 +67,8 @@ npm start
 1. Push to GitHub
 2. Connect repo to Vercel
 3. Set framework to Next.js (auto-detected)
-4. Set `ADMIN_PASSWORD` (at least 12 characters) and `ADMIN_SESSION_SECRET` (at least 32 bytes) as deployment secrets to enable admin sign-in.
+4. Configure `ADMIN_PASSWORD` (at least 12 characters), `ADMIN_SESSION_SECRET` (at least 32 bytes), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` as deployment environment variables.
+5. Apply the SQL migrations in `supabase/migrations/` to the configured Supabase project. The service-role key must remain server-only.
 
 ## 📝 Adding Content
 
@@ -128,6 +129,18 @@ Place images in `public/images/gallery/`.
 | Muted | `#A69AB5` |
 | Display / heading / body | Sora / Space Grotesk / Inter |
 
+## 📰 Newsroom
+
+The public `/news` page and homepage updates section read published items from
+Supabase. Authorized administrators can create, edit, delete, draft, publish,
+and schedule announcements from Admin → Newsroom. Categories include
+technical articles, event summaries, achievements, competitions, workshop
+reports, and newsletters. Scheduled items remain hidden until their publication
+time.
+
+The newsroom is unavailable until Supabase and the database migrations are
+configured. It does not create sample or fabricated chapter updates.
+
 ## ✅ Features
 
 - [x] Atmospheric intro reveal animated with GSAP
@@ -139,7 +152,8 @@ Place images in `public/images/gallery/`.
 - [x] Team directory with bio modal
 - [x] Gallery lightbox and category filter when images are published
 - [x] Contact form with native validation (client-side demo; message delivery is not configured)
-- [x] Server-verified admin sign-in and read-only dashboard
+- [x] Server-verified admin sign-in and protected content APIs
+- [x] Supabase-backed newsroom drafts, publishing, and scheduling (requires project configuration)
 - [x] Reduced-motion support
 - [x] Zero TypeScript errors
 - [x] Ready for Vercel deployment

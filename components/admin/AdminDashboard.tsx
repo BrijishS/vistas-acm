@@ -7,6 +7,7 @@ import { events, type Event } from "@/data/events";
 import { projects, type Project } from "@/data/projects";
 import { teamMembers as team } from "@/data/team";
 import { galleryItems as gallery, type GalleryItem } from "@/data/gallery";
+import AnnouncementStudio from "@/components/admin/AnnouncementStudio";
 
 type Tab =
   | "overview"
@@ -23,7 +24,7 @@ const NAV: { id: Tab; label: string; icon: string }[] = [
   { id: "projects", label: "Projects", icon: "🗂" },
   { id: "team", label: "Team", icon: "👥" },
   { id: "gallery", label: "Gallery", icon: "🖼" },
-  { id: "announcements", label: "Announcements", icon: "📢" },
+  { id: "announcements", label: "Newsroom", icon: "📰" },
   { id: "memberships", label: "Memberships", icon: "🪪" },
 ];
 
@@ -194,7 +195,9 @@ export default function AdminDashboard() {
         {/* Top bar */}
         <div className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(139,53,255,0.08)] px-8 py-4 flex items-center justify-between">
           <div>
-            <h1 className="font-heading font-semibold text-white text-sm capitalize">{tab}</h1>
+            <h1 className="font-heading font-semibold text-white text-sm">
+              {NAV.find((item) => item.id === tab)?.label ?? tab}
+            </h1>
             <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">VISTAS ACM Control Panel</p>
           </div>
           <div className="flex items-center gap-2">
@@ -369,7 +372,7 @@ export default function AdminDashboard() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <EmptyState label="Announcements" />
+                <AnnouncementStudio />
               </motion.div>
             )}
 

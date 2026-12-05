@@ -15,6 +15,7 @@ const primaryLinks = [
 ];
 
 const moreLinks = [
+  { label: "Newsroom", href: "/news" },
   { label: "Technical Domains", href: "/domains" },
   { label: "Courses / Workshops", href: "/courses" },
   { label: "Activity Reports", href: "/reports" },

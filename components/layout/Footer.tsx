@@ -5,6 +5,7 @@ const footerLinks = [
   { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Events", href: "/events" },
+  { label: "Newsroom", href: "/news" },
   { label: "Courses / Workshops", href: "/courses" },
   { label: "Projects", href: "/projects" },
   { label: "Activity Reports", href: "/reports" },

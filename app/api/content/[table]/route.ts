@@ -39,9 +39,10 @@ export async function GET(
   } else if (table === "projects") {
     query = query.eq("published", true).order("display_order");
   } else if (table === "announcements") {
-    query = query.eq("published", true).order("published_at", {
-      ascending: false,
-    });
+    query = query
+      .eq("published", true)
+      .lte("published_at", new Date().toISOString())
+      .order("published_at", { ascending: false });
   } else if (table === "gallery_items") {
     query = query.eq("published", true).order("display_order");
   }

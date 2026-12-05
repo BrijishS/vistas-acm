@@ -5,6 +5,7 @@ import {
   verifyAdminSession,
 } from "@/app/admin/auth";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { validateAnnouncementRecord } from "@/lib/news";
 
 const TABLES = new Set([
   "team_members",
@@ -31,7 +32,7 @@ const FIELD_ALLOWLISTS: Record<string, Set<string>> = {
     "live_url","author","tags","published","display_order","created_at","updated_at",
   ]),
   announcements: new Set([
-    "title","body","published","published_at","created_at","updated_at",
+    "title","summary","body","category","published","published_at","created_at","updated_at",
   ]),
   gallery_items: new Set([
     "src","alt","caption","category","event_id","date","published",
@@ -124,6 +125,15 @@ export async function POST(
   if (!record) {
     return NextResponse.json({ error: "Invalid record." }, { status: 400 });
   }
+  if (table === "announcements") {
+    const validationError = validateAnnouncementRecord(record, true);
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
+    }
+    if (typeof record.title === "string") {
+      record.title = record.title.trim();
+    }
+  }
 
   const supabase = getSupabaseAdminClient();
   if (!supabase) {
@@ -179,6 +189,13 @@ export async function PATCH(
   const record = sanitizeRecord(table, payload);
   if (!record) {
     return NextResponse.json({ error: "Invalid record." }, { status: 400 });
+  }
+  if (table === "announcements") {
+    const validationError = validateAnnouncementRecord(record);
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
+    }
+    if (typeof record.title === "string") record.title = record.title.trim();
   }
   const source = payload as Record<string, unknown>;
   const id = source.id;
