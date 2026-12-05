@@ -223,10 +223,30 @@ html.lenis { height: auto; }
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 76% 58% at 12% 0%, rgba(20, 125, 204, 0.12), transparent 70%),
-    radial-gradient(ellipse 54% 52% at 88% 38%, rgba(40, 184, 255, 0.035), transparent 72%),
-    radial-gradient(ellipse 78% 62% at 48% 100%, rgba(20, 125, 204, 0.055), transparent 72%),
-    var(--bg);
+    radial-gradient(ellipse 54% 38% at 82% 4%, rgba(20, 125, 204, 0.045), transparent 76%),
+    radial-gradient(ellipse 70% 28% at 50% 100%, rgba(20, 94, 151, 0.055), transparent 78%),
+    linear-gradient(180deg, #080B12 0%, #090E16 52%, #080B12 100%);
+}
+
+.global-cinematic-bg::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.42;
+  background:
+    linear-gradient(154deg, transparent 47%, rgba(45, 154, 218, 0.018) 49.8%, rgba(64, 179, 241, 0.026) 50%, transparent 51.1%),
+    linear-gradient(158deg, transparent 55%, rgba(37, 130, 195, 0.014) 55.5%, transparent 56.2%);
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 44%, #000 84%, transparent);
+}
+
+.global-cinematic-bg::after {
+  position: absolute;
+  right: 18%;
+  bottom: -12%;
+  left: 18%;
+  height: 34%;
+  content: "";
+  background: radial-gradient(ellipse at 50% 0%, rgba(38, 112, 163, 0.045), transparent 72%);
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────── */
@@ -245,9 +265,44 @@ html.lenis { height: auto; }
 .intro-screen {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 44% 55% at 50% 48%, rgba(18, 83, 142, 0.15), transparent 76%),
+    radial-gradient(ellipse 42% 42% at 50% 38%, rgba(18, 83, 142, 0.17), transparent 76%),
+    radial-gradient(ellipse 78% 22% at 50% 100%, rgba(13, 61, 100, 0.15), transparent 78%),
     linear-gradient(180deg, #05080E 0%, #080D15 100%);
   touch-action: none;
+}
+
+.intro-screen::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  opacity: 0.72;
+  pointer-events: none;
+  background:
+    linear-gradient(154deg, transparent 47%, rgba(45, 154, 218, 0.045) 49.8%, rgba(64, 179, 241, 0.06) 50%, transparent 51.1%),
+    linear-gradient(158deg, transparent 55%, rgba(37, 130, 195, 0.032) 55.5%, transparent 56.2%);
+  mask-image: linear-gradient(to bottom, transparent 5%, #000 34%, #000 76%, transparent 100%);
+  transform: translate3d(-0.4%, 0, 0);
+  animation: intro-light-drift 24s ease-in-out infinite alternate;
+}
+
+.intro-screen::after {
+  position: absolute;
+  right: 12%;
+  bottom: -9%;
+  left: 12%;
+  z-index: 0;
+  height: 32%;
+  content: "";
+  opacity: 0.7;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(52, 141, 194, 0.1), transparent 72%);
+}
+
+@keyframes intro-light-drift {
+  to {
+    transform: translate3d(0.4%, -0.35%, 0) scale(1.015);
+  }
 }
 
 .intro-ambient {
@@ -355,6 +410,19 @@ html.lenis { height: auto; }
   );
   box-shadow: 0 0 14px rgba(65, 176, 244, 0.3);
   pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .intro-screen::before {
+    opacity: 0.5;
+    background:
+      linear-gradient(154deg, transparent 47%, rgba(45, 154, 218, 0.035) 49.8%, rgba(64, 179, 241, 0.045) 50%, transparent 51.1%),
+      linear-gradient(158deg, transparent 55%, rgba(37, 130, 195, 0.024) 55.5%, transparent 56.2%);
+  }
+
+  .global-cinematic-bg::before {
+    opacity: 0.28;
+  }
 }
 
 .intro-skip {
@@ -497,6 +565,10 @@ html.lenis { height: auto; }
   }
   .team-scroll-indicator { animation: none; }
   .intro-ambient { transform: none; }
+  .intro-screen::before {
+    animation: none;
+    transform: none;
+  }
   .team-scroll-reveal {
     opacity: 1 !important;
     clip-path: none !important;
