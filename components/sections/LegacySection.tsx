@@ -1,95 +1,58 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { milestones } from "@/data/milestones";
 import { FadeUp } from "@/components/ui/Animated";
+import Link from "next/link";
 
 export default function LegacySection() {
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  // Auto-advance milestone highlight
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIdx((i) => (i + 1) % milestones.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <section id="legacy" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">06 / Legacy</span>
+    <section id="chapter-journey" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <FadeUp>
+          <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-[#8B35FF]">
+            Our chapter / milestones
+          </p>
+          <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <h2 className="max-w-2xl font-display text-[clamp(2.3rem,6vw,4.2rem)] font-bold leading-[0.98] tracking-tight text-[#F8F7FF]">
+              A chapter in<br />
+              <span className="gradient-neon">the making.</span>
+            </h2>
+            <p className="max-w-md font-body text-sm leading-relaxed text-[#C8C5D5]">
+              A concise record of verified milestones in the VISTAS ACM
+              Student Chapter&apos;s journey.
+            </p>
+          </div>
         </FadeUp>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left: headline */}
-          <div>
-            <FadeUp delay={0.1}>
-              <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-6">
-                ACM<br /><span className="gradient-neon">Legacy.</span>
-              </h2>
-            </FadeUp>
-            <FadeUp delay={0.2}>
-              <p className="font-body text-[#C5BFD0] text-lg leading-relaxed mb-10">
-                A journey of innovation. Tracing the milestones that define our chapter from its founding to today.
-              </p>
-            </FadeUp>
-
-            {/* Active milestone detail */}
-            <FadeUp delay={0.3}>
-              <motion.div
-                key={activeIdx}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="glass-card rounded-2xl p-7"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(155,92,255,0.1)] border border-[rgba(155,92,255,0.3)] flex items-center justify-center">
-                    <span className="text-[#9B5CFF] text-sm">{milestones[activeIdx].icon}</span>
-                  </div>
-                  <span className="font-mono text-xs text-[#9B5CFF] uppercase tracking-widest">
-                    {milestones[activeIdx].year}
+        <div className="grid gap-4 md:grid-cols-2">
+          {milestones.map((milestone, index) => (
+            <FadeUp key={`${milestone.year}-${milestone.title}`} delay={index * 0.1}>
+              <article className="glass-card h-full rounded-2xl p-7 sm:p-8">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B35FF]">
+                    {milestone.year}
+                  </span>
+                  <span aria-hidden className="font-mono text-lg text-[#8B35FF]">
+                    {milestone.icon}
                   </span>
                 </div>
-                <h3 className="font-heading font-semibold text-white text-xl mb-3">
-                  {milestones[activeIdx].title}
+                <h3 className="font-heading text-xl font-semibold text-[#F8F7FF]">
+                  {milestone.title}
                 </h3>
-                <p className="font-body text-[#C5BFD0] text-sm leading-relaxed">
-                  {milestones[activeIdx].description}
+                <p className="mt-3 font-body text-sm leading-relaxed text-[#C8C5D5]">
+                  {milestone.description}
                 </p>
-              </motion.div>
+              </article>
             </FadeUp>
-          </div>
-
-          {/* Right: milestone selector */}
-          <div>
-            <FadeUp delay={0.2}>
-              <div className="flex flex-col gap-7">
-                {milestones.map((m, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveIdx(i)}
-                    className="group flex items-start gap-5 text-left"
-                  >
-                    <span className={`min-w-20 pt-1 font-mono text-[10px] uppercase tracking-widest transition-colors ${
-                      activeIdx === i ? "text-[#9B5CFF]" : "text-[#A69AB5] group-hover:text-[#C5BFD0]"
-                    }`}>
-                      {m.year}
-                    </span>
-                    <span className={`font-heading text-sm font-medium leading-relaxed transition-colors ${
-                      activeIdx === i ? "text-white" : "text-[#C5BFD0] group-hover:text-white"
-                    }`}>
-                      {m.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </FadeUp>
-          </div>
+          ))}
         </div>
+
+        <FadeUp delay={0.2}>
+          <Link
+            href="/reports"
+            className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8B35FF] transition-colors hover:text-[#F8F7FF]"
+          >
+            View activity reports <span aria-hidden>→</span>
+          </Link>
+        </FadeUp>
       </div>
     </section>
   );

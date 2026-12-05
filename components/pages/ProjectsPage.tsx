@@ -5,24 +5,24 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function ProjectsPage() {
   return (
-    <div className="bg-[#070610] text-[#F6F3FA] min-h-screen">
+    <div className="bg-[#070610] text-[#F8F7FF] min-h-screen">
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp><p className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Projects</p></FadeUp>
+          <FadeUp><p className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Projects</p></FadeUp>
           <FadeUp delay={0.1}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Made to<br /><span className="gradient-neon">matter.</span>
             </h1>
           </FadeUp>
           <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#C5BFD0] max-w-2xl leading-relaxed">
+            <p className="font-body text-xl text-[#C8C5D5] max-w-2xl leading-relaxed">
               A showcase for ideas built by curious people, from first prototypes to collaborative projects and experiments.
             </p>
           </FadeUp>
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 bg-[#0B0815] border-y border-[rgba(198,190,211,0.08)]">
+      <section className="py-12 sm:py-14 bg-[#0B0815] border-y border-[rgba(200,197,213,0.08)]">
         <div className="max-w-6xl mx-auto px-6">
           <FadeUp>
             <div className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
                 <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-2">Ideas deserve to be built.</h2>
                 <p className="font-body text-[#D8D2DF] text-sm">A showcase of experiments, useful tools and collaborative work from our community.</p>
               </div>
-              <div className="flex shrink-0 items-center gap-4 rounded-xl border border-[rgba(198,190,211,0.1)] bg-[#070610]/60 px-5 py-4">
+              <div className="flex shrink-0 items-center gap-4 rounded-xl border border-[rgba(200,197,213,0.1)] bg-[#070610]/60 px-5 py-4">
                 <span className="font-display text-3xl font-semibold text-white">{String(projects.length).padStart(2, "0")}</span>
                 <div>
                   <p className="font-mono text-[9px] text-[#C4A3FF] uppercase tracking-[0.16em]">Published projects</p>
@@ -53,7 +53,7 @@ export default function ProjectsPage() {
           {projects.length === 0 ? (
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
-                <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
+                <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#110D20]">
                   <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                     <span className="font-mono text-5xl text-[#C4A3FF]/80">&lt;/&gt;</span>
                   </div>
@@ -66,7 +66,7 @@ export default function ProjectsPage() {
                     There are no published projects to display yet. Verified project details and links will appear here when the community submits them.
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(198,190,211,0.12)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-[#C5BFD0]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(200,197,213,0.12)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-[#C8C5D5]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#C8C1D2]" /> Awaiting published projects
                     </span>
                     <span className="font-mono text-[9px] text-[#A69AB5]">{projects.length.toString().padStart(2, "0")} in the showcase</span>
@@ -96,10 +96,10 @@ export default function ProjectsPage() {
                       <p className="font-body text-[#D8D2DF] text-sm leading-relaxed mb-6">{project.description}</p>
                       <div className="flex flex-wrap gap-2 mb-6">
                         {project.techStack.map((tech) => (
-                          <span key={tech} className="px-2.5 py-1.5 rounded-lg bg-[rgba(155,92,255,0.08)] border border-[rgba(155,92,255,0.18)] font-mono text-[9px] text-[#D8D2DF] uppercase tracking-wider">{tech}</span>
+                          <span key={tech} className="px-2.5 py-1.5 rounded-lg bg-[rgba(139,53,255,0.08)] border border-[rgba(139,53,255,0.18)] font-mono text-[9px] text-[#D8D2DF] uppercase tracking-wider">{tech}</span>
                         ))}
                       </div>
-                      <div className="mt-auto flex flex-wrap gap-5 border-t border-[rgba(198,190,211,0.1)] pt-5">
+                      <div className="mt-auto flex flex-wrap gap-5 border-t border-[rgba(200,197,213,0.1)] pt-5">
                         {project.githubUrl && (
                           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] text-[#C4A3FF] hover:text-white transition-colors uppercase tracking-widest">GitHub ↗</a>
                         )}

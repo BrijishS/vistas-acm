@@ -20,10 +20,4 @@ export const milestones: Milestone[] = [
     description: "Formation of the founding executive council: President, Vice President, Secretary, Treasurer and core committee members.",
     icon: "◈",
   },
-  {
-    year: "2025 →",
-    title: "The Journey Continues",
-    description: "Workshops, events, projects and collaborations being planned by the chapter team. The best is ahead.",
-    icon: "→",
-  },
 ];

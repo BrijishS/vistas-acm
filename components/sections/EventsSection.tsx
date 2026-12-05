@@ -11,7 +11,7 @@ export default function EventsSection() {
     <section id="events" className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">03 / Events</span>
+          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">03 / Events</span>
         </FadeUp>
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
@@ -21,16 +21,21 @@ export default function EventsSection() {
             </h2>
           </FadeUp>
           <FadeUp delay={0.2}>
-            <Link href="/events" className="inline-flex items-center gap-2 font-mono text-xs text-[#9B5CFF] hover:text-white transition-colors link-underline uppercase tracking-widest">
-              All events ↗
-            </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <Link href="/events" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+                All events ↗
+              </Link>
+              <Link href="/courses" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+                Courses / workshops →
+              </Link>
+            </div>
           </FadeUp>
         </div>
 
         {featured.length === 0 ? (
           <FadeUp delay={0.1}>
             <div className="glass-card rounded-3xl overflow-hidden grid md:grid-cols-[0.7fr_1.3fr] min-h-[260px]">
-              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
+              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(200,197,213,0.1)] bg-[#110D20]">
                 <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                   <span className="font-display text-6xl text-[#C4A3FF]/80">◎</span>
                 </div>
@@ -60,15 +65,15 @@ export default function EventsSection() {
                   )}
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-3">
-                      <span className={`font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded ${event.type === "upcoming" ? "text-[#9B5CFF] bg-[rgba(155,92,255,0.1)]" : "text-[#A69AB5] bg-[rgba(198,190,211,0.05)]"}`}>
+                      <span className={`font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded ${event.type === "upcoming" ? "text-[#8B35FF] bg-[rgba(139,53,255,0.1)]" : "text-[#A69AB5] bg-[rgba(200,197,213,0.05)]"}`}>
                         {event.type === "upcoming" ? "Upcoming" : "Past"}
                       </span>
                       <span className="font-mono text-[9px] text-[#A69AB5]">{event.date}</span>
                     </div>
                     <h3 className="font-heading font-semibold text-white text-lg mb-2">{event.title}</h3>
-                    <p className="font-body text-[#C5BFD0] text-sm leading-relaxed line-clamp-3">{event.description}</p>
+                    <p className="font-body text-[#C8C5D5] text-sm leading-relaxed line-clamp-3">{event.description}</p>
                     {event.registrationLink && event.type === "upcoming" && (
-                      <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 font-mono text-xs text-[#9B5CFF] hover:text-white transition-colors uppercase tracking-widest">
+                      <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors uppercase tracking-widest">
                         Register ↗
                       </a>
                     )}

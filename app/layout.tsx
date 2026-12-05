@@ -44,7 +44,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="text-[#F6F3FA] antialiased">
+      <body className="text-[#F8F7FF] antialiased">
         <GlobalCinematicBackground />
         <div className="site-content">
           <SmoothScrollProvider>

@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { domains } from "@/data/domains";
-import { teamMembers } from "@/data/team";
+import { teamDirectoryMembers } from "@/data/team";
+import { chapterInfo } from "@/data/chapter";
 
 export default function HeroSection() {
   return (
@@ -17,7 +18,7 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
               className="flex items-center gap-3 mb-7"
             >
-              <div className="w-7 h-px bg-[#9B5CFF]" />
+              <div className="w-7 h-px bg-[#8B35FF]" />
               <span className="font-mono text-[10px] text-[#C4A3FF] uppercase tracking-[0.38em] sm:tracking-[0.5em]">
                 VISTAS ACM · STUDENT CHAPTER
               </span>
@@ -52,15 +53,15 @@ export default function HeroSection() {
             >
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#9B5CFF] hover:bg-[#EA2FFF] text-[#070610] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(155,92,255,0.25)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#8B35FF] hover:bg-[#E600FF] text-[#070610] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(139,53,255,0.25)] hover:-translate-y-0.5"
               >
                 Explore the chapter <span aria-hidden>↗</span>
               </Link>
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[rgba(198,190,211,0.2)] text-[#F6F3FA] font-heading font-semibold text-sm hover:border-[#9B5CFF] hover:bg-[rgba(155,92,255,0.05)] transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[rgba(200,197,213,0.2)] text-[#F8F7FF] font-heading font-semibold text-sm hover:border-[#8B35FF] hover:bg-[rgba(139,53,255,0.05)] transition-all duration-300"
               >
-                Discover Events <span className="text-[#9B5CFF]" aria-hidden>→</span>
+                Discover Events <span className="text-[#8B35FF]" aria-hidden>→</span>
               </Link>
             </motion.div>
 
@@ -71,12 +72,12 @@ export default function HeroSection() {
               className="mt-12 pt-6 grid grid-cols-3 gap-5 max-w-lg"
             >
               {[
-                { value: teamMembers.length.toString().padStart(2, "0"), label: "Team members" },
+                { value: teamDirectoryMembers.length.toString().padStart(2, "0"), label: "Team members" },
                 { value: domains.length.toString().padStart(2, "0"), label: "Tech domains" },
-                { value: "∞", label: "Ways to contribute" },
+                { value: chapterInfo.charterDate, label: "Chartered" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-display font-bold text-2xl sm:text-3xl text-[#F6F3FA]">{stat.value}</p>
+                  <p className="font-display font-bold text-[clamp(1rem,4vw,1.875rem)] text-[#F8F7FF]">{stat.value}</p>
                   <p className="font-mono text-[9px] sm:text-[10px] text-[#C8C1D2] uppercase tracking-[0.12em] mt-1">{stat.label}</p>
                 </div>
               ))}
@@ -112,7 +113,7 @@ export default function HeroSection() {
         className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Scroll</span>
-        <div className="w-px h-10 bg-gradient-to-b from-[rgba(155,92,255,0.5)] to-transparent animate-pulse" />
+        <div className="w-px h-10 bg-gradient-to-b from-[rgba(139,53,255,0.5)] to-transparent animate-pulse" />
       </motion.div>
     </section>
   );

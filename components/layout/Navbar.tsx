@@ -4,15 +4,30 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = [
+const primaryLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Domains", href: "/domains" },
+  { label: "Team", href: "/team" },
   { label: "Events", href: "/events" },
   { label: "Projects", href: "/projects" },
-  { label: "Our Crew", href: "/team" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+];
+
+const moreLinks = [
+  { label: "Technical Domains", href: "/domains" },
+  { label: "Courses / Workshops", href: "/courses" },
+  { label: "Activity Reports", href: "/reports" },
+];
+
+const mobileLinks = [
+  ...primaryLinks.slice(0, 4),
+  moreLinks[0],
+  moreLinks[1],
+  primaryLinks[4],
+  moreLinks[2],
+  primaryLinks[5],
+  primaryLinks[6],
 ];
 
 export default function Navbar() {
@@ -28,66 +43,81 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl rounded-2xl transition-all duration-500 ${
+        className={`fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-7xl -translate-x-1/2 rounded-2xl transition-all duration-300 ${
           scrolled
-            ? "glass shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
-            : "bg-transparent"
+            ? "glass shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+            : "border border-transparent bg-transparent"
         }`}
         aria-label="Primary navigation"
       >
-        <div className="flex items-center justify-between px-5 py-3">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg border border-[rgba(155,92,255,0.4)] flex items-center justify-center transition-all duration-300 group-hover:border-[#9B5CFF] group-hover:shadow-[0_0_12px_rgba(155,92,255,0.4)]">
-              <span className="font-mono text-[10px] text-[#9B5CFF] font-medium tracking-tight">
-                ACM
-              </span>
-            </div>
-            <div>
-              <span className="font-heading font-semibold text-sm text-[#F6F3FA] leading-none block">
+        <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(139,53,255,0.45)] font-mono text-[10px] font-medium tracking-tight text-[#8B35FF] transition-colors group-hover:border-[#8B35FF]">
+              ACM
+            </span>
+            <span>
+              <span className="block font-heading text-sm font-semibold leading-none text-[#F8F7FF]">
                 VISTAS ACM
               </span>
-              <span className="hidden font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest sm:block">
-                STUDENT CHAPTER
+              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.16em] text-[#C8C5D5] sm:block">
+                Student Chapter
               </span>
-            </div>
+            </span>
           </Link>
 
-          {/* Desktop nav links */}
-          <ul className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
+          <ul className="hidden items-center gap-0.5 xl:flex">
+            {primaryLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="relative px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#C5BFD0] hover:text-[#F6F3FA] transition-colors duration-200 link-underline"
+                  className="link-underline whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
+            <li className="relative">
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF] [&::-webkit-details-marker]:hidden">
+                  More
+                  <span aria-hidden className="text-[9px] transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <ul className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#0B0815]/95 p-2 shadow-xl backdrop-blur-xl">
+                  {moreLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={(event) => {
+                          const menu = event.currentTarget.closest("details");
+                          if (menu) menu.open = false;
+                        }}
+                        className="block rounded-lg px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#C8C5D5] transition-colors hover:bg-white/[0.04] hover:text-[#F8F7FF]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
           </ul>
 
-          {/* CTA + Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
-              href="/contact"
-              className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#9B5CFF] hover:bg-[#EA2FFF] text-[#070610] font-heading font-semibold text-xs transition-all duration-300 hover:shadow-[0_0_20px_rgba(155,92,255,0.4)]"
+              href="/#membership"
+              className="hidden items-center gap-1.5 rounded-lg bg-[#8B35FF] px-4 py-2 font-heading text-xs font-semibold text-[#070610] transition-colors hover:bg-[#E600FF] sm:flex"
             >
-              Join ACM
-              <span className="text-xs">↗</span>
+              Join ACM <span aria-hidden>↗</span>
             </Link>
-
             <button
-              className="lg:hidden p-2 text-[#C5BFD0] hover:text-[#F6F3FA] transition-colors"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
+              type="button"
+              className="rounded-lg p-2 text-[#C8C5D5] transition-colors hover:text-[#F8F7FF] xl:hidden"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? "mobile-navigation" : undefined}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-              >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 {menuOpen ? (
                   <>
                     <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -106,54 +136,50 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-40 glass flex flex-col pt-24 pb-10 px-6 lg:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="glass fixed inset-0 z-40 flex flex-col overflow-y-auto px-6 pb-8 pt-24 xl:hidden"
           >
-            <ul className="flex flex-col gap-1 mt-4">
-              {navLinks.map((link, i) => (
+            <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
+              {mobileLinks.map((link, index) => (
                 <motion.li
                   key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: index * 0.025 }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between py-4 border-b border-[rgba(198,190,211,0.08)] font-heading text-xl text-[#F6F3FA] hover:text-[#9B5CFF] transition-colors"
+                    className="flex items-center justify-between border-b border-[rgba(200,197,213,0.08)] py-3.5 font-heading text-lg text-[#F8F7FF] transition-colors hover:text-[#8B35FF]"
                   >
                     {link.label}
-                    <span className="text-[#9B5CFF] text-sm">→</span>
+                    <span aria-hidden className="text-sm text-[#8B35FF]">→</span>
                   </Link>
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-8">
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="block w-full text-center px-6 py-3 rounded-xl bg-[#9B5CFF] text-[#070610] font-heading font-semibold transition-all duration-300"
-              >
-                Join ACM ↗
-              </Link>
-            </div>
-            <div className="mt-auto flex items-center gap-2 text-[#A69AB5]">
-              <a
-                href="https://www.instagram.com/vistas_acm/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs hover:text-[#9B5CFF] transition-colors"
-              >
-                @vistas_acm
-              </a>
-            </div>
+            <Link
+              href="/#membership"
+              onClick={() => setMenuOpen(false)}
+              className="mt-6 block w-full rounded-xl bg-[#8B35FF] px-6 py-3.5 text-center font-heading font-semibold text-[#070610] transition-colors hover:bg-[#E600FF]"
+            >
+              Join ACM ↗
+            </Link>
+            <a
+              href="https://www.instagram.com/vistas_acm/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto pt-8 font-mono text-xs text-[#C8C5D5] transition-colors hover:text-[#8B35FF]"
+            >
+              @vistas_acm ↗
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

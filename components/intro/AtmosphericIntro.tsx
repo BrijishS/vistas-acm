@@ -18,7 +18,6 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
 
   useEffect(() => {
     let finished = false;
-    let skipTimer: number | undefined;
     let timeline: gsap.core.Timeline | undefined;
 
     const finish = () => {
@@ -48,7 +47,7 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
       return;
     }
 
-    skipTimer = window.setTimeout(() => setShowSkip(true), 900);
+    const skipTimer = window.setTimeout(() => setShowSkip(true), 900);
     if (revealRef.current) {
       timeline = gsap.timeline({ onComplete: finish });
       timeline.fromTo(
@@ -80,10 +79,10 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
         ref={revealRef}
         className="relative z-10 flex flex-col items-center px-6 text-center opacity-0"
       >
-        <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(155,92,255,0.5)] font-mono text-[11px] font-medium tracking-tight text-[#C4A3FF] shadow-[0_0_18px_rgba(155,92,255,0.18)]">
+        <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(139,53,255,0.5)] font-mono text-[11px] font-medium tracking-tight text-[#C4A3FF] shadow-[0_0_18px_rgba(139,53,255,0.18)]">
           ACM
         </div>
-        <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.42em] text-[#C5BFD0]">
+        <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.42em] text-[#C8C5D5]">
           STUDENT CHAPTER
         </p>
         <h1 className="font-display text-[clamp(2rem,7vw,4.5rem)] font-black leading-[0.96] tracking-[-0.06em] text-white">
@@ -99,7 +98,7 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
         <button
           type="button"
           onClick={() => finishRef.current?.()}
-          className="absolute bottom-7 right-6 z-20 rounded-full border border-[rgba(198,190,211,0.16)] px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C5BFD0] transition-colors hover:border-[rgba(155,92,255,0.55)] hover:text-white sm:bottom-9 sm:right-9"
+          className="absolute bottom-7 right-6 z-20 rounded-full border border-[rgba(200,197,213,0.16)] px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8C5D5] transition-colors hover:border-[rgba(139,53,255,0.55)] hover:text-white sm:bottom-9 sm:right-9"
         >
           Skip intro <span aria-hidden>→</span>
         </button>

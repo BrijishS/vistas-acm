@@ -56,7 +56,7 @@ export default function AdminLoginForm() {
         aria-labelledby="admin-login-title"
       >
         <div className="mb-8 flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(155,92,255,0.42)] bg-[rgba(155,92,255,0.1)] font-mono text-sm text-[#C4A3FF]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(139,53,255,0.42)] bg-[rgba(139,53,255,0.1)] font-mono text-sm text-[#C4A3FF]">
             ACM
           </div>
           <div>
@@ -65,13 +65,13 @@ export default function AdminLoginForm() {
           </div>
         </div>
 
-        <p className="mb-7 font-body text-sm leading-relaxed text-[#C5BFD0]">
+        <p className="mb-7 font-body text-sm leading-relaxed text-[#C8C5D5]">
           This area is restricted. Sign in with the password configured on the server.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="admin-password" className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[#C5BFD0]">
+            <label htmlFor="admin-password" className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[#C8C5D5]">
               Admin password
             </label>
             <input
@@ -82,7 +82,7 @@ export default function AdminLoginForm() {
               required
               minLength={12}
               maxLength={1024}
-              className="w-full rounded-xl border border-[rgba(198,190,211,0.18)] bg-[rgba(7,6,16,0.7)] px-4 py-3.5 font-body text-sm text-white outline-none transition-colors placeholder:text-[#81758F] focus:border-[rgba(155,92,255,0.7)]"
+              className="w-full rounded-xl border border-[rgba(200,197,213,0.18)] bg-[rgba(7,6,16,0.7)] px-4 py-3.5 font-body text-sm text-white outline-none transition-colors placeholder:text-[#81758F] focus:border-[rgba(139,53,255,0.7)]"
               placeholder="Enter your admin password"
             />
           </div>
@@ -94,13 +94,13 @@ export default function AdminLoginForm() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-xl bg-gradient-to-r from-[#9B5CFF] to-[#EA2FFF] px-5 py-3.5 font-heading text-sm font-semibold text-[#070610] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+            className="w-full rounded-xl bg-gradient-to-r from-[#8B35FF] to-[#E600FF] px-5 py-3.5 font-heading text-sm font-semibold text-[#070610] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
           >
             {pending ? "Verifying…" : "Access dashboard"}
           </button>
         </form>
 
-        <p className="mt-6 border-t border-[rgba(198,190,211,0.1)] pt-5 font-mono text-[9px] leading-relaxed text-[#A69AB5]">
+        <p className="mt-6 border-t border-[rgba(200,197,213,0.1)] pt-5 font-mono text-[9px] leading-relaxed text-[#A69AB5]">
           To enable access, set <code className="text-[#C4A3FF]">ADMIN_PASSWORD</code> (12+ characters) and{" "}
           <code className="text-[#C4A3FF]">ADMIN_SESSION_SECRET</code> (32+ characters) in the server environment.
         </p>

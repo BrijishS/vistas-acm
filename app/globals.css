@@ -7,14 +7,14 @@
   --void-violet: #17102B;
   --surface:   #110D20;
   --surface-2: #1A1230;
-  --border:    rgba(198, 190, 211, 0.12);
+  --border:    rgba(200, 197, 213, 0.12);
   --border-h:  rgba(139, 53, 255, 0.35);
   --violet:    #8B35FF;
   --magenta:   #E600FF;
   --violet-dim: rgba(139, 53, 255, 0.08);
-  --ink:       #F6F3FA;
+  --ink:       #F8F7FF;
   --muted:     #A69AB5;
-  --muted-2:   #C5BFD0;
+  --muted-2:   #C8C5D5;
   --mono:      "IBM Plex Mono", ui-monospace, monospace;
   --sans:      "Space Grotesk", system-ui, sans-serif;
   --display:   "Sora", system-ui, sans-serif;
@@ -116,11 +116,11 @@ html.lenis { height: auto; }
 /* ─── Scrollbar ─────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
-::-webkit-scrollbar-thumb { background: rgba(155,92,255,0.3); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(155,92,255,0.6); }
+::-webkit-scrollbar-thumb { background: rgba(139,53,255,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139,53,255,0.6); }
 
 /* ─── Selection ─────────────────────────────────────────── */
-::selection { background: rgba(155,92,255,0.25); color: #fff; }
+::selection { background: rgba(139,53,255,0.25); color: #fff; }
 
 /* ─── Focus ─────────────────────────────────────────────── */
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
@@ -155,10 +155,10 @@ html.lenis { height: auto; }
 
 /* ─── Glow Effects ──────────────────────────────────────── */
 .glow-neon {
-  box-shadow: 0 0 20px rgba(155, 92, 255, 0.3), 0 0 40px rgba(155, 92, 255, 0.1);
+  box-shadow: 0 0 20px rgba(139, 53, 255, 0.3), 0 0 40px rgba(139, 53, 255, 0.1);
 }
 .text-glow {
-  text-shadow: 0 0 20px rgba(155, 92, 255, 0.5);
+  text-shadow: 0 0 20px rgba(139, 53, 255, 0.5);
 }
 
 /* ─── Reduced Motion ────────────────────────────────────── */

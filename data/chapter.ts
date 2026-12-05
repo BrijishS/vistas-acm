@@ -21,9 +21,8 @@ export const chapterInfo = {
   },
   
   stats: {
-    teamMembers: 10,
-    computingDomains: 5,
-    ideas: "∞",
+    teamMembers: 16,
+    computingDomains: 6,
   },
   
   tagline: "Build. Lead. Create. Connect.",

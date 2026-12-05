@@ -11,7 +11,7 @@ export default function ProjectsSection() {
     <section id="projects" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">04 / Projects</span>
+          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">04 / Projects</span>
         </FadeUp>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
@@ -21,7 +21,7 @@ export default function ProjectsSection() {
             </h2>
           </FadeUp>
           <FadeUp delay={0.2}>
-            <Link href="/projects" className="inline-flex items-center gap-2 font-mono text-xs text-[#9B5CFF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+            <Link href="/projects" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
               All projects ↗
             </Link>
           </FadeUp>
@@ -30,7 +30,7 @@ export default function ProjectsSection() {
         {featured.length === 0 ? (
           <FadeUp delay={0.1}>
             <div className="glass-card rounded-3xl overflow-hidden grid md:grid-cols-[0.7fr_1.3fr] min-h-[260px]">
-              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
+              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(200,197,213,0.1)] bg-[#110D20]">
                 <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                   <span className="font-mono text-4xl text-[#C4A3FF]/80">&lt;/&gt;</span>
                 </div>
@@ -60,14 +60,14 @@ export default function ProjectsSection() {
                   )}
                   <div className="p-6">
                     <h3 className="font-heading font-semibold text-white text-lg mb-2">{p.title}</h3>
-                    <p className="font-body text-[#C5BFD0] text-sm leading-relaxed mb-4 line-clamp-3">{p.description}</p>
+                    <p className="font-body text-[#C8C5D5] text-sm leading-relaxed mb-4 line-clamp-3">{p.description}</p>
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {p.techStack.slice(0, 3).map((t) => (
-                        <span key={t} className="px-2 py-0.5 rounded bg-[rgba(155,92,255,0.06)] border border-[rgba(155,92,255,0.12)] font-mono text-[9px] text-[#C5BFD0]">{t}</span>
+                        <span key={t} className="px-2 py-0.5 rounded bg-[rgba(139,53,255,0.06)] border border-[rgba(139,53,255,0.12)] font-mono text-[9px] text-[#C8C5D5]">{t}</span>
                       ))}
                     </div>
                     {p.githubUrl && (
-                      <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#9B5CFF] hover:text-white transition-colors uppercase tracking-widest">
+                      <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#8B35FF] hover:text-white transition-colors uppercase tracking-widest">
                         GitHub ↗
                       </a>
                     )}
