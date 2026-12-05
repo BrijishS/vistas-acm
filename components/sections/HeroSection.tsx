@@ -68,7 +68,7 @@ export default function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
-              className="mt-12 pt-6 border-t border-[rgba(198,190,211,0.12)] grid grid-cols-3 gap-5 max-w-lg"
+              className="mt-12 pt-6 grid grid-cols-3 gap-5 max-w-lg"
             >
               {[
                 { value: teamMembers.length.toString().padStart(2, "0"), label: "Team members" },

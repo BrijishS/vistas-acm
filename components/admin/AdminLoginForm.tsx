@@ -47,8 +47,7 @@ export default function AdminLoginForm() {
   };
 
   return (
-    <div className="relative flex min-h-[calc(100vh-7rem)] items-center justify-center overflow-hidden bg-[#070610] px-5 py-20">
-      <div className="pointer-events-none absolute inset-0 ambient-bg opacity-80" aria-hidden />
+    <div className="relative flex min-h-[calc(100vh-7rem)] items-center justify-center overflow-hidden px-5 py-20">
       <motion.section
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}

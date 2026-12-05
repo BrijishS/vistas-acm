@@ -8,13 +8,10 @@ export default function EventsSection() {
   const featured = events.slice(0, 3);
 
   return (
-    <section id="events" className="liquid-light py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
-      <div className="absolute inset-0 ambient-bg opacity-30 pointer-events-none" aria-hidden />
-
+    <section id="events" className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">03 / Events</span>
-          <div className="flex-1 h-px bg-[rgba(155,92,255,0.15)]" />
         </FadeUp>
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
@@ -34,7 +31,6 @@ export default function EventsSection() {
           <FadeUp delay={0.1}>
             <div className="glass-card rounded-3xl overflow-hidden grid md:grid-cols-[0.7fr_1.3fr] min-h-[260px]">
               <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
-                <div className="absolute inset-0 ambient-bg opacity-60" aria-hidden />
                 <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                   <span className="font-display text-6xl text-[#C4A3FF]/80">◎</span>
                 </div>

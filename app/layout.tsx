@@ -52,7 +52,6 @@ export default function RootLayout({
             <main>{children}</main>
             <Footer />
           </SmoothScrollProvider>
-          <div className="film-grain" aria-hidden="true" />
         </div>
       </body>
     </html>

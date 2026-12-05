@@ -12,13 +12,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer
-      className="relative border-t border-[rgba(198,190,211,0.08)] bg-[#0B0815] overflow-hidden"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse at 16% 12%, rgba(139,53,255,0.16), transparent 58%), radial-gradient(ellipse at 86% 76%, rgba(230,0,255,0.09), transparent 62%)",
-      }}
-    >
+    <footer className="relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
@@ -101,7 +95,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-[rgba(198,190,211,0.06)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest">
             © {new Date().getFullYear()} VISTAS ACM · Build / Lead / Create / Connect
           </p>

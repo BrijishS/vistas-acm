@@ -4,17 +4,7 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function SocialSection() {
   return (
-    <section className="liquid-light py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        aria-hidden
-      >
-        <div
-          className="w-[600px] h-[400px] rounded-full opacity-50"
-          style={{ background: "radial-gradient(ellipse at center, rgba(155,92,255,0.08) 0%, transparent 70%)" }}
-        />
-      </div>
-
+    <section className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <FadeUp className="flex items-center justify-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">07 / Social Connect</span>

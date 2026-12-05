@@ -73,7 +73,6 @@ export default function GalleryPage() {
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
                 <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
-                  <div className="absolute inset-0 ambient-bg opacity-60" aria-hidden />
                   <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                     <span className="font-display text-7xl text-[#C4A3FF]/80">◌</span>
                   </div>

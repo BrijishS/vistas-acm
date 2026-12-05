@@ -18,17 +18,9 @@ export default function LegacySection() {
 
   return (
     <section id="legacy" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
-      <div className="absolute inset-0 ambient-bg opacity-25 pointer-events-none" aria-hidden />
-      <div
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at left, rgba(155,92,255,0.06) 0%, transparent 70%)" }}
-        aria-hidden
-      />
-
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">06 / Legacy</span>
-          <div className="flex-1 h-px bg-[rgba(155,92,255,0.15)]" />
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">

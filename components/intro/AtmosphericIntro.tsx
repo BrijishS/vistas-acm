@@ -74,17 +74,8 @@ export default function AtmosphericIntro({ onComplete }: { onComplete: () => voi
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#070610]"
+      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 18% 22%, rgba(139,53,255,0.3), transparent 58%), radial-gradient(ellipse at 82% 72%, rgba(230,0,255,0.16), transparent 62%)",
-        }}
-        aria-hidden="true"
-      />
-
       <div
         ref={revealRef}
         className="relative z-10 flex flex-col items-center px-6 text-center opacity-0"

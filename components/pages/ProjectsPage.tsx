@@ -54,7 +54,6 @@ export default function ProjectsPage() {
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
                 <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(198,190,211,0.1)] bg-[#110D20]">
-                  <div className="absolute inset-0 ambient-bg opacity-60" aria-hidden />
                   <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
                     <span className="font-mono text-5xl text-[#C4A3FF]/80">&lt;/&gt;</span>
                   </div>
@@ -84,7 +83,7 @@ export default function ProjectsPage() {
                       {project.image ? (
                         <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       ) : (
-                        <div className="absolute inset-0 ambient-bg bg-[radial-gradient(ellipse_at_50%_50%,rgba(155,92,255,0.14),transparent_60%)] flex items-center justify-center">
+                        <div className="absolute inset-0 flex items-center justify-center">
                           <span className="font-mono text-sm uppercase tracking-[0.3em] text-[#C4A3FF]">{project.title}</span>
                         </div>
                       )}

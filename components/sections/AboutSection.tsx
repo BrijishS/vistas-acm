@@ -8,13 +8,10 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="liquid-light py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
-      <div className="absolute inset-0 ambient-bg opacity-50 pointer-events-none" aria-hidden />
-
+    <section id="about" className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em]">01 / About</span>
-          <div className="flex-1 h-px bg-[rgba(155,92,255,0.15)]" />
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">

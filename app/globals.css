@@ -100,221 +100,17 @@ html.lenis { height: auto; }
   background: rgba(26, 18, 48, 0.7);
 }
 
-/* ─── Ambient Background ────────────────────────────────── */
-.ambient-bg {
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 18% 10%, rgba(139, 53, 255, 0.17), transparent 58%),
-    radial-gradient(ellipse at 84% 38%, rgba(230, 0, 255, 0.09), transparent 60%),
-    radial-gradient(ellipse at 52% 100%, rgba(23, 16, 43, 0.32), transparent 62%);
-}
-
-.ambient-bg::before,
-.ambient-bg::after {
-  content: "";
-  position: absolute;
-  inset: -18%;
-  z-index: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.ambient-bg::before {
-  background:
-    radial-gradient(ellipse at 28% 42%, rgba(139, 53, 255, 0.19), transparent 40%),
-    radial-gradient(ellipse at 72% 54%, rgba(23, 16, 43, 0.24), transparent 48%);
-  animation: aurora-drift 34s ease-in-out infinite alternate;
-}
-
-.ambient-bg::after {
-  background: radial-gradient(ellipse at 72% 45%, rgba(230, 0, 255, 0.12), transparent 42%);
-  animation: aurora-drift-reverse 42s ease-in-out infinite alternate;
-}
-
-.ambient-bg > * {
-  position: relative;
-  z-index: 1;
-}
-
+/* ─── Shared Global Background ──────────────────────────── */
 .global-cinematic-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
-  isolation: isolate;
-  --global-video-opacity: 0.62;
-  --global-overlay-opacity: 0.82;
-  --global-particle-opacity: 0.12;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(180deg, rgba(7, 6, 16, 0.3), rgba(7, 6, 16, 0.5)),
-    url("/videos/hero-poster.svg");
-  background-size: cover;
-  background-position: center;
-}
-
-.global-cinematic-video {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  filter: saturate(0.9) contrast(1.04);
-  transition: opacity 1.2s ease;
-}
-
-.global-cinematic-video.is-ready {
-  opacity: var(--global-video-opacity);
-}
-
-.global-cinematic-aurora {
-  position: absolute;
-  z-index: 1;
-  inset: -18%;
   background:
-    radial-gradient(ellipse at 28% 42%, rgba(139, 53, 255, 0.17), transparent 44%),
-    radial-gradient(ellipse at 76% 57%, rgba(23, 16, 43, 0.2), transparent 48%),
-    radial-gradient(ellipse at 65% 32%, rgba(230, 0, 255, 0.08), transparent 42%);
-  opacity: 0.52;
-  animation: aurora-drift 48s ease-in-out infinite alternate;
-}
-
-.global-cinematic-overlay {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7, 6, 16, 0.38) 0%, rgba(7, 6, 16, 0.18) 52%, rgba(7, 6, 16, 0.28) 100%),
-    linear-gradient(0deg, rgba(7, 6, 16, 0.72) 0%, rgba(7, 6, 16, 0.14) 38%, rgba(7, 6, 16, 0.44) 100%);
-  opacity: var(--global-overlay-opacity);
-}
-
-.global-cinematic-particles {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  opacity: var(--global-particle-opacity);
-}
-
-.global-cinematic-particles::before,
-.global-cinematic-particles::after {
-  content: "";
-  position: absolute;
-  inset: -4%;
-  background-repeat: no-repeat;
-  will-change: transform;
-}
-
-.global-cinematic-particles::before {
-  background-image:
-    radial-gradient(circle 1px at 14% 28%, rgba(196, 163, 255, 0.8) 0 1px, transparent 2px),
-    radial-gradient(circle 1.5px at 78% 22%, rgba(139, 53, 255, 0.75) 0 1px, transparent 2.5px),
-    radial-gradient(circle 1px at 66% 73%, rgba(230, 0, 255, 0.7) 0 1px, transparent 2px),
-    radial-gradient(circle 1px at 31% 84%, rgba(196, 163, 255, 0.7) 0 1px, transparent 2px);
-  animation: particles-drift 54s ease-in-out infinite alternate;
-}
-
-.global-cinematic-particles::after {
-  background-image:
-    radial-gradient(circle 1px at 43% 18%, rgba(196, 163, 255, 0.75) 0 1px, transparent 2px),
-    radial-gradient(circle 1px at 88% 61%, rgba(139, 53, 255, 0.7) 0 1px, transparent 2px),
-    radial-gradient(circle 1.5px at 19% 69%, rgba(230, 0, 255, 0.65) 0 1px, transparent 2.5px);
-  animation: particles-drift-reverse 62s ease-in-out infinite alternate;
-}
-
-.liquid-light::after {
-  content: "";
-  position: absolute;
-  inset: 0 -12% auto;
-  height: 150px;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(139, 53, 255, 0.19), transparent 68%);
-  filter: blur(18px);
-  animation: liquid-drift 28s ease-in-out infinite alternate;
-}
-
-.hero-volumetric-light {
-  position: absolute;
-  inset: -18% -12%;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.62;
-  mix-blend-mode: screen;
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 76%, transparent);
-}
-
-.hero-volumetric-light::before,
-.hero-volumetric-light::after {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  background-repeat: no-repeat;
-  filter: blur(26px);
-  will-change: transform;
-}
-
-.hero-volumetric-light::before {
-  background-image:
-    linear-gradient(112deg, transparent 37%, rgba(139, 53, 255, 0.18) 44%, rgba(139, 53, 255, 0.035) 51%, transparent 60%);
-  animation: beam-drift 30s ease-in-out infinite alternate;
-}
-
-.hero-volumetric-light::after {
-  background-image:
-    linear-gradient(72deg, transparent 46%, rgba(230, 0, 255, 0.1) 51%, rgba(139, 53, 255, 0.03) 57%, transparent 65%);
-  animation: beam-drift-reverse 38s ease-in-out infinite alternate;
-}
-
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.018;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.18'/%3E%3C/svg%3E");
-}
-
-@keyframes aurora-drift {
-  from { transform: translate3d(-2%, -1%, 0) scale(1); }
-  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
-}
-
-@keyframes aurora-drift-reverse {
-  from { transform: translate3d(2%, 1%, 0) scale(1.06); }
-  to { transform: translate3d(-3%, -2%, 0) scale(1); }
-}
-
-@keyframes liquid-drift {
-  from { transform: translate3d(-2%, 0, 0) scaleX(0.96); }
-  to { transform: translate3d(2%, 4px, 0) scaleX(1.04); }
-}
-
-@keyframes beam-drift {
-  from { transform: translate3d(-1.5%, 0, 0) rotate(-1deg); }
-  to { transform: translate3d(1.5%, 1%, 0) rotate(1deg); }
-}
-
-@keyframes beam-drift-reverse {
-  from { transform: translate3d(1%, 0, 0) rotate(1deg); }
-  to { transform: translate3d(-1%, -1%, 0) rotate(-1deg); }
-}
-
-@keyframes particles-drift {
-  from { transform: translate3d(-0.5%, -0.5%, 0); }
-  to { transform: translate3d(0.8%, 0.6%, 0); }
-}
-
-@keyframes particles-drift-reverse {
-  from { transform: translate3d(0.5%, 0.4%, 0); }
-  to { transform: translate3d(-0.7%, -0.5%, 0); }
+    radial-gradient(ellipse 76% 58% at 12% 0%, rgba(139, 53, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 54% 52% at 88% 38%, rgba(230, 0, 255, 0.035), transparent 72%),
+    radial-gradient(ellipse 78% 62% at 48% 100%, rgba(139, 53, 255, 0.055), transparent 72%),
+    var(--bg);
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────── */
@@ -334,10 +130,7 @@ html.lenis { height: auto; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background:
-    radial-gradient(ellipse 75% 60% at 18% 22%, rgba(139, 53, 255, 0.24), transparent 72%),
-    radial-gradient(ellipse 72% 58% at 82% 70%, rgba(230, 0, 255, 0.13), transparent 74%),
-    linear-gradient(180deg, rgba(7, 6, 16, 0.22), rgba(7, 6, 16, 0.4));
+  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -376,49 +169,6 @@ html.lenis { height: auto; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .ambient-bg::before,
-  .ambient-bg::after,
-  .liquid-light::after,
-  .hero-volumetric-light::before,
-  .hero-volumetric-light::after {
-    animation: none !important;
-  }
-  .global-cinematic-video {
-    display: none;
-  }
-  .global-cinematic-aurora,
-  .global-cinematic-particles::before,
-  .global-cinematic-particles::after {
-    animation: none !important;
-  }
-}
-
-@media (max-width: 899px) {
-  .ambient-bg::before,
-  .ambient-bg::after {
-    animation-duration: 48s;
-  }
-  .ambient-bg::after,
-  .hero-volumetric-light::after {
-    display: none;
-  }
-  .hero-volumetric-light {
-    opacity: 0.26;
-  }
-  .hero-volumetric-light::before {
-    filter: blur(18px);
-    animation: none;
-  }
-  .global-cinematic-video {
-    display: none;
-  }
-  .liquid-light::after {
-    opacity: 0.58;
-    animation: none;
-  }
-  .film-grain {
-    opacity: 0.01;
-  }
 }
 
 /* ─── Tailwind Layer ────────────────────────────────────── */
