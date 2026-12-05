@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  category?: string;
   techStack: string[];
   image?: string;
   githubUrl?: string;

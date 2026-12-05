@@ -8,7 +8,18 @@ type Filter = "all" | "upcoming" | "past";
 
 export default function EventsPage() {
   const [filter, setFilter] = useState<Filter>("all");
-  const filtered: Event[] = filter === "all" ? events : events.filter((e) => e.type === filter);
+  const [query, setQuery] = useState("");
+  const filtered: Event[] = events.filter((event) => {
+    const matchesType = filter === "all" || event.type === filter;
+    const normalizedQuery = query.trim().toLowerCase();
+    const matchesQuery =
+      !normalizedQuery ||
+      event.title.toLowerCase().includes(normalizedQuery) ||
+      event.description.toLowerCase().includes(normalizedQuery) ||
+      event.venue.toLowerCase().includes(normalizedQuery) ||
+      event.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery));
+    return matchesType && matchesQuery;
+  });
 
   return (
     <div className="bg-[#070610] text-[#F8F7FF] min-h-screen">
@@ -55,8 +66,20 @@ export default function EventsPage() {
       {/* Filter + listing */}
       <section className="py-20 sm:py-24 bg-[#070610]">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-            <h2 className="font-heading font-semibold text-xl text-white">Explore the program.</h2>
+          <div className="mb-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div>
+              <h2 className="font-heading font-semibold text-xl text-white">Explore the program.</h2>
+              <label className="mt-4 block max-w-xl">
+                <span className="sr-only">Search events</span>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search events, venue or topic"
+                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[rgba(16,27,43,0.72)] px-4 font-body text-sm text-[#E9F2FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
+                />
+              </label>
+            </div>
             <div className="flex gap-2">
               {(["all", "upcoming", "past"] as Filter[]).map((f) => (
                 <button

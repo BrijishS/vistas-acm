@@ -66,9 +66,25 @@ export default function MembershipSection() {
     }
     setErrors({});
     setState("sending");
-    // Simulate submission — replace with Supabase / API call later
-    await new Promise((r) => setTimeout(r, 1800));
-    setState("success");
+    try {
+      const response = await fetch("/api/membership", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        setState("error");
+        return;
+      }
+      if (payload?.received) {
+        setState("success");
+      } else {
+        setState("error");
+      }
+    } catch {
+      setState("error");
+    }
   };
 
   const reset = () => {
@@ -160,6 +176,14 @@ export default function MembershipSection() {
                       <h3 className="font-heading font-semibold text-white text-lg mb-1">Register your interest</h3>
                       <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest">Free to join · Open to all VISTAS students</p>
                     </div>
+                    {state === "error" && (
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 font-body text-sm text-red-200"
+                      >
+                        Registration could not be submitted. Supabase may not be configured or the service is temporarily unavailable.
+                      </div>
+                    )}
 
                     {/* Name + Email row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

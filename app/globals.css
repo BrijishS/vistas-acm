@@ -2,17 +2,17 @@
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
-  --bg:        #070610;
-  --bg-deep:   #0B0815;
-  --void-violet: #17102B;
-  --surface:   #110D20;
-  --surface-2: #1A1230;
+  --bg:        #080B12;
+  --bg-deep:   #101B2B;
+  --void-violet: #101B2B;
+  --surface:   #101B2B;
+  --surface-2: #13243A;
   --border:    rgba(200, 197, 213, 0.12);
-  --border-h:  rgba(139, 53, 255, 0.35);
-  --violet:    #8B35FF;
-  --magenta:   #E600FF;
-  --violet-dim: rgba(139, 53, 255, 0.08);
-  --ink:       #F8F7FF;
+  --border-h:  rgba(40, 184, 255, 0.35);
+  --violet:    #147DCC;
+  --magenta:   #28B8FF;
+  --violet-dim: rgba(20, 125, 204, 0.08);
+  --ink:       #E9F2FF;
   --muted:     #A69AB5;
   --muted-2:   #C8C5D5;
   --mono:      "IBM Plex Mono", ui-monospace, monospace;
@@ -70,7 +70,7 @@ html.lenis { height: auto; }
 
 /* ─── Gradient Utilities ────────────────────────────────── */
 .gradient-neon {
-  background: linear-gradient(135deg, #8B35FF 0%, #E600FF 100%);
+  background: linear-gradient(135deg, #147DCC 0%, #28B8FF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -107,9 +107,9 @@ html.lenis { height: auto; }
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 76% 58% at 12% 0%, rgba(139, 53, 255, 0.12), transparent 70%),
-    radial-gradient(ellipse 54% 52% at 88% 38%, rgba(230, 0, 255, 0.035), transparent 72%),
-    radial-gradient(ellipse 78% 62% at 48% 100%, rgba(139, 53, 255, 0.055), transparent 72%),
+    radial-gradient(ellipse 76% 58% at 12% 0%, rgba(20, 125, 204, 0.12), transparent 70%),
+    radial-gradient(ellipse 54% 52% at 88% 38%, rgba(40, 184, 255, 0.035), transparent 72%),
+    radial-gradient(ellipse 78% 62% at 48% 100%, rgba(20, 125, 204, 0.055), transparent 72%),
     var(--bg);
 }
 

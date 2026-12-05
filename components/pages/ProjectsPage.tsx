@@ -1,9 +1,34 @@
 "use client";
 
+import { useState } from "react";
 import { projects } from "@/data/projects";
 import { FadeUp } from "@/components/ui/Animated";
 
 export default function ProjectsPage() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const categories = [
+    "All",
+    ...Array.from(
+      new Set(
+        projects
+          .map((project) => project.category)
+          .filter((value): value is string => Boolean(value)),
+      ),
+    ),
+  ];
+  const filteredProjects = projects.filter((project) => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return (
+      (category === "All" || project.category === category) &&
+      (!normalizedQuery ||
+        project.title.toLowerCase().includes(normalizedQuery) ||
+        project.description.toLowerCase().includes(normalizedQuery) ||
+        project.techStack.some((tech) =>
+          tech.toLowerCase().includes(normalizedQuery),
+        ))
+    );
+  });
   return (
     <div className="bg-[#070610] text-[#F8F7FF] min-h-screen">
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
@@ -45,9 +70,39 @@ export default function ProjectsPage() {
 
       <section className="py-20 sm:py-24 bg-[#070610]">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="font-heading font-semibold text-xl text-white">Selected projects.</h2>
-            <span className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest">{projects.length} PROJECTS</span>
+          <div className="mb-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div>
+              <h2 className="font-heading font-semibold text-xl text-white">Selected projects.</h2>
+              <label className="mt-4 block max-w-xl">
+                <span className="sr-only">Search projects</span>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search title, description or technology"
+                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[rgba(16,27,43,0.72)] px-4 font-body text-sm text-[#E9F2FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
+                />
+              </label>
+            </div>
+            {categories.length > 1 && (
+              <div className="flex max-w-full gap-2 overflow-x-auto">
+                {categories.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setCategory(item)}
+                    aria-pressed={category === item}
+                    className={`shrink-0 rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] ${
+                      category === item
+                        ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
+                        : "border-[rgba(200,197,213,0.12)] text-[#C8C5D5]"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {projects.length === 0 ? (
@@ -74,9 +129,18 @@ export default function ProjectsPage() {
                 </div>
               </div>
             </FadeUp>
+          ) : filteredProjects.length === 0 ? (
+            <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] px-6 py-12 text-center">
+              <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
+                No matching projects
+              </p>
+              <p className="mt-2 font-body text-sm text-[#C8C5D5]">
+                Try a different title, technology or category.
+              </p>
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projects.map((project, i) => (
+              {filteredProjects.map((project, i) => (
                 <FadeUp key={project.id} delay={i * 0.1}>
                   <article className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 h-full flex flex-col">
                     <div className="aspect-[16/9] bg-[#110D20] overflow-hidden relative">

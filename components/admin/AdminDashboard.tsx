@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { events, type Event } from "@/data/events";
@@ -8,7 +8,14 @@ import { projects, type Project } from "@/data/projects";
 import { teamMembers as team } from "@/data/team";
 import { galleryItems as gallery, type GalleryItem } from "@/data/gallery";
 
-type Tab = "overview" | "events" | "projects" | "team" | "gallery";
+type Tab =
+  | "overview"
+  | "events"
+  | "projects"
+  | "team"
+  | "gallery"
+  | "announcements"
+  | "memberships";
 
 const NAV: { id: Tab; label: string; icon: string }[] = [
   { id: "overview", label: "Overview", icon: "⬛" },
@@ -16,6 +23,8 @@ const NAV: { id: Tab; label: string; icon: string }[] = [
   { id: "projects", label: "Projects", icon: "🗂" },
   { id: "team", label: "Team", icon: "👥" },
   { id: "gallery", label: "Gallery", icon: "🖼" },
+  { id: "announcements", label: "Announcements", icon: "📢" },
+  { id: "memberships", label: "Memberships", icon: "🪪" },
 ];
 
 function StatCard({ label, value, icon, sub }: { label: string; value: number; icon: string; sub?: string }) {
@@ -48,6 +57,59 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [logoutError, setLogoutError] = useState("");
+  const [liveCounts, setLiveCounts] = useState({
+    events: events.length,
+    projects: projects.length,
+    members: team.length,
+    gallery: gallery.length,
+  });
+  const [backendStatus, setBackendStatus] = useState<
+    "checking" | "connected" | "unconfigured"
+  >("checking");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    Promise.all(
+      ["events", "projects", "team_members", "gallery_items"].map(
+        async (table) => {
+          const response = await fetch(`/api/admin/content/${table}`, {
+            cache: "no-store",
+          });
+          if (!response.ok) return null;
+          const payload = await response.json();
+          if (payload.configured === false) return null;
+          return Array.isArray(payload.data) ? payload.data.length : null;
+        },
+      ),
+    )
+      .then(([eventCount, projectCount, memberCount, galleryCount]) => {
+        if (cancelled) return;
+        if (
+          eventCount === null &&
+          projectCount === null &&
+          memberCount === null &&
+          galleryCount === null
+        ) {
+          setBackendStatus("unconfigured");
+          return;
+        }
+        setLiveCounts({
+          events: eventCount ?? events.length,
+          projects: projectCount ?? projects.length,
+          members: memberCount ?? team.length,
+          gallery: galleryCount ?? gallery.length,
+        });
+        setBackendStatus("connected");
+      })
+      .catch(() => {
+        if (!cancelled) setBackendStatus("unconfigured");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleLogout = async () => {
     setLogoutError("");
@@ -154,10 +216,10 @@ export default function AdminDashboard() {
                 className="space-y-8"
               >
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <StatCard label="Events" value={events.length} icon="📅" sub="Total entries" />
-                  <StatCard label="Projects" value={projects.length} icon="🗂" sub="Total entries" />
-                  <StatCard label="Members" value={team.length} icon="👥" sub="Verified team" />
-                  <StatCard label="Gallery" value={gallery.length} icon="🖼" sub="Media items" />
+                  <StatCard label="Events" value={liveCounts.events} icon="📅" sub="Total entries" />
+                  <StatCard label="Projects" value={liveCounts.projects} icon="🗂" sub="Total entries" />
+                  <StatCard label="Members" value={liveCounts.members} icon="👥" sub="Verified team" />
+                  <StatCard label="Gallery" value={liveCounts.gallery} icon="🖼" sub="Media items" />
                 </div>
 
                 {/* Quick actions */}
@@ -182,13 +244,17 @@ export default function AdminDashboard() {
 
                 {/* Info banner */}
                 <div className="glass-card rounded-2xl p-6 border-l-2 border-[#8B35FF]">
-                  <p className="font-heading font-semibold text-white text-sm mb-2">🔗 Connect a backend for live CRUD</p>
+                  <p className="font-heading font-semibold text-white text-sm mb-2">
+                    {backendStatus === "connected"
+                      ? "Supabase connected"
+                      : backendStatus === "checking"
+                        ? "Checking backend"
+                        : "Backend configuration required"}
+                  </p>
                   <p className="font-body text-[#C8C5D5] text-sm leading-relaxed">
-                    Currently running on local TypeScript data files. To enable real-time content management,
-                    connect{" "}
-                    <span className="text-[#8B35FF] font-mono text-xs">Supabase Free Tier</span> and implement
-                    server actions in <span className="font-mono text-xs text-[#8B35FF]">app/api/</span>.
-                    The UI is ready — just wire up the data layer.
+                    {backendStatus === "connected"
+                      ? "Live Supabase records are available to authorized administrators."
+                      : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migration."}
                   </p>
                 </div>
               </motion.div>
@@ -292,6 +358,30 @@ export default function AdminDashboard() {
                     ))}
                   </div>
                 )}
+              </motion.div>
+            )}
+
+            {tab === "announcements" && (
+              <motion.div
+                key="announcements"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <EmptyState label="Announcements" />
+              </motion.div>
+            )}
+
+            {tab === "memberships" && (
+              <motion.div
+                key="memberships"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <EmptyState label="Membership registrations" />
               </motion.div>
             )}
           </AnimatePresence>

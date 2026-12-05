@@ -259,6 +259,8 @@ function MemberCard({
 
 export default function TeamPage() {
   const [selected, setSelected] = useState<TeamMember | null>(null);
+  const [directoryQuery, setDirectoryQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -502,11 +504,82 @@ export default function TeamPage() {
             </div>
           </ScrollReveal>
 
-          <div className="space-y-12">
-            {categories.map((category) => {
-              const members = directoryMembers.filter(
-                (member) => member.category === category,
+          <ScrollReveal delay={0.08}>
+            <div className="mb-8 grid gap-3 rounded-2xl border border-[rgba(200,197,213,0.1)] bg-[rgba(17,13,32,0.46)] p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <label className="relative block">
+                <span className="sr-only">Search team members</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-sm text-[#8B35FF]"
+                >
+                  /
+                </span>
+                <input
+                  type="search"
+                  value={directoryQuery}
+                  onChange={(event) => setDirectoryQuery(event.target.value)}
+                  placeholder="Search by name"
+                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#070610]/70 pl-10 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
+                />
+              </label>
+              <div className="flex max-w-full gap-2 overflow-x-auto pb-1 sm:pb-0">
+                {["All", ...categories].map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    aria-pressed={selectedCategory === category}
+                    className={`shrink-0 rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                      selectedCategory === category
+                        ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
+                        : "border-[rgba(200,197,213,0.12)] text-[#C8C5D5] hover:border-[rgba(40,184,255,0.35)]"
+                    }`}
+                  >
+                    {category === "All" ? "All" : category.replace(" & ", " / ")}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {(() => {
+            const normalizedQuery = directoryQuery.trim().toLowerCase();
+            const visibleMembers = directoryMembers.filter(
+              (member) =>
+                (selectedCategory === "All" ||
+                  member.category === selectedCategory) &&
+                (!normalizedQuery ||
+                  member.name.toLowerCase().includes(normalizedQuery)),
+            );
+
+            if (visibleMembers.length === 0) {
+              return (
+                <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] px-6 py-12 text-center">
+                  <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
+                    No matching team members
+                  </p>
+                  <p className="mt-2 font-body text-sm text-[#C8C5D5]">
+                    Try a different name or category.
+                  </p>
+                </div>
               );
+            }
+
+            return (
+              <div className="space-y-12">
+            {categories.map((category) => {
+              if (selectedCategory !== "All" && selectedCategory !== category) {
+                return null;
+              }
+
+              const normalizedQuery = directoryQuery.trim().toLowerCase();
+              const members = directoryMembers.filter(
+                (member) =>
+                  member.category === category &&
+                  (!normalizedQuery ||
+                    member.name.toLowerCase().includes(normalizedQuery)),
+              );
+              if (members.length === 0) return null;
 
               return (
                 <section key={category} aria-label={`${category} team`}>
@@ -533,7 +606,9 @@ export default function TeamPage() {
                 </section>
               );
             })}
-          </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
