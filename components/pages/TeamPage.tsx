@@ -1,13 +1,102 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
 import {
   teamDirectoryMembers as teamMembers,
   type TeamMember,
 } from "@/data/team";
-import { FadeUp } from "@/components/ui/Animated";
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  effect = "rise",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  effect?: "rise" | "clip";
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const clipRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useIsomorphicLayoutEffect(() => {
+    const element = ref.current;
+    const revealElement = effect === "clip" ? clipRef.current : element;
+    if (!element || !revealElement || prefersReducedMotion) {
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      return;
+    }
+
+    revealElement.style.setProperty("--team-reveal-delay", `${delay}s`);
+    revealElement.classList.add("team-scroll-reveal--pending");
+
+    let frame: number | undefined;
+    const reveal = () => {
+      frame = window.requestAnimationFrame(() => {
+        revealElement.classList.add("team-scroll-reveal--visible");
+      });
+    };
+
+    const bounds = element.getBoundingClientRect();
+    if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
+      reveal();
+      return () => {
+        if (frame !== undefined) window.cancelAnimationFrame(frame);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          reveal();
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [delay, effect, prefersReducedMotion]);
+
+  return (
+    <div
+      ref={ref}
+      className={`${effect === "rise" ? "team-scroll-reveal" : ""} ${className}`}
+    >
+      {effect === "clip" ? (
+        <div
+          ref={clipRef}
+          className="team-scroll-reveal team-scroll-reveal--clip h-full w-full"
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
 
 const leadershipMembers = teamMembers.filter(
   (member) =>
@@ -123,48 +212,61 @@ function SocialLinks({
 function MemberCard({
   member,
   onOpen,
+  delay = 0,
 }: {
   member: TeamMember;
   onOpen: () => void;
+  delay?: number;
 }) {
   return (
-    <FadeUp>
-      <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1">
-        {member.showPortrait !== false && (
-          <div className="aspect-[4/5] overflow-hidden">
-            <ProfilePortrait member={member} className="h-full w-full" />
-          </div>
-        )}
-        <div
-          className={`flex flex-1 flex-col p-5 sm:p-6 ${member.showPortrait === false ? "justify-center" : ""}`}
+    <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1">
+      {member.showPortrait !== false && (
+        <ScrollReveal
+          effect="clip"
+          delay={delay}
+          className="aspect-[4/5] overflow-hidden"
         >
-          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
-            {member.department}
-          </p>
-          <h3 className="font-heading text-lg font-semibold leading-snug text-[#F8F7FF]">
-            {member.name}
-          </h3>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B35FF]">
-            {member.role}
-          </p>
-          {member.bio && (
-            <button
-              type="button"
-              onClick={onOpen}
-              className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
-            >
-              Read profile <span aria-hidden="true">→</span>
-            </button>
-          )}
-          <SocialLinks member={member} className="mt-5" />
-        </div>
-      </article>
-    </FadeUp>
+          <ProfilePortrait member={member} className="h-full w-full" />
+        </ScrollReveal>
+      )}
+      <ScrollReveal
+        delay={delay + 0.06}
+        className={`flex flex-1 flex-col p-5 sm:p-6 ${member.showPortrait === false ? "justify-center" : ""}`}
+      >
+        <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
+          {member.department}
+        </p>
+        <h3 className="font-heading text-lg font-semibold leading-snug text-[#F8F7FF]">
+          {member.name}
+        </h3>
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B35FF]">
+          {member.role}
+        </p>
+        {member.bio && (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+          >
+            Read profile <span aria-hidden="true">→</span>
+          </button>
+        )}
+        <SocialLinks member={member} className="mt-5" />
+      </ScrollReveal>
+    </article>
   );
 }
 
 export default function TeamPage() {
   const [selected, setSelected] = useState<TeamMember | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroParallax = useTransform(heroProgress, [0, 1], [0, 34]);
 
   useEffect(() => {
     if (!selected) return;
@@ -178,52 +280,88 @@ export default function TeamPage() {
   }, [selected]);
 
   return (
-    <div className="min-h-screen text-[#F8F7FF]">
-      <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40">
-        <div className="mx-auto max-w-6xl px-6">
-          <FadeUp>
-            <p className="mb-7 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8B35FF] sm:text-xs">
-              VISTAS ACM / OUR TEAM
-            </p>
-          </FadeUp>
+    <>
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-px origin-left bg-gradient-to-r from-[#8B35FF] via-[#E600FF] to-[#8B35FF]"
+        style={{ scaleX: scrollYProgress }}
+      />
+      <div className="min-h-screen text-[#F8F7FF]">
+        <section
+          ref={heroRef}
+          className="relative isolate overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pt-44"
+        >
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-36 -top-20 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(139,53,255,0.12),transparent_68%)]"
+            style={prefersReducedMotion ? undefined : { y: heroParallax }}
+          />
+          <div className="relative z-10 mx-auto max-w-6xl px-6">
+            <ScrollReveal>
+              <p className="mb-7 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8B35FF] sm:text-xs">
+                VISTAS ACM / OUR TEAM
+              </p>
+            </ScrollReveal>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-end">
-            <FadeUp delay={0.08}>
-              <h1 className="font-display text-[clamp(3.2rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.055em] text-[#F8F7FF]">
-                PEOPLE MAKE
-                <br />
-                <span className="gradient-neon">THE CHAPTER.</span>
-              </h1>
-            </FadeUp>
-
-            <FadeUp delay={0.16}>
-              <div className="max-w-lg lg:pb-2">
-                <p className="font-body text-base leading-relaxed text-[#C8C5D5] sm:text-lg">
-                  One team, one vision. Meet the people bringing ideas,
-                  technology and innovation to life at VISTAS ACM.
-                </p>
-                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
-                  {String(teamMembers.length).padStart(2, "0")} people
-                  <span className="mx-3 text-[#8B35FF]">/</span>
-                  One chapter
-                </p>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-end">
+              <div>
+                <h1
+                  aria-label="THE PEOPLE BEHIND THE VISION."
+                  className="font-display text-[clamp(3.2rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.055em] text-[#F8F7FF]"
+                >
+                  <span aria-hidden="true" className="block">
+                    {["THE", "PEOPLE", "BEHIND"].map((word, index) => (
+                      <span
+                        key={word}
+                        className="team-hero-word"
+                        style={{ animationDelay: `${index * 100}ms` }}
+                      >
+                        {word}
+                      </span>
+                    ))}
+                  </span>
+                  <span aria-hidden="true" className="block">
+                    {["THE", "VISION."].map((word, index) => (
+                      <span
+                        key={word}
+                        className="team-hero-word gradient-neon"
+                        style={{ animationDelay: `${300 + index * 100}ms` }}
+                      >
+                        {word}
+                      </span>
+                    ))}
+                  </span>
+                </h1>
               </div>
-            </FadeUp>
-          </div>
 
-          <FadeUp delay={0.24}>
-            <a
-              href="#team-leadership"
-              className="mt-14 inline-flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.25em] text-[#C8C5D5]/75 transition-colors hover:text-[#F8F7FF] sm:mt-16"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(200,197,213,0.22)] text-[#8B35FF]">
-                ↓
-              </span>
-              Scroll to meet the team
-            </a>
-          </FadeUp>
-        </div>
-      </section>
+              <ScrollReveal delay={0.16}>
+                <div className="max-w-lg lg:pb-2">
+                  <p className="font-body text-base leading-relaxed text-[#C8C5D5] sm:text-lg">
+                    One team, one vision. Meet the people bringing ideas,
+                    technology and innovation to life at VISTAS ACM.
+                  </p>
+                  <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
+                    {String(teamMembers.length).padStart(2, "0")} people
+                    <span className="mx-3 text-[#8B35FF]">/</span>
+                    One chapter
+                  </p>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            <ScrollReveal delay={0.24}>
+              <a
+                href="#team-leadership"
+                className="team-scroll-link mt-14 inline-flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.25em] text-[#C8C5D5]/75 transition-colors hover:text-[#F8F7FF] sm:mt-16"
+              >
+                <span className="team-scroll-indicator flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(200,197,213,0.22)] text-[#8B35FF]">
+                  ↓
+                </span>
+                Scroll to meet the team
+              </a>
+            </ScrollReveal>
+          </div>
+        </section>
 
       {featuredLeader && (
         <section
@@ -231,7 +369,7 @@ export default function TeamPage() {
           className="scroll-mt-24 py-14 sm:py-20"
         >
           <div className="mx-auto max-w-6xl px-6">
-            <FadeUp>
+            <ScrollReveal>
               <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
                 <div>
                   <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
@@ -245,30 +383,43 @@ export default function TeamPage() {
                   {String(leadershipMembers.length).padStart(2, "0")} members
                 </span>
               </div>
-            </FadeUp>
+            </ScrollReveal>
 
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)]">
-              <FadeUp delay={0.08}>
-                <article className="glass-card grid h-full overflow-hidden rounded-2xl md:grid-cols-[0.8fr_1.2fr]">
+              <article className="glass-card grid h-full overflow-hidden rounded-2xl md:grid-cols-[0.8fr_1.2fr]">
+                <ScrollReveal
+                  effect="clip"
+                  className="aspect-[4/3] min-h-64 md:aspect-auto md:min-h-[27rem]"
+                >
                   <ProfilePortrait
                     member={featuredLeader}
-                    className="aspect-[4/3] min-h-64 md:aspect-auto md:min-h-[27rem]"
+                    className="h-full min-h-64 w-full md:min-h-[27rem]"
                   />
-                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                </ScrollReveal>
+                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                  <ScrollReveal delay={0.12}>
                     <h3 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#F8F7FF] sm:text-4xl">
                       {featuredLeader.name}
                     </h3>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.2}>
                     <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]">
                       {featuredLeader.role}
                     </p>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.26}>
                     <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#C8C5D5]/70">
                       {featuredLeader.department}
                     </p>
-                    {featuredLeader.bio && (
+                  </ScrollReveal>
+                  {featuredLeader.bio && (
+                    <ScrollReveal delay={0.32}>
                       <p className="mt-6 max-w-xl font-body text-sm leading-relaxed text-[#C8C5D5]">
                         {featuredLeader.bio}
                       </p>
-                    )}
+                    </ScrollReveal>
+                  )}
+                  <ScrollReveal delay={0.38}>
                     <button
                       type="button"
                       onClick={() => setSelected(featuredLeader)}
@@ -276,29 +427,41 @@ export default function TeamPage() {
                     >
                       Read full profile <span aria-hidden="true">→</span>
                     </button>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.42}>
                     <SocialLinks member={featuredLeader} className="mt-6" />
-                  </div>
-                </article>
-              </FadeUp>
+                  </ScrollReveal>
+                </div>
+              </article>
 
               <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 {supportingLeaders.map((member, index) => (
-                  <FadeUp key={member.id} delay={0.1 + index * 0.06}>
-                    <article className="glass-card grid h-full grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl p-3 sm:grid-cols-1 sm:items-start sm:p-4 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:items-center">
-                      <ProfilePortrait
-                        member={member}
-                        className="aspect-[4/5] w-20 rounded-xl sm:w-full lg:w-[5.5rem]"
-                      />
-                      <div className="min-w-0 py-2 sm:pt-1 lg:py-0">
+                  <article
+                    key={member.id}
+                    className="glass-card grid h-full grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl p-3 sm:grid-cols-1 sm:items-start sm:p-4 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:items-center"
+                  >
+                    <ScrollReveal
+                      effect="clip"
+                      delay={0.08 + index * 0.05}
+                      className="aspect-[4/5] w-20 overflow-hidden rounded-xl sm:w-full lg:w-[5.5rem]"
+                    >
+                      <ProfilePortrait member={member} className="h-full w-full" />
+                    </ScrollReveal>
+                    <div className="min-w-0 py-2 sm:pt-1 lg:py-0">
+                      <ScrollReveal delay={0.14 + index * 0.05}>
                         <h3 className="font-heading text-sm font-semibold leading-snug text-[#F8F7FF]">
                           {member.name}
                         </h3>
+                      </ScrollReveal>
+                      <ScrollReveal delay={0.2 + index * 0.05}>
                         <p className="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-[#8B35FF]">
                           {member.role}
                         </p>
-                        <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8C5D5]/65">
-                          {member.department}
-                        </p>
+                      </ScrollReveal>
+                      <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8C5D5]/65">
+                        {member.department}
+                      </p>
+                      <ScrollReveal delay={0.26 + index * 0.05}>
                         <button
                           type="button"
                           onClick={() => setSelected(member)}
@@ -306,10 +469,10 @@ export default function TeamPage() {
                         >
                           Read profile <span aria-hidden="true">→</span>
                         </button>
-                        <SocialLinks member={member} className="mt-3" />
-                      </div>
-                    </article>
-                  </FadeUp>
+                      </ScrollReveal>
+                      <SocialLinks member={member} className="mt-3" />
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
@@ -322,7 +485,7 @@ export default function TeamPage() {
         className="scroll-mt-24 pb-24 pt-16 sm:pb-32 sm:pt-20"
       >
         <div className="mx-auto max-w-6xl px-6">
-          <FadeUp>
+          <ScrollReveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
               <div>
                 <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
@@ -337,7 +500,7 @@ export default function TeamPage() {
                 members
               </p>
             </div>
-          </FadeUp>
+          </ScrollReveal>
 
           <div className="space-y-12">
             {categories.map((category) => {
@@ -347,7 +510,7 @@ export default function TeamPage() {
 
               return (
                 <section key={category} aria-label={`${category} team`}>
-                  <FadeUp>
+                  <ScrollReveal>
                     <div className="mb-5 flex items-center justify-between gap-4">
                       <h3 className="font-heading text-sm font-medium text-[#C8C5D5] sm:text-base">
                         {category}
@@ -356,13 +519,14 @@ export default function TeamPage() {
                         {String(members.length).padStart(2, "0")}
                       </span>
                     </div>
-                  </FadeUp>
+                  </ScrollReveal>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {members.map((member) => (
+                    {members.map((member, index) => (
                       <MemberCard
                         key={member.id}
                         member={member}
                         onOpen={() => setSelected(member)}
+                        delay={(index % 3) * 0.06}
                       />
                     ))}
                   </div>
@@ -376,17 +540,25 @@ export default function TeamPage() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
             onClick={() => setSelected(null)}
             className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#070610]/85 p-5 backdrop-blur-md sm:p-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 12 }}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, scale: 0.97, y: 12 }
+              }
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.22,
+                ease: "easeOut",
+              }}
               onClick={(event) => event.stopPropagation()}
               role="dialog"
               aria-modal="true"
@@ -437,6 +609,7 @@ export default function TeamPage() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </>
   );
 }
