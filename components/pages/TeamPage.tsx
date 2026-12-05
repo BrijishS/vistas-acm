@@ -1,46 +1,158 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { teamMembers, TeamMember } from "@/data/team";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import {
+  teamDirectoryMembers as teamMembers,
+  type TeamMember,
+} from "@/data/team";
 import { FadeUp } from "@/components/ui/Animated";
 
-function MemberCard({ member, onClick }: { member: TeamMember; onClick: () => void }) {
+const leadershipMembers = teamMembers.filter(
+  (member) =>
+    member.category === "Executive Council" ||
+    member.category === "Faculty Advisory",
+);
+const featuredLeader =
+  leadershipMembers.find((member) => member.role === "Student Chairperson") ??
+  leadershipMembers[0];
+const supportingLeaders = leadershipMembers.filter(
+  (member) => member.id !== featuredLeader?.id,
+);
+const directoryMembers = teamMembers.filter(
+  (member) => !leadershipMembers.some((leader) => leader.id === member.id),
+);
+const categories = [
+  "Technical & Projects",
+  "Creative & Design",
+  "PR, Media & Industry",
+].filter((category) =>
+  directoryMembers.some((member) => member.category === category),
+);
+
+function getInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .filter((part) => !/^(mr|ms|mrs|dr)\.?$/i.test(part))
+    .slice(0, 2)
+    .map((part) => part.charAt(0))
+    .join("")
+    .toUpperCase();
+}
+
+function ProfilePortrait({
+  member,
+  className,
+}: {
+  member: TeamMember;
+  className: string;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageSource = member.image && !imageFailed ? member.image : null;
+
+  return (
+    <div
+      className={`group/portrait relative overflow-hidden bg-[#0B0815] ${className}`}
+    >
+      {imageSource ? (
+        <Image
+          src={imageSource}
+          alt={member.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
+          unoptimized
+          loading="lazy"
+          decoding="async"
+          onError={() => setImageFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/portrait:scale-[1.03]"
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label={`Portrait not provided for ${member.name}`}
+          className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_26%,rgba(139,53,255,0.22),transparent_60%)]"
+        >
+          <span className="font-display text-5xl font-semibold tracking-tight text-[#F8F7FF] sm:text-6xl">
+            {getInitials(member.name)}
+          </span>
+          <span className="absolute bottom-3 px-2 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-[#C8C5D5]/60">
+            Portrait not provided
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SocialLinks({
+  member,
+  className = "",
+}: {
+  member: TeamMember;
+  className?: string;
+}) {
+  const links = [
+    { label: "LinkedIn", href: member.linkedin },
+    { label: "GitHub", href: member.github },
+    { label: "Instagram", href: member.instagram },
+    { label: "Email", href: member.email ? `mailto:${member.email}` : undefined },
+  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
+
+  if (links.length === 0) return null;
+
+  return (
+    <div className={`flex flex-wrap gap-x-5 gap-y-2 ${className}`}>
+      {links.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${member.name} on ${link.label}`}
+          className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+        >
+          {link.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function MemberCard({
+  member,
+  onOpen,
+}: {
+  member: TeamMember;
+  onOpen: () => void;
+}) {
   return (
     <FadeUp>
-      <article className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-        <div className="aspect-[4/5] w-full overflow-hidden relative bg-[radial-gradient(ellipse_at_50%_35%,rgba(155,92,255,0.2),transparent_60%),linear-gradient(145deg,#1A1230,#0B0815)]">
-          {member.image ? (
-            <img src={member.image} alt={member.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-[rgba(198,190,211,0.12)] bg-[radial-gradient(ellipse_at_50%_35%,rgba(155,92,255,0.24),rgba(17,13,32,0.16)_62%,transparent)]">
-                <span className="font-display font-semibold text-6xl text-[#C4A3FF]/90">{member.name.charAt(0)}</span>
-                <span className="absolute -bottom-8 font-mono text-[8px] uppercase tracking-[0.2em] text-[#C8C1D2]">VISTAS ACM</span>
-              </div>
-            </div>
-          )}
+      <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1">
+        <div className="aspect-[4/5] overflow-hidden">
+          <ProfilePortrait member={member} className="h-full w-full" />
         </div>
-        <div className="p-5 sm:p-6 flex flex-1 flex-col">
-          <h3 className="font-heading font-semibold text-white leading-snug mb-2">{member.name}</h3>
-          <p className="font-mono text-[9px] text-[#C4A3FF] uppercase tracking-[0.14em] leading-relaxed mb-1">{member.role}</p>
-          <p className="font-mono text-[9px] text-[#C8C1D2] uppercase tracking-[0.12em] leading-relaxed mb-5">{member.department}</p>
-          <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[rgba(198,190,211,0.08)] pt-4">
-          {member.linkedin && (
-            <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-[#C5BFD0] hover:text-[#C4A3FF] transition-colors uppercase tracking-widest">LinkedIn ↗</a>
-          )}
-          {member.github && (
-            <a href={member.github} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-[#C5BFD0] hover:text-[#C4A3FF] transition-colors uppercase tracking-widest">GitHub ↗</a>
-          )}
-          {member.instagram && (
-            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-[#C5BFD0] hover:text-[#C4A3FF] transition-colors uppercase tracking-widest">Instagram ↗</a>
-          )}
-          </div>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
+            {member.department}
+          </p>
+          <h3 className="font-heading text-lg font-semibold leading-snug text-[#F8F7FF]">
+            {member.name}
+          </h3>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B35FF]">
+            {member.role}
+          </p>
           {member.bio && (
-            <button type="button" onClick={onClick} className="mt-4 self-start font-mono text-[9px] text-[#C4A3FF] hover:text-white transition-colors uppercase tracking-widest">
-              Read profile <span aria-hidden>→</span>
+            <button
+              type="button"
+              onClick={onOpen}
+              className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+            >
+              Read profile <span aria-hidden="true">→</span>
             </button>
           )}
+          <SocialLinks member={member} className="mt-5" />
         </div>
       </article>
     </FadeUp>
@@ -49,52 +161,214 @@ function MemberCard({ member, onClick }: { member: TeamMember; onClick: () => vo
 
 export default function TeamPage() {
   const [selected, setSelected] = useState<TeamMember | null>(null);
-  const departments = Array.from(new Set(teamMembers.map((m) => m.department)));
+
+  useEffect(() => {
+    if (!selected) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selected]);
 
   return (
-    <div className="bg-[#070610] text-[#F6F3FA] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp><p className="font-mono text-[10px] text-[#9B5CFF] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Team</p></FadeUp>
-          <FadeUp delay={0.1}>
-            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
-              People make<br /><span className="gradient-neon">the chapter.</span>
-            </h1>
-          </FadeUp>
-          <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#C5BFD0] max-w-2xl leading-relaxed">
-              One team, {teamMembers.length} members. Discover the people, ideas and passion building our chapter.
+    <div className="min-h-screen text-[#F8F7FF]">
+      <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40">
+        <div className="mx-auto max-w-6xl px-6">
+          <FadeUp>
+            <p className="mb-7 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8B35FF] sm:text-xs">
+              VISTAS ACM / OUR TEAM
             </p>
           </FadeUp>
-        </div>
-      </section>
 
-      <section className="py-16 sm:py-20 bg-[#070610]">
-        <div className="max-w-6xl mx-auto px-6">
-          {departments.map((dept) => {
-            const members = teamMembers.filter((m) => m.department === dept);
-            return (
-              <div key={dept} className="mb-14 last:mb-0">
-                <FadeUp>
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="w-1 h-6 bg-[#9B5CFF] rounded-full" />
-                    <h2 className="font-heading font-semibold text-lg text-white">{dept}</h2>
-                    <div className="flex-1 h-px bg-[rgba(155,92,255,0.1)]" />
-                    <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">{members.length} {members.length === 1 ? "member" : "members"}</span>
-                  </div>
-                </FadeUp>
-                <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
-                  {members.map((m) => (
-                    <MemberCard key={m.id} member={m} onClick={() => m.bio ? setSelected(m) : null} />
-                  ))}
-                </div>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-end">
+            <FadeUp delay={0.08}>
+              <h1 className="font-display text-[clamp(3.2rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.055em] text-[#F8F7FF]">
+                PEOPLE MAKE
+                <br />
+                <span className="gradient-neon">THE CHAPTER.</span>
+              </h1>
+            </FadeUp>
+
+            <FadeUp delay={0.16}>
+              <div className="max-w-lg lg:pb-2">
+                <p className="font-body text-base leading-relaxed text-[#C8C5D5] sm:text-lg">
+                  One team, one vision. Meet the people bringing ideas,
+                  technology and innovation to life at VISTAS ACM.
+                </p>
+                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
+                  {String(teamMembers.length).padStart(2, "0")} people
+                  <span className="mx-3 text-[#8B35FF]">/</span>
+                  One chapter
+                </p>
               </div>
-            );
-          })}
+            </FadeUp>
+          </div>
+
+          <FadeUp delay={0.24}>
+            <a
+              href="#team-leadership"
+              className="mt-14 inline-flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.25em] text-[#C8C5D5]/75 transition-colors hover:text-[#F8F7FF] sm:mt-16"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(200,197,213,0.22)] text-[#8B35FF]">
+                ↓
+              </span>
+              Scroll to meet the team
+            </a>
+          </FadeUp>
         </div>
       </section>
 
-      {/* Bio modal */}
+      {featuredLeader && (
+        <section
+          id="team-leadership"
+          className="scroll-mt-24 py-14 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <FadeUp>
+              <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
+                <div>
+                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
+                    01 / Leadership
+                  </p>
+                  <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
+                    The people who lead.
+                  </h2>
+                </div>
+                <span className="hidden pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/65 sm:block">
+                  {String(leadershipMembers.length).padStart(2, "0")} members
+                </span>
+              </div>
+            </FadeUp>
+
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)]">
+              <FadeUp delay={0.08}>
+                <article className="glass-card grid h-full overflow-hidden rounded-2xl md:grid-cols-[0.8fr_1.2fr]">
+                  <ProfilePortrait
+                    member={featuredLeader}
+                    className="aspect-[4/3] min-h-64 md:aspect-auto md:min-h-[27rem]"
+                  />
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                    <h3 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#F8F7FF] sm:text-4xl">
+                      {featuredLeader.name}
+                    </h3>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]">
+                      {featuredLeader.role}
+                    </p>
+                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#C8C5D5]/70">
+                      {featuredLeader.department}
+                    </p>
+                    {featuredLeader.bio && (
+                      <p className="mt-6 max-w-xl font-body text-sm leading-relaxed text-[#C8C5D5]">
+                        {featuredLeader.bio}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSelected(featuredLeader)}
+                      className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+                    >
+                      Read full profile <span aria-hidden="true">→</span>
+                    </button>
+                    <SocialLinks member={featuredLeader} className="mt-6" />
+                  </div>
+                </article>
+              </FadeUp>
+
+              <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+                {supportingLeaders.map((member, index) => (
+                  <FadeUp key={member.id} delay={0.1 + index * 0.06}>
+                    <article className="glass-card grid h-full grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl p-3 sm:grid-cols-1 sm:items-start sm:p-4 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:items-center">
+                      <ProfilePortrait
+                        member={member}
+                        className="aspect-[4/5] w-20 rounded-xl sm:w-full lg:w-[5.5rem]"
+                      />
+                      <div className="min-w-0 py-2 sm:pt-1 lg:py-0">
+                        <h3 className="font-heading text-sm font-semibold leading-snug text-[#F8F7FF]">
+                          {member.name}
+                        </h3>
+                        <p className="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-[#8B35FF]">
+                          {member.role}
+                        </p>
+                        <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8C5D5]/65">
+                          {member.department}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setSelected(member)}
+                          className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+                        >
+                          Read profile <span aria-hidden="true">→</span>
+                        </button>
+                        <SocialLinks member={member} className="mt-3" />
+                      </div>
+                    </article>
+                  </FadeUp>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section
+        id="team-directory"
+        className="scroll-mt-24 pb-24 pt-16 sm:pb-32 sm:pt-20"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <FadeUp>
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
+              <div>
+                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
+                  02 / Chapter teams
+                </p>
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
+                  Team directory.
+                </h2>
+              </div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/70">
+                {String(directoryMembers.length).padStart(2, "0")} additional
+                members
+              </p>
+            </div>
+          </FadeUp>
+
+          <div className="space-y-12">
+            {categories.map((category) => {
+              const members = directoryMembers.filter(
+                (member) => member.category === category,
+              );
+
+              return (
+                <section key={category} aria-label={`${category} team`}>
+                  <FadeUp>
+                    <div className="mb-5 flex items-center justify-between gap-4">
+                      <h3 className="font-heading text-sm font-medium text-[#C8C5D5] sm:text-base">
+                        {category}
+                      </h3>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C8C5D5]/60">
+                        {String(members.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </FadeUp>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {members.map((member) => (
+                      <MemberCard
+                        key={member.id}
+                        member={member}
+                        onOpen={() => setSelected(member)}
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -102,42 +376,59 @@ export default function TeamPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#070610]/85 p-5 backdrop-blur-md sm:p-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              onClick={(event) => event.stopPropagation()}
               role="dialog"
               aria-modal="true"
               aria-labelledby="team-profile-title"
-              className="glass rounded-2xl p-8 max-w-md w-full"
+              className="glass max-h-[calc(100vh-2.5rem)] w-full max-w-lg overflow-y-auto rounded-2xl p-6 sm:p-8"
             >
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-center gap-4">
-                  {selected.image ? (
-                    <img src={selected.image} alt="" className="w-14 h-14 rounded-xl object-cover border border-[rgba(155,92,255,0.3)]" />
-                  ) : (
-                    <div className="w-14 h-14 rounded-xl bg-[rgba(155,92,255,0.1)] border border-[rgba(155,92,255,0.3)] flex items-center justify-center">
-                      <span className="font-heading font-bold text-xl text-[#C4A3FF]">{selected.name.charAt(0)}</span>
-                    </div>
-                  )}
-                  <div>
-                    <h3 id="team-profile-title" className="font-heading font-semibold text-white">{selected.name}</h3>
-                    <p className="font-mono text-[9px] text-[#9B5CFF] uppercase tracking-widest">{selected.role}</p>
-                    <p className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">{selected.department}</p>
-                  </div>
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div>
+                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#8B35FF]">
+                    {selected.department}
+                  </p>
+                  <h2
+                    id="team-profile-title"
+                    className="font-display text-2xl font-semibold text-[#F8F7FF]"
+                  >
+                    {selected.name}
+                  </h2>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5]">
+                    {selected.role}
+                  </p>
                 </div>
-                <button type="button" onClick={() => setSelected(null)} aria-label="Close profile" className="text-[#C5BFD0] hover:text-white transition-colors text-xl">×</button>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close profile"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(200,197,213,0.18)] text-xl text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+                >
+                  ×
+                </button>
               </div>
-              {selected.bio && <p className="font-body text-sm text-[#C5BFD0] leading-relaxed mb-6">{selected.bio}</p>}
-              <div className="flex gap-4">
-                {selected.linkedin && <a href={selected.linkedin} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#9B5CFF] hover:text-white transition-colors uppercase tracking-widest">LinkedIn ↗</a>}
-                {selected.github && <a href={selected.github} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#C5BFD0] hover:text-[#9B5CFF] transition-colors uppercase tracking-widest">GitHub ↗</a>}
-                {selected.instagram && <a href={selected.instagram} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[#C5BFD0] hover:text-[#9B5CFF] transition-colors uppercase tracking-widest">Instagram ↗</a>}
-              </div>
+              {selected.bio && (
+                <p className="font-body text-sm leading-relaxed text-[#C8C5D5]">
+                  {selected.bio}
+                </p>
+              )}
+              {selected.responsibilities && (
+                <div className="mt-6">
+                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8B35FF]">
+                    Official responsibilities
+                  </p>
+                  <p className="font-body text-sm leading-relaxed text-[#C8C5D5]">
+                    {selected.responsibilities}
+                  </p>
+                </div>
+              )}
+              <SocialLinks member={selected} className="mt-6" />
             </motion.div>
           </motion.div>
         )}
