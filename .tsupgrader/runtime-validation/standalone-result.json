@@ -1,0 +1,97 @@
+{
+  "planHash": "161141111bbce0d73df8c85b6e3fa8d8b56e933b9faa801377154bfa4bb0f468",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-01T12:19:46.0474958Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typescript-check",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 5880
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E vistas-acm@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v4.1.12 C:/A.C.M/vistas-acm\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  4 passed (4)\r\n   Start at  17:49:43\r\n   Duration  637ms (transform 73ms, setup 0ms, import 130ms, tests 18ms, environment 0ms)\r\n\r\n",
+        "durationMs": 2614,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 4,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "routes-respond",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "ROUTES_OK\r\n",
+        "durationMs": 1825
+      }
+    ],
+    "executions": [
+      {
+        "source": "typescript-check",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "C:\\A.C.M\\vistas-acm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\A.C.M\\vistas-acm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "routes-respond",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "-e",
+          "const routes=[\u0027/\u0027,\u0027/about\u0027,\u0027/domains\u0027,\u0027/events\u0027,\u0027/projects\u0027,\u0027/team\u0027,\u0027/gallery\u0027,\u0027/contact\u0027,\u0027/admin\u0027]; Promise.all(routes.map(async route=\u003E{const response=await fetch(\u0060http://localhost:3000${route}\u0060,{signal:AbortSignal.timeout(10000)}); if(!response.ok) throw new Error(\u0060${route} returned HTTP ${response.status}\u0060)})).then(()=\u003Econsole.log(\u0027ROUTES_OK\u0027)).catch(error=\u003E{console.error(error);process.exitCode=1})"
+        ],
+        "cwd": "C:\\A.C.M\\vistas-acm",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
