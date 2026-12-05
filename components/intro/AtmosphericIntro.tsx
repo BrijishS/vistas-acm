@@ -128,12 +128,13 @@ export default function AtmosphericIntro({
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
         <div ref={logoRef} className="intro-logo-card">
           <Image
-            src="/images/vistas-acm-student-chapter.png"
+            src="/images/vistas-acm-blue-logo.jpg"
             alt="VISTAS ACM Student Chapter"
-            width={235}
-            height={241}
+            width={500}
+            height={500}
+            sizes="(min-width: 768px) 224px, (min-width: 640px) 192px, 160px"
             priority
-            className="h-auto w-40 sm:w-48 md:w-56"
+            className="h-auto w-40 mix-blend-screen sm:w-48 md:w-56"
           />
         </div>
         <p

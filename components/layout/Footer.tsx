@@ -25,15 +25,24 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="VISTAS ACM Student Chapter home"
-              className="mb-4 inline-flex items-center"
+              className="mb-4 inline-flex items-center gap-3"
             >
               <Image
-                src="/images/vistas-acm-student-chapter.png"
-                alt="VISTAS ACM Student Chapter"
-                width={235}
-                height={241}
-                className="h-16 w-[3.95rem] bg-white object-contain"
+                src="/images/vistas-acm-blue-logo.jpg"
+                alt=""
+                width={500}
+                height={500}
+                sizes="44px"
+                className="h-11 w-11 shrink-0 mix-blend-screen object-contain"
               />
+              <span className="flex flex-col leading-none">
+                <span className="font-heading text-sm font-semibold text-[#F8F7FF]">
+                  VISTAS ACM
+                </span>
+                <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-[#A7DFFF]">
+                  Student Chapter
+                </span>
+              </span>
             </Link>
             <p className="font-body text-sm text-[#A69AB5] leading-relaxed mt-4 max-w-xs">
               A student community at Vels Institute of Science, Technology and
@@ -43,7 +52,7 @@ export default function Footer() {
               href="https://www.instagram.com/vistas_acm/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-5 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline"
+              className="inline-flex items-center gap-1.5 mt-5 font-mono text-xs text-[#28B8FF] hover:text-[#7DD3FC] transition-colors link-underline"
             >
               Instagram ↗
             </a>

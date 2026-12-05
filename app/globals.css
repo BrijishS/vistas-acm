@@ -113,6 +113,30 @@ html.lenis { height: auto; }
     var(--bg);
 }
 
+.hero-logo-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-logo-orbit-outer {
+  width: min(90%, 460px);
+  border: 1px solid rgba(40, 184, 255, 0.16);
+}
+
+.hero-logo-orbit-inner {
+  width: min(72%, 360px);
+  border: 1px dashed rgba(125, 211, 252, 0.23);
+  animation: hero-logo-orbit-spin 42s linear infinite;
+}
+
+@keyframes hero-logo-orbit-spin {
+  to { rotate: 360deg; }
+}
+
 /* ─── Scrollbar ─────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
@@ -170,8 +194,7 @@ html.lenis { height: auto; }
 }
 
 .intro-logo-card {
-  background: #fff;
-  box-shadow: 0 0 32px rgba(30, 157, 255, 0.14), 0 0 90px rgba(15, 103, 205, 0.15);
+  background: transparent;
   will-change: transform, opacity, filter;
 }
 
@@ -314,7 +337,8 @@ html.lenis { height: auto; }
   .team-scroll-indicator { animation: none; }
   .intro-ambient,
   .intro-orbit-inner,
-  .intro-particles span {
+  .intro-particles span,
+  .hero-logo-orbit-inner {
     animation: none;
   }
   .team-scroll-reveal {

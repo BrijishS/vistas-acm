@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { domains } from "@/data/domains";
 import { teamDirectoryMembers } from "@/data/team";
@@ -18,8 +19,16 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
               className="flex items-center gap-3 mb-7"
             >
-              <div className="w-7 h-px bg-[#8B35FF]" />
-              <span className="font-mono text-[10px] text-[#C4A3FF] uppercase tracking-[0.38em] sm:tracking-[0.5em]">
+              <Image
+                src="/images/vistas-acm-blue-logo.jpg"
+                alt=""
+                width={500}
+                height={500}
+                sizes="40px"
+                className="h-10 w-auto mix-blend-screen object-contain lg:hidden"
+              />
+              <div className="w-7 h-px bg-[#28B8FF]" />
+              <span className="font-mono text-[8px] text-[#A7DFFF] uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.38em]">
                 VISTAS ACM · STUDENT CHAPTER
               </span>
             </motion.div>
@@ -53,15 +62,15 @@ export default function HeroSection() {
             >
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#8B35FF] hover:bg-[#E600FF] text-[#070610] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(139,53,255,0.25)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#28B8FF] hover:bg-[#7DD3FC] text-[#07111F] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(40,184,255,0.24)] hover:-translate-y-0.5"
               >
                 Explore the chapter <span aria-hidden>↗</span>
               </Link>
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[rgba(200,197,213,0.2)] text-[#F8F7FF] font-heading font-semibold text-sm hover:border-[#8B35FF] hover:bg-[rgba(139,53,255,0.05)] transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[rgba(200,197,213,0.2)] text-[#F8F7FF] font-heading font-semibold text-sm hover:border-[#28B8FF] hover:bg-[rgba(40,184,255,0.05)] transition-all duration-300"
               >
-                Discover Events <span className="text-[#8B35FF]" aria-hidden>→</span>
+                Discover Events <span className="text-[#28B8FF]" aria-hidden>→</span>
               </Link>
             </motion.div>
 
@@ -88,18 +97,27 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.45, ease: "easeOut" }}
-            className="relative hidden lg:block"
-            aria-hidden="true"
+            className="relative hidden lg:flex"
           >
             <div className="relative flex aspect-square max-h-[500px] items-center justify-center overflow-hidden">
-              <div className="absolute inset-[12%] rounded-full bg-[#8B35FF]/20 blur-[90px]" />
-              <div className="absolute inset-[24%] rounded-full bg-[#E600FF]/15 blur-[75px]" />
-              <div className="absolute inset-[34%] rounded-full bg-[#C4A3FF]/10 blur-[45px]" />
-              <div className="relative max-w-sm px-8 py-12 text-center">
-                <p className="font-mono text-[9px] uppercase tracking-[0.32em] text-[#C8C1D2]">Ideas into impact</p>
-                <p className="mt-8 font-display text-4xl font-semibold leading-tight text-white">Make it matter.</p>
-                <p className="mt-3 font-body text-sm text-[#D8D2DF]">Learn · Explore · Create</p>
-                <p className="mt-12 font-mono text-[9px] uppercase tracking-[0.28em] text-[#C4A3FF]">VISTAS ACM · STUDENT CHAPTER</p>
+              <div className="absolute inset-[12%] rounded-full bg-[#147DCC]/20 blur-[90px]" aria-hidden="true" />
+              <div className="absolute inset-[24%] rounded-full bg-[#28B8FF]/15 blur-[75px]" aria-hidden="true" />
+              <div className="absolute inset-[34%] rounded-full bg-[#7DD3FC]/10 blur-[45px]" aria-hidden="true" />
+              <div className="hero-logo-orbit hero-logo-orbit-outer" aria-hidden="true" />
+              <div className="hero-logo-orbit hero-logo-orbit-inner" aria-hidden="true" />
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <Image
+                  src="/images/vistas-acm-blue-logo.jpg"
+                  alt="VISTAS ACM Student Chapter official logo"
+                  width={500}
+                  height={500}
+                  sizes="(min-width: 1280px) 224px, 192px"
+                  priority
+                  className="h-auto w-48 mix-blend-screen object-contain xl:w-56"
+                />
+                <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.32em] text-[#A7DFFF]">
+                  Ideas into impact
+                </p>
               </div>
             </div>
           </motion.div>
@@ -113,7 +131,7 @@ export default function HeroSection() {
         className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Scroll</span>
-        <div className="w-px h-10 bg-gradient-to-b from-[rgba(139,53,255,0.5)] to-transparent animate-pulse" />
+        <div className="w-px h-10 bg-gradient-to-b from-[rgba(40,184,255,0.5)] to-transparent animate-pulse" />
       </motion.div>
     </section>
   );

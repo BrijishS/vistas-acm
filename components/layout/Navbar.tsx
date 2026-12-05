@@ -56,16 +56,25 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label="VISTAS ACM Student Chapter home"
-            className="group flex shrink-0 items-center"
+            className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
             <Image
-              src="/images/vistas-acm-student-chapter.png"
-              alt="VISTAS ACM Student Chapter"
-              width={235}
-              height={241}
+              src="/images/vistas-acm-blue-logo.jpg"
+              alt=""
+              width={500}
+              height={500}
+              sizes="(min-width: 640px) 44px, 40px"
               priority
-              className="h-12 w-[2.95rem] bg-white object-contain transition-transform group-hover:scale-[1.03] sm:h-14 sm:w-[3.45rem]"
+              className="h-10 w-10 shrink-0 mix-blend-screen object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-11"
             />
+            <span className="flex flex-col leading-none">
+              <span className="font-heading text-sm font-semibold tracking-tight text-[#F8F7FF] transition-colors group-hover:text-[#7DD3FC]">
+                VISTAS ACM
+              </span>
+              <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.2em] text-[#A7DFFF]">
+                Student Chapter
+              </span>
+            </span>
           </Link>
 
           <ul className="hidden items-center gap-0.5 xl:flex">
@@ -73,7 +82,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="link-underline whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+                  className="link-underline whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#7DD3FC]"
                 >
                   {link.label}
                 </Link>
@@ -81,7 +90,7 @@ export default function Navbar() {
             ))}
             <li className="relative">
               <details className="group">
-                <summary className="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#7DD3FC] [&::-webkit-details-marker]:hidden">
                   More
                   <span aria-hidden className="text-[9px] transition-transform group-open:rotate-180">⌄</span>
                 </summary>
@@ -94,7 +103,7 @@ export default function Navbar() {
                           const menu = event.currentTarget.closest("details");
                           if (menu) menu.open = false;
                         }}
-                        className="block rounded-lg px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#C8C5D5] transition-colors hover:bg-white/[0.04] hover:text-[#F8F7FF]"
+                        className="block rounded-lg px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#C8C5D5] transition-colors hover:bg-white/[0.04] hover:text-[#7DD3FC]"
                       >
                         {link.label}
                       </Link>
@@ -108,13 +117,13 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/#membership"
-              className="hidden items-center gap-1.5 rounded-lg bg-[#8B35FF] px-4 py-2 font-heading text-xs font-semibold text-[#070610] transition-colors hover:bg-[#E600FF] sm:flex"
+              className="hidden items-center gap-1.5 rounded-lg bg-[#28B8FF] px-4 py-2 font-heading text-xs font-semibold text-[#07111F] transition-colors hover:bg-[#7DD3FC] sm:flex"
             >
               Join ACM <span aria-hidden>↗</span>
             </Link>
             <button
               type="button"
-              className="rounded-lg p-2 text-[#C8C5D5] transition-colors hover:text-[#F8F7FF] xl:hidden"
+              className="rounded-lg p-2 text-[#C8C5D5] transition-colors hover:text-[#7DD3FC] xl:hidden"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
@@ -160,10 +169,10 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-[rgba(200,197,213,0.08)] py-3.5 font-heading text-lg text-[#F8F7FF] transition-colors hover:text-[#8B35FF]"
+                    className="flex items-center justify-between border-b border-[rgba(200,197,213,0.08)] py-3.5 font-heading text-lg text-[#F8F7FF] transition-colors hover:text-[#7DD3FC]"
                   >
                     {link.label}
-                    <span aria-hidden className="text-sm text-[#8B35FF]">→</span>
+                    <span aria-hidden className="text-sm text-[#28B8FF]">→</span>
                   </Link>
                 </motion.li>
               ))}
@@ -171,7 +180,7 @@ export default function Navbar() {
             <Link
               href="/#membership"
               onClick={() => setMenuOpen(false)}
-              className="mt-6 block w-full rounded-xl bg-[#8B35FF] px-6 py-3.5 text-center font-heading font-semibold text-[#070610] transition-colors hover:bg-[#E600FF]"
+              className="mt-6 block w-full rounded-xl bg-[#28B8FF] px-6 py-3.5 text-center font-heading font-semibold text-[#07111F] transition-colors hover:bg-[#7DD3FC]"
             >
               Join ACM ↗
             </Link>
