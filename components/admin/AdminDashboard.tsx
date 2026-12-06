@@ -74,8 +74,6 @@ function EmptyState({ label }: { label: string }) {
 export default function AdminDashboard() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const [hasPlayedEntry, setHasPlayedEntry] = useState(false);
-  const shouldAnimateEntry = !hasPlayedEntry;
   const [tab, setTab] = useState<Tab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [logoutError, setLogoutError] = useState("");
@@ -88,13 +86,13 @@ export default function AdminDashboard() {
   const [backendStatus, setBackendStatus] = useState<
     "checking" | "connected" | "unconfigured"
   >("checking");
-
-  useEffect(() => {
-    const frameId = window.requestAnimationFrame(() => {
-      setHasPlayedEntry(true);
-    });
-    return () => window.cancelAnimationFrame(frameId);
-  }, []);
+  const tabPanelInitial = prefersReducedMotion
+    ? false
+    : { opacity: 0, y: 6 };
+  const tabPanelExit = prefersReducedMotion ? undefined : { opacity: 0 };
+  const tabPanelTransition = {
+    duration: prefersReducedMotion ? 0 : motionDurations.fast,
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -168,13 +166,13 @@ export default function AdminDashboard() {
   return (
     <motion.div
       initial={
-        shouldAnimateEntry && !prefersReducedMotion
-          ? { opacity: 0.92, scale: 0.996 }
+        !prefersReducedMotion
+          ? { opacity: 0.96 }
           : false
       }
-      animate={{ opacity: 1, scale: 1 }}
+      animate={{ opacity: 1 }}
       transition={{
-        duration: prefersReducedMotion ? 0 : motionDurations.page,
+        duration: prefersReducedMotion ? 0 : motionDurations.reveal,
         ease: motionEase,
       }}
       className="min-h-screen flex flex-col lg:flex-row"
@@ -182,14 +180,14 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <motion.aside
         initial={
-          shouldAnimateEntry && !prefersReducedMotion
-            ? { opacity: 0.92, x: -8 }
+          !prefersReducedMotion
+            ? { opacity: 0.95, x: -6 }
             : false
         }
         animate={{ opacity: 1, x: 0 }}
         transition={{
-          duration: prefersReducedMotion ? 0 : motionDurations.reveal,
-          delay: prefersReducedMotion ? 0 : 0.04,
+          duration: prefersReducedMotion ? 0 : motionDurations.fast,
+          delay: prefersReducedMotion ? 0 : 0.03,
           ease: motionEase,
         }}
         className={`flex-shrink-0 ${sidebarOpen ? "w-56" : "w-16"} transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-r border-[rgba(20,125,204,0.08)] flex flex-col py-6`}
@@ -223,14 +221,14 @@ export default function AdminDashboard() {
             <motion.button
               key={n.id}
               initial={
-                shouldAnimateEntry && !prefersReducedMotion
-                  ? { opacity: 0.88, x: -5 }
+                !prefersReducedMotion
+                  ? { opacity: 0.94, x: -3 }
                   : false
               }
               animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : motionDurations.fast,
-                delay: prefersReducedMotion ? 0 : 0.1 + index * 0.025,
+                delay: prefersReducedMotion ? 0 : 0.06 + index * 0.018,
               }}
               onClick={() => setTab(n.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
@@ -271,14 +269,14 @@ export default function AdminDashboard() {
         {/* Top bar */}
         <motion.div
           initial={
-            shouldAnimateEntry && !prefersReducedMotion
-              ? { opacity: 0.9, y: -6 }
+            !prefersReducedMotion
+              ? { opacity: 0.96, y: -4 }
               : false
           }
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: prefersReducedMotion ? 0 : motionDurations.fast,
-            delay: prefersReducedMotion ? 0 : 0.08,
+            delay: prefersReducedMotion ? 0 : 0.04,
           }}
           className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(20,125,204,0.08)] px-8 py-4 flex items-center justify-between"
         >
@@ -300,10 +298,10 @@ export default function AdminDashboard() {
             {tab === "overview" && (
               <motion.div
                 key="overview"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
                 className="space-y-8"
               >
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -311,14 +309,14 @@ export default function AdminDashboard() {
                     <motion.div
                       key={card.label}
                       initial={
-                        shouldAnimateEntry && !prefersReducedMotion
-                          ? { opacity: 0.9, y: 8 }
+                        !prefersReducedMotion
+                          ? { opacity: 0.96, y: 4 }
                           : false
                       }
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
                         duration: prefersReducedMotion ? 0 : motionDurations.reveal,
-                        delay: prefersReducedMotion ? 0 : 0.14 + index * 0.055,
+                        delay: prefersReducedMotion ? 0 : 0.08 + index * 0.04,
                         ease: motionEase,
                       }}
                     >
@@ -330,14 +328,14 @@ export default function AdminDashboard() {
                 {/* Quick actions */}
                 <motion.div
                   initial={
-                    shouldAnimateEntry && !prefersReducedMotion
-                      ? { opacity: 0.9, y: 8 }
+                    !prefersReducedMotion
+                      ? { opacity: 0.96, y: 4 }
                       : false
                   }
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: prefersReducedMotion ? 0 : motionDurations.reveal,
-                    delay: prefersReducedMotion ? 0 : 0.4,
+                    delay: prefersReducedMotion ? 0 : 0.24,
                     ease: motionEase,
                   }}
                   className="glass-card rounded-2xl p-6"
@@ -363,14 +361,14 @@ export default function AdminDashboard() {
                 {/* Info banner */}
                 <motion.div
                   initial={
-                    shouldAnimateEntry && !prefersReducedMotion
-                      ? { opacity: 0.9, y: 8 }
+                    !prefersReducedMotion
+                      ? { opacity: 0.96, y: 4 }
                       : false
                   }
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: prefersReducedMotion ? 0 : motionDurations.reveal,
-                    delay: prefersReducedMotion ? 0 : 0.47,
+                    delay: prefersReducedMotion ? 0 : 0.3,
                     ease: motionEase,
                   }}
                   className="glass-card rounded-2xl p-6 border-l-2 border-[#147DCC]"
@@ -395,10 +393,10 @@ export default function AdminDashboard() {
             {tab === "events" && (
               <motion.div
                 key="events"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 {events.length === 0 ? (
                   <EmptyState label="Events" />
@@ -421,10 +419,10 @@ export default function AdminDashboard() {
             {tab === "projects" && (
               <motion.div
                 key="projects"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 {projects.length === 0 ? (
                   <EmptyState label="Projects" />
@@ -445,10 +443,10 @@ export default function AdminDashboard() {
             {tab === "team" && (
               <motion.div
                 key="team"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 <div className="space-y-3">
                   {team.map((m, i) => (
@@ -473,10 +471,10 @@ export default function AdminDashboard() {
             {tab === "gallery" && (
               <motion.div
                 key="gallery"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 {gallery.length === 0 ? (
                   <EmptyState label="Gallery" />
@@ -495,10 +493,10 @@ export default function AdminDashboard() {
             {tab === "announcements" && (
               <motion.div
                 key="announcements"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 <AnnouncementStudio />
               </motion.div>
@@ -507,10 +505,10 @@ export default function AdminDashboard() {
             {tab === "memberships" && (
               <motion.div
                 key="memberships"
-                initial={{ opacity: 0, y: 12 }}
+                initial={tabPanelInitial}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                exit={tabPanelExit}
+                transition={tabPanelTransition}
               >
                 <EmptyState label="Membership registrations" />
               </motion.div>

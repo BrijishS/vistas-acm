@@ -66,51 +66,37 @@ body {
 
 /* ─── App Router Page Entry ─────────────────────────────── */
 .page-transition-shell {
-  animation:
-    page-transition-enter var(--route-entry-duration, var(--motion-duration-page))
-    var(--route-entry-ease, var(--motion-ease-premium)) both;
+  --route-entry-transform: translate3d(0, 6px, 0);
+  --route-entry-duration: 240ms;
+  --route-entry-opacity: 0.94;
+  animation: page-transition-enter var(--route-entry-duration) var(--motion-ease-premium) both;
   transform-origin: center top;
+  transition:
+    opacity 110ms ease-out,
+    transform 110ms ease-out;
 }
 
 .page-transition-shell[data-page-motion="home"] {
   animation: none;
 }
 
-.page-transition-shell[data-page-motion]:not([data-page-motion="home"]) {
-  --route-entry-transform: translate3d(0, 8px, 0);
-  --route-entry-duration: var(--motion-duration-page);
-  --route-entry-opacity: 0.9;
+.page-transition-shell[data-page-motion="admin"] {
+  --route-entry-transform: translate3d(0, 4px, 0);
+  --route-entry-duration: 280ms;
+  --route-entry-opacity: 0.96;
 }
 
-.page-transition-shell[data-page-motion="admin"] {
-  --route-entry-transform: translate3d(0, 10px, 0) scale(0.992);
-  --route-entry-duration: var(--motion-duration-activation);
-  --route-entry-opacity: 0.84;
+body.route-transition-exiting .page-transition-shell {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -3px, 0);
 }
 
 @media (max-width: 640px) {
   .page-transition-shell {
     overflow-x: clip;
   }
-}
-
-body.route-transition-active::after {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  content: "";
-  opacity: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    rgba(40, 184, 255, 0.025) 47%,
-    rgba(40, 184, 255, 0.1) 50%,
-    rgba(125, 211, 252, 0.025) 53%,
-    transparent 62%
-  );
-  transform: translateX(-100%);
-  animation: page-transition-sweep var(--motion-duration-reveal) var(--motion-ease-premium) both;
 }
 
 .newsroom-decorative-heading {
@@ -144,78 +130,6 @@ body.route-transition-active::after {
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes page-transition-sweep {
-  0% {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  18% { opacity: 0.75; }
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
-body.dashboard-route-transition-active::before {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 41;
-  width: 54px;
-  height: 46px;
-  pointer-events: none;
-  content: "";
-  opacity: 0;
-  background: url("/images/vistas-acm-blue-logo-transparent.png") center / contain no-repeat;
-  filter: drop-shadow(0 0 12px rgba(40, 184, 255, 0.58));
-  animation: dashboard-logo-illumination var(--motion-duration-activation) var(--motion-ease-premium) both;
-}
-
-body.dashboard-route-transition-active::after {
-  background: linear-gradient(
-    105deg,
-    transparent 31%,
-    rgba(20, 125, 204, 0.04) 43%,
-    rgba(40, 184, 255, 0.18) 50%,
-    rgba(125, 211, 252, 0.06) 55%,
-    transparent 68%
-  );
-  animation: dashboard-transition-sweep var(--motion-duration-activation) var(--motion-ease-premium) both;
-}
-
-@keyframes dashboard-transition-sweep {
-  0% {
-    opacity: 0;
-    transform: translateX(-105%);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(105%);
-  }
-}
-
-@keyframes dashboard-logo-illumination {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.94);
-  }
-  26% {
-    opacity: 0.92;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  70% {
-    opacity: 0.76;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.02);
   }
 }
 
@@ -729,12 +643,13 @@ html.lenis { height: auto; }
   .site-navbar--hidden {
     transition-delay: 0s !important;
   }
-  .page-transition-shell,
-  body.route-transition-active::after {
+  .page-transition-shell {
     animation: none !important;
+    transition: none !important;
   }
-  body.dashboard-route-transition-active::before {
-    display: none;
+  body.route-transition-exiting .page-transition-shell {
+    opacity: 1 !important;
+    transform: none !important;
   }
   html { scroll-behavior: auto; }
   .team-hero-word {

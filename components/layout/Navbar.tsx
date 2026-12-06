@@ -238,6 +238,7 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label="Replay the VISTAS ACM introduction and go to home"
+            data-page-transition="skip"
             onClick={handleBrandClick}
             className="group order-1 flex shrink-0 items-center gap-2.5 max-[359px]:gap-1.5 sm:gap-3"
           >
