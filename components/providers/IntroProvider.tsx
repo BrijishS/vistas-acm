@@ -8,7 +8,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import AtmosphericIntro from "@/components/intro/AtmosphericIntro";
 
@@ -70,16 +69,9 @@ export function useReplayIntro() {
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const [showIntro, setShowIntro] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
   const [introComplete, setIntroComplete] = useState(false);
   const navigateHomeAfterIntro = useRef(false);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setShowIntro(true);
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
 
   const completeIntro = useCallback(() => {
     setShowIntro(false);
@@ -118,15 +110,13 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
         >
           {children}
         </div>
-        <AnimatePresence>
-          {showIntro && (
-            <AtmosphericIntro
-              onComplete={completeIntro}
-              campusVideoSrc={campusVideoSrc}
-              campusPosterSrc={campusPosterSrc}
-            />
-          )}
-        </AnimatePresence>
+        {showIntro && (
+          <AtmosphericIntro
+            onComplete={completeIntro}
+            campusVideoSrc={campusVideoSrc}
+            campusPosterSrc={campusPosterSrc}
+          />
+        )}
       </IntroReplayContext.Provider>
     </IntroCompleteContext.Provider>
   );

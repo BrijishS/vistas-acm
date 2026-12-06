@@ -420,11 +420,9 @@ html.lenis { height: auto; }
   object-position: center 52%;
   opacity: 0;
   filter: saturate(0.9) contrast(1.04) brightness(0.76);
-  transition: opacity 320ms ease;
 }
 
-.intro-campus-video--ready,
-.intro-campus-video--playing {
+.intro-campus-video--ready {
   opacity: 1;
 }
 
@@ -492,8 +490,6 @@ html.lenis { height: auto; }
     rgba(35, 119, 178, 0.09),
     transparent 76%
   );
-  transform: translate3d(0, 0, 0);
-  animation: intro-light-drift 24s ease-in-out infinite alternate;
 }
 
 .intro-screen::after {
@@ -507,44 +503,6 @@ html.lenis { height: auto; }
   opacity: 0.7;
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 0%, rgba(52, 141, 194, 0.1), transparent 72%);
-}
-
-@keyframes intro-light-drift {
-  to {
-    transform: translate3d(0.4%, -0.35%, 0) scale(1.015);
-  }
-}
-
-.intro-ambient {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse 34% 42% at 50% 50%, rgba(18, 118, 198, 0.17), transparent 74%);
-  pointer-events: none;
-  transform: scale(0.97);
-}
-
-.intro-light-sweep {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  z-index: 2;
-  width: clamp(150px, 22vw, 330px);
-  pointer-events: none;
-  opacity: 0;
-  transform: skewX(-18deg);
-  mix-blend-mode: screen;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(43, 157, 231, 0.035) 28%,
-    rgba(82, 190, 255, 0.16) 50%,
-    rgba(43, 157, 231, 0.04) 68%,
-    transparent 100%
-  );
 }
 
 .intro-campus-caption {
@@ -568,48 +526,6 @@ html.lenis { height: auto; }
   background: rgba(125, 211, 252, 0.7);
 }
 
-.intro-identity-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  visibility: hidden;
-}
-
-.intro-institution-name {
-  max-width: 46rem;
-  margin: 0;
-  color: #D5DEEA;
-  font-family: var(--mono);
-  font-size: clamp(0.58rem, 1.35vw, 0.78rem);
-  letter-spacing: 0.2em;
-  line-height: 1.8;
-}
-
-.intro-university-title {
-  margin: 0.9rem 0 0;
-  color: #F8FAFC;
-  font-family: var(--display);
-  font-size: clamp(4rem, 13vw, 9rem);
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  line-height: 0.9;
-  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.28);
-}
-
-.intro-university-location {
-  margin: 1.5rem 0 0;
-  color: #7DD3FC;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.28em;
-}
-
 .intro-brand-lockup {
   position: absolute;
   inset: 0;
@@ -621,7 +537,6 @@ html.lenis { height: auto; }
   gap: 1.65rem;
   padding-inline: 1.5rem;
   text-align: center;
-  visibility: hidden;
 }
 
 .intro-logo-wrap {
@@ -663,28 +578,6 @@ html.lenis { height: auto; }
   font-family: var(--mono);
   font-size: 0.76rem;
   letter-spacing: 0.2em;
-}
-
-.intro-transition-line {
-  position: absolute;
-  top: 76%;
-  right: 7vw;
-  left: 7vw;
-  z-index: 5;
-  height: 1px;
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: center;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(44, 153, 222, 0.28) 18%,
-    rgba(104, 207, 255, 0.9) 50%,
-    rgba(44, 153, 222, 0.28) 82%,
-    transparent
-  );
-  box-shadow: 0 0 14px rgba(65, 176, 244, 0.3);
-  pointer-events: none;
 }
 
 @media (max-width: 640px) {
@@ -737,10 +630,6 @@ html.lenis { height: auto; }
   .intro-brand-lockup {
     gap: 1rem;
     transform: translateY(-2vh) scale(0.88);
-  }
-
-  .intro-transition-line {
-    top: 82%;
   }
 }
 
@@ -853,9 +742,7 @@ html.lenis { height: auto; }
     transform: none;
     animation: none;
   }
-  .intro-ambient { transform: none; }
   .intro-screen::before {
-    animation: none;
     transform: none;
   }
   .team-scroll-reveal {
