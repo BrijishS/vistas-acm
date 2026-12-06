@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 
+const INTRO_DURATION_MS = 11000;
+
 export default function AtmosphericIntro({
   onComplete,
   campusVideoSrc,
@@ -27,6 +29,7 @@ export default function AtmosphericIntro({
     let finished = false;
     let finishTimer: number | null = null;
     let playbackStartupTimer: number | null = null;
+    let playbackDurationTimer: number | null = null;
     const campusVideo = campusVideoRef.current;
     const reducedMotion =
       prefersReducedMotion ||
@@ -37,7 +40,7 @@ export default function AtmosphericIntro({
     const fallbackDuration = reducedMotion
       ? 520
       : campusPosterSrc || campusVideoSrc
-        ? 1600
+        ? INTRO_DURATION_MS
         : 1200;
 
     const clearTimers = () => {
@@ -48,6 +51,10 @@ export default function AtmosphericIntro({
       if (playbackStartupTimer !== null) {
         window.clearTimeout(playbackStartupTimer);
         playbackStartupTimer = null;
+      }
+      if (playbackDurationTimer !== null) {
+        window.clearTimeout(playbackDurationTimer);
+        playbackDurationTimer = null;
       }
     };
 
@@ -80,6 +87,10 @@ export default function AtmosphericIntro({
         window.clearTimeout(playbackStartupTimer);
         playbackStartupTimer = null;
       }
+      if (playbackDurationTimer !== null) {
+        window.clearTimeout(playbackDurationTimer);
+      }
+      playbackDurationTimer = window.setTimeout(finish, INTRO_DURATION_MS);
     };
 
     const handlePlayFailure = (error: unknown) => {
@@ -91,7 +102,7 @@ export default function AtmosphericIntro({
     };
 
     if (canPlayCampusVideo && campusVideo) {
-      playbackStartupTimer = window.setTimeout(finish, 10000);
+      playbackStartupTimer = window.setTimeout(finish, INTRO_DURATION_MS);
       campusVideo.addEventListener("playing", handlePlaying);
       void campusVideo.play().catch(handlePlayFailure);
     } else {
@@ -200,7 +211,12 @@ export default function AtmosphericIntro({
             );
             finishRef.current?.();
           }}
-          onEnded={(event) => event.currentTarget.pause()}
+          onTimeUpdate={(event) => {
+            if (event.currentTarget.currentTime >= 11) {
+              finishRef.current?.();
+            }
+          }}
+          onEnded={() => finishRef.current?.()}
         />
       )}
       <div className="intro-campus-overlay" aria-hidden="true" />
@@ -232,8 +248,6 @@ export default function AtmosphericIntro({
           <h1 className="intro-title">
             VISTAS <span>ACM</span>
           </h1>
-          <p className="intro-subtitle">STUDENT CHAPTER</p>
-          <p className="intro-tagline">IDEAS INTO IMPACT</p>
         </div>
       </div>
 
