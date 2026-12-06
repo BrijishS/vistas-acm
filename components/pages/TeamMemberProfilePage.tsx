@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { TeamMember } from "@/data/team";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
 import TeamMemberDetails from "@/components/team/TeamMemberDetails";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 export default function TeamMemberProfilePage({
   member,
@@ -26,14 +27,20 @@ export default function TeamMemberProfilePage({
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : motionDurations.page,
+              ease: motionEase,
+            }}
             className="overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-[#090F18]/80 shadow-[0_35px_100px_rgba(0,0,0,0.32)]"
           >
             <section aria-label="Cinematic portrait">
               <motion.div
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 animate={{ clipPath: "inset(0 0 0 0)" }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.58, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : motionDurations.page,
+                  ease: motionEase,
+                }}
                 className="relative aspect-[4/5] overflow-hidden bg-[#070B12] sm:aspect-[4/3] lg:aspect-video"
               >
                 <CinematicRolePortrait

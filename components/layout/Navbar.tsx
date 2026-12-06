@@ -24,20 +24,24 @@ const primaryLinks = [
 ];
 
 const moreLinks = [
+  { label: "ACM Legacy", href: "/legacy" },
   { label: "Newsroom", href: "/news" },
   { label: "Technical Domains", href: "/domains" },
   { label: "Courses / Workshops", href: "/courses" },
   { label: "Activity Reports", href: "/reports" },
+  { label: "Dashboard", href: "/admin" },
 ];
 
 const mobileLinks = [
   ...primaryLinks.slice(0, 4),
   moreLinks[0],
   moreLinks[1],
-  primaryLinks[4],
   moreLinks[2],
+  primaryLinks[4],
+  moreLinks[3],
   primaryLinks[5],
   primaryLinks[6],
+  moreLinks[5],
 ];
 
 function isRouteActive(pathname: string, href: string) {

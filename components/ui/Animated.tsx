@@ -1,90 +1,24 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 type MotionProfile = {
   initial: { opacity: number; x?: number; y?: number; scale?: number };
   duration: number;
-  ease: "easeOut" | "circOut";
+  ease: typeof motionEase;
 };
 
-const pageMotionProfiles: Record<string, MotionProfile> = {
-  home: {
-    initial: { opacity: 0, y: 16 },
-    duration: 0.48,
-    ease: "easeOut",
-  },
-  about: {
-    initial: { opacity: 0, y: 26, scale: 0.99 },
-    duration: 0.68,
-    ease: "easeOut",
-  },
-  team: {
-    initial: { opacity: 0, y: 14 },
-    duration: 0.46,
-    ease: "easeOut",
-  },
-  events: {
-    initial: { opacity: 0, y: 18, scale: 0.985 },
-    duration: 0.5,
-    ease: "circOut",
-  },
-  projects: {
-    initial: { opacity: 0, y: 10, scale: 0.97 },
-    duration: 0.54,
-    ease: "easeOut",
-  },
-  gallery: {
-    initial: { opacity: 0, y: 5, scale: 1.025 },
-    duration: 0.48,
-    ease: "easeOut",
-  },
-  contact: {
-    initial: { opacity: 0, x: 18 },
-    duration: 0.5,
-    ease: "easeOut",
-  },
-  news: {
-    initial: { opacity: 0, y: 15 },
-    duration: 0.56,
-    ease: "easeOut",
-  },
-  domains: {
-    initial: { opacity: 0, x: -14, y: 6 },
-    duration: 0.5,
-    ease: "easeOut",
-  },
-  courses: {
-    initial: { opacity: 0, y: 24 },
-    duration: 0.56,
-    ease: "easeOut",
-  },
-  reports: {
-    initial: { opacity: 0, y: 10, scale: 0.99 },
-    duration: 0.5,
-    ease: "easeOut",
-  },
-  admin: {
-    initial: { opacity: 0, y: 8, scale: 0.992 },
-    duration: 0.42,
-    ease: "easeOut",
-  },
-  default: {
-    initial: { opacity: 0, y: 20 },
-    duration: 0.52,
-    ease: "easeOut",
-  },
+const pageMotionProfile: MotionProfile = {
+  initial: { opacity: 0, y: 16 },
+  duration: motionDurations.reveal,
+  ease: motionEase,
 };
 
 function usePageMotionProfile() {
-  const pathname = usePathname() ?? "/";
-  const page = pathname === "/" ? "home" : pathname.split("/")[1] || "home";
-  const profile = pageMotionProfiles[page] ?? pageMotionProfiles.default;
-
   return {
-    profile,
+    profile: pageMotionProfile,
     prefersReducedMotion: useReducedMotion() === true,
   };
 }

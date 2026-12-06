@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { events, type Event } from "@/data/events";
 import { projects, type Project } from "@/data/projects";
 import { teamMembers as team } from "@/data/team";
 import { galleryItems as gallery, type GalleryItem } from "@/data/gallery";
 import AnnouncementStudio from "@/components/admin/AnnouncementStudio";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 type Tab =
   | "overview"
@@ -72,6 +73,9 @@ function EmptyState({ label }: { label: string }) {
 
 export default function AdminDashboard() {
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [hasPlayedEntry, setHasPlayedEntry] = useState(false);
+  const shouldAnimateEntry = !hasPlayedEntry;
   const [tab, setTab] = useState<Tab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [logoutError, setLogoutError] = useState("");
@@ -84,6 +88,13 @@ export default function AdminDashboard() {
   const [backendStatus, setBackendStatus] = useState<
     "checking" | "connected" | "unconfigured"
   >("checking");
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setHasPlayedEntry(true);
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -147,10 +158,40 @@ export default function AdminDashboard() {
     }
   };
 
+  const overviewCards = [
+    { label: "Events", value: liveCounts.events, icon: "📅", sub: "Total entries" },
+    { label: "Projects", value: liveCounts.projects, icon: "🗂", sub: "Total entries" },
+    { label: "Members", value: liveCounts.members, icon: "👥", sub: "Verified team" },
+    { label: "Gallery", value: liveCounts.gallery, icon: "🖼", sub: "Media items" },
+  ];
+
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
+    <motion.div
+      initial={
+        shouldAnimateEntry && !prefersReducedMotion
+          ? { opacity: 0.92, scale: 0.996 }
+          : false
+      }
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : motionDurations.page,
+        ease: motionEase,
+      }}
+      className="min-h-screen flex flex-col lg:flex-row"
+    >
       {/* Sidebar */}
-      <aside
+      <motion.aside
+        initial={
+          shouldAnimateEntry && !prefersReducedMotion
+            ? { opacity: 0.92, x: -8 }
+            : false
+        }
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+          delay: prefersReducedMotion ? 0 : 0.04,
+          ease: motionEase,
+        }}
         className={`flex-shrink-0 ${sidebarOpen ? "w-56" : "w-16"} transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-r border-[rgba(20,125,204,0.08)] flex flex-col py-6`}
       >
         {/* Logo row */}
@@ -178,9 +219,19 @@ export default function AdminDashboard() {
 
         {/* Nav */}
         <nav className="flex-1 space-y-1 px-2">
-          {NAV.map((n) => (
-            <button
+          {NAV.map((n, index) => (
+            <motion.button
               key={n.id}
+              initial={
+                shouldAnimateEntry && !prefersReducedMotion
+                  ? { opacity: 0.88, x: -5 }
+                  : false
+              }
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : motionDurations.fast,
+                delay: prefersReducedMotion ? 0 : 0.1 + index * 0.025,
+              }}
               onClick={() => setTab(n.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
                 tab === n.id
@@ -190,7 +241,7 @@ export default function AdminDashboard() {
             >
               <span className="text-sm flex-shrink-0">{n.icon}</span>
               {sidebarOpen && <span className="font-heading font-medium text-xs">{n.label}</span>}
-            </button>
+            </motion.button>
           ))}
         </nav>
 
@@ -213,12 +264,24 @@ export default function AdminDashboard() {
           </button>
           {logoutError && <p role="alert" className="px-3 font-mono text-[9px] text-red-300">{logoutError}</p>}
         </div>
-      </aside>
+      </motion.aside>
 
       {/* Main content */}
       <main className="flex-1 overflow-auto">
         {/* Top bar */}
-        <div className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(20,125,204,0.08)] px-8 py-4 flex items-center justify-between">
+        <motion.div
+          initial={
+            shouldAnimateEntry && !prefersReducedMotion
+              ? { opacity: 0.9, y: -6 }
+              : false
+          }
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : motionDurations.fast,
+            delay: prefersReducedMotion ? 0 : 0.08,
+          }}
+          className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(20,125,204,0.08)] px-8 py-4 flex items-center justify-between"
+        >
           <div>
             <h1 className="font-heading font-semibold text-white text-sm">
               {NAV.find((item) => item.id === tab)?.label ?? tab}
@@ -229,7 +292,7 @@ export default function AdminDashboard() {
             <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
             <span className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">Admin</span>
           </div>
-        </div>
+        </motion.div>
 
         <div className="p-8">
           <AnimatePresence mode="wait">
@@ -244,14 +307,41 @@ export default function AdminDashboard() {
                 className="space-y-8"
               >
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <StatCard label="Events" value={liveCounts.events} icon="📅" sub="Total entries" />
-                  <StatCard label="Projects" value={liveCounts.projects} icon="🗂" sub="Total entries" />
-                  <StatCard label="Members" value={liveCounts.members} icon="👥" sub="Verified team" />
-                  <StatCard label="Gallery" value={liveCounts.gallery} icon="🖼" sub="Media items" />
+                  {overviewCards.map((card, index) => (
+                    <motion.div
+                      key={card.label}
+                      initial={
+                        shouldAnimateEntry && !prefersReducedMotion
+                          ? { opacity: 0.9, y: 8 }
+                          : false
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+                        delay: prefersReducedMotion ? 0 : 0.14 + index * 0.055,
+                        ease: motionEase,
+                      }}
+                    >
+                      <StatCard {...card} />
+                    </motion.div>
+                  ))}
                 </div>
 
                 {/* Quick actions */}
-                <div className="glass-card rounded-2xl p-6">
+                <motion.div
+                  initial={
+                    shouldAnimateEntry && !prefersReducedMotion
+                      ? { opacity: 0.9, y: 8 }
+                      : false
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+                    delay: prefersReducedMotion ? 0 : 0.4,
+                    ease: motionEase,
+                  }}
+                  className="glass-card rounded-2xl p-6"
+                >
                   <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-5">Quick Actions</p>
                   <div className="flex flex-wrap gap-3">
                     {[
@@ -268,10 +358,23 @@ export default function AdminDashboard() {
                       </button>
                     ))}
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Info banner */}
-                <div className="glass-card rounded-2xl p-6 border-l-2 border-[#147DCC]">
+                <motion.div
+                  initial={
+                    shouldAnimateEntry && !prefersReducedMotion
+                      ? { opacity: 0.9, y: 8 }
+                      : false
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+                    delay: prefersReducedMotion ? 0 : 0.47,
+                    ease: motionEase,
+                  }}
+                  className="glass-card rounded-2xl p-6 border-l-2 border-[#147DCC]"
+                >
                   <p className="font-heading font-semibold text-white text-sm mb-2">
                     {backendStatus === "connected"
                       ? "Supabase connected"
@@ -284,7 +387,7 @@ export default function AdminDashboard() {
                       ? "Live Supabase records are available to authorized administrators."
                       : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migration."}
                   </p>
-                </div>
+                </motion.div>
               </motion.div>
             )}
 
@@ -415,6 +518,6 @@ export default function AdminDashboard() {
           </AnimatePresence>
         </div>
       </main>
-    </div>
+    </motion.div>
   );
 }

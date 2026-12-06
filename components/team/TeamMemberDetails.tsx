@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { TeamMember } from "@/data/team";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 function getEntranceProps(
   prefersReducedMotion: boolean,
@@ -10,9 +11,9 @@ function getEntranceProps(
   delay: number,
 ) {
   const transition = {
-    duration: prefersReducedMotion ? 0 : 0.38,
+    duration: prefersReducedMotion ? 0 : motionDurations.reveal,
     delay: prefersReducedMotion ? 0 : delay,
-    ease: [0.22, 1, 0.36, 1] as const,
+    ease: motionEase,
   };
 
   if (scrollReveal) {

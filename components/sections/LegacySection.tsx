@@ -46,12 +46,20 @@ export default function LegacySection() {
         </div>
 
         <FadeUp delay={0.2}>
-          <Link
-            href="/reports"
-            className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#147DCC] transition-colors hover:text-[#F8F7FF]"
-          >
-            View activity reports <span aria-hidden>→</span>
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+            <Link
+              href="/legacy"
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#147DCC] transition-colors hover:text-[#F8F7FF]"
+            >
+              Explore the ACM timeline <span aria-hidden>→</span>
+            </Link>
+            <Link
+              href="/reports"
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D5DEEA] transition-colors hover:text-[#F8F7FF]"
+            >
+              View activity reports <span aria-hidden>→</span>
+            </Link>
+          </div>
         </FadeUp>
       </div>
     </section>

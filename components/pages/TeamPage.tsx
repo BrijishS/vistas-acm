@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import {
   orderedTeamMembers,
   teamCategories,
@@ -199,6 +200,38 @@ export default function TeamPage() {
         )}
       </section>
 
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={
+            prefersReducedMotion ? false : { opacity: 0.9, y: 10 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+            ease: motionEase,
+          }}
+          className="flex flex-col gap-5 border-t border-white/[0.09] py-8 sm:flex-row sm:items-end sm:justify-between sm:py-10"
+        >
+          <div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+              Continue exploring
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">
+              The chapter&apos;s story continues.
+            </h2>
+          </div>
+          <Link
+            href="/legacy"
+            className="inline-flex min-h-11 w-fit items-center gap-3 rounded-full border border-white/15 px-5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#D5DEEA] transition-colors hover:border-[#28B8FF]/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+          >
+            Explore ACM legacy
+            <span aria-hidden="true" className="text-[#28B8FF]">
+              →
+            </span>
+          </Link>
+        </motion.div>
+      </section>
     </main>
   );
 }

@@ -19,6 +19,11 @@
   --sans:      "Space Grotesk", system-ui, sans-serif;
   --display:   "Sora", system-ui, sans-serif;
   --body:      "Inter", system-ui, sans-serif;
+  --motion-ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-duration-fast: 200ms;
+  --motion-duration-reveal: 420ms;
+  --motion-duration-page: 480ms;
+  --motion-duration-activation: 620ms;
 }
 
 /* ─── Base Reset ────────────────────────────────────────── */
@@ -62,8 +67,8 @@ body {
 /* ─── App Router Page Entry ─────────────────────────────── */
 .page-transition-shell {
   animation:
-    page-transition-enter var(--route-entry-duration, 480ms)
-    var(--route-entry-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    page-transition-enter var(--route-entry-duration, var(--motion-duration-page))
+    var(--route-entry-ease, var(--motion-ease-premium)) both;
   transform-origin: center top;
 }
 
@@ -73,8 +78,14 @@ body {
 
 .page-transition-shell[data-page-motion]:not([data-page-motion="home"]) {
   --route-entry-transform: translate3d(0, 8px, 0);
-  --route-entry-duration: 480ms;
+  --route-entry-duration: var(--motion-duration-page);
   --route-entry-opacity: 0.9;
+}
+
+.page-transition-shell[data-page-motion="admin"] {
+  --route-entry-transform: translate3d(0, 10px, 0) scale(0.992);
+  --route-entry-duration: var(--motion-duration-activation);
+  --route-entry-opacity: 0.84;
 }
 
 @media (max-width: 640px) {
@@ -99,7 +110,7 @@ body.route-transition-active::after {
     transparent 62%
   );
   transform: translateX(-100%);
-  animation: page-transition-sweep 420ms ease-out both;
+  animation: page-transition-sweep var(--motion-duration-reveal) var(--motion-ease-premium) both;
 }
 
 .newsroom-decorative-heading {
@@ -145,6 +156,66 @@ body.route-transition-active::after {
   100% {
     opacity: 0;
     transform: translateX(100%);
+  }
+}
+
+body.dashboard-route-transition-active::before {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 41;
+  width: 54px;
+  height: 46px;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: url("/images/vistas-acm-blue-logo-transparent.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 12px rgba(40, 184, 255, 0.58));
+  animation: dashboard-logo-illumination var(--motion-duration-activation) var(--motion-ease-premium) both;
+}
+
+body.dashboard-route-transition-active::after {
+  background: linear-gradient(
+    105deg,
+    transparent 31%,
+    rgba(20, 125, 204, 0.04) 43%,
+    rgba(40, 184, 255, 0.18) 50%,
+    rgba(125, 211, 252, 0.06) 55%,
+    transparent 68%
+  );
+  animation: dashboard-transition-sweep var(--motion-duration-activation) var(--motion-ease-premium) both;
+}
+
+@keyframes dashboard-transition-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-105%);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(105%);
+  }
+}
+
+@keyframes dashboard-logo-illumination {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  26% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  70% {
+    opacity: 0.76;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.02);
   }
 }
 
@@ -640,6 +711,9 @@ html.lenis { height: auto; }
   .page-transition-shell,
   body.route-transition-active::after {
     animation: none !important;
+  }
+  body.dashboard-route-transition-active::before {
+    display: none;
   }
   html { scroll-behavior: auto; }
   .team-hero-word {

@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import type { TeamMember } from "@/data/team";
 import TeamMemberPortrait from "@/components/team/TeamMemberPortrait";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 function getRoleFontSize(role: string, compact: boolean) {
   if (compact) {
@@ -85,8 +86,8 @@ export default function CinematicRolePortrait({
             : { opacity: 0, x: -20 }
         }
         transition={{
-          duration: prefersReducedMotion || compact ? 0 : 0.58,
-          ease: [0.22, 1, 0.36, 1],
+          duration: prefersReducedMotion || compact ? 0 : motionDurations.page,
+          ease: motionEase,
         }}
         style={{ fontSize: roleFontSize }}
         className="team-role-backdrop team-profile-role-backdrop pointer-events-none absolute inset-x-3 top-[46%] z-10 -translate-y-1/2 select-none break-words text-center font-display font-black leading-[0.85] tracking-[-0.05em] text-[#147DCC]/[0.62] [overflow-wrap:anywhere]"
@@ -109,8 +110,8 @@ export default function CinematicRolePortrait({
               : { x: "350%", opacity: [0, 0.35, 0] }
           }
           transition={{
-            duration: prefersReducedMotion ? 0 : 1.1,
-            ease: [0.22, 1, 0.36, 1],
+            duration: prefersReducedMotion ? 0 : motionDurations.activation,
+            ease: motionEase,
           }}
           className="pointer-events-none absolute inset-y-0 left-0 z-[6] w-1/4 rotate-[-18deg] bg-gradient-to-r from-transparent via-[#28B8FF]/[0.12] to-transparent blur-xl"
         />
@@ -127,8 +128,8 @@ export default function CinematicRolePortrait({
             : { opacity: 0, y: 18, clipPath: "inset(0 0 100% 0)" }
         }
         transition={{
-          duration: prefersReducedMotion ? 0 : 0.58,
-          ease: [0.22, 1, 0.36, 1],
+          duration: prefersReducedMotion ? 0 : motionDurations.page,
+          ease: motionEase,
         }}
         className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center"
       >
