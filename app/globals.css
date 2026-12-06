@@ -301,6 +301,14 @@ html.lenis { height: auto; }
 ::-webkit-scrollbar-thumb { background: rgba(20,125,204,0.36); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(40,184,255,0.65); }
 
+.team-category-filters {
+  scrollbar-width: none;
+}
+
+.team-category-filters::-webkit-scrollbar {
+  display: none;
+}
+
 /* ─── Selection ─────────────────────────────────────────── */
 ::selection { background: rgba(20,125,204,0.3); color: #fff; }
 

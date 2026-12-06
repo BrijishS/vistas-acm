@@ -98,27 +98,18 @@ function TeamScrollProgress({
 }
 
 export default function TeamPage() {
-  const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(ALL_MEMBERS);
   const [activeMemberId, setActiveMemberId] = useState(
     orderedTeamMembers[0]?.id ?? 0,
   );
   const prefersReducedMotion = useReducedMotion();
-  const normalizedQuery = query.trim().toLowerCase();
   const visibleMembers = useMemo(
     () =>
       orderedTeamMembers.filter((member) => {
         const category = member.category ?? member.department;
-        const matchesCategory =
-          selectedCategory === ALL_MEMBERS || category === selectedCategory;
-        const matchesQuery =
-          !normalizedQuery ||
-          [member.name, member.role, category, member.department].some((value) =>
-            value.toLowerCase().includes(normalizedQuery),
-          );
-        return matchesCategory && matchesQuery;
+        return selectedCategory === ALL_MEMBERS || category === selectedCategory;
       }),
-    [normalizedQuery, selectedCategory],
+    [selectedCategory],
   );
   const storyKey = visibleMembers.map((member) => member.id).join(",");
   const activeMemberIndex = Math.max(
@@ -126,9 +117,6 @@ export default function TeamPage() {
     visibleMembers.findIndex((member) => member.id === activeMemberId),
   );
   const activeMember = visibleMembers[activeMemberIndex];
-  const hasActiveFilters =
-    query.trim().length > 0 || selectedCategory !== ALL_MEMBERS;
-
   useEffect(() => {
     if (!storyKey) return;
 
@@ -231,67 +219,11 @@ export default function TeamPage() {
         aria-label="Cinematic team leadership stories"
         className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
       >
-        <div className="mb-12 rounded-2xl border border-white/[0.09] bg-[#0A111B]/75 p-3 sm:mb-16 sm:p-4">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <label className="relative block min-w-0 flex-1">
-              <span className="sr-only">
-                Search members by name, designation, or category
-              </span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7DD3FC]"
-              >
-                <circle
-                  cx="8.75"
-                  cy="8.75"
-                  r="5.75"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="m13 13 4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search name, designation, or category"
-                className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#080B12]/70 pl-11 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#8897AA] focus:border-[#147DCC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC]/40"
-              />
-            </label>
-            <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <p
-                aria-live="polite"
-                aria-atomic="true"
-                className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D5DEEA]/70"
-              >
-                {String(visibleMembers.length).padStart(2, "0")} /{" "}
-                {String(orderedTeamMembers.length).padStart(2, "0")} members
-              </p>
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("");
-                    setSelectedCategory(ALL_MEMBERS);
-                  }}
-                  className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
-          </div>
+        <div className="mb-10 sm:mb-14">
           <div
             role="group"
             aria-label="Filter members by category"
-            className="mt-3 flex max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-1"
+            className="team-category-filters flex max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-1"
           >
             {[ALL_MEMBERS, ...teamCategories].map((category) => (
               <button
