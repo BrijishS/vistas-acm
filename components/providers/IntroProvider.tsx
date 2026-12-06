@@ -44,12 +44,13 @@ function getLocalIntroAsset(
 
 const campusVideoSrc = getLocalIntroAsset(
   process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_VIDEO ??
-    "/videos/vistas-pallavaram-campus-intro.mp4",
+    "/videos/vistas-campus-full-intro.mp4",
   "/videos/",
   [".mp4", ".webm"],
 );
 const campusPosterSrc = getLocalIntroAsset(
-  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_POSTER,
+  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_POSTER ??
+    "/images/vistas-campus-intro-poster.jpg",
   "/images/",
   [".jpg", ".jpeg", ".png", ".webp"],
 );

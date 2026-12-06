@@ -25,28 +25,43 @@ export default function AtmosphericIntro({
 
   useEffect(() => {
     let finished = false;
+    let finishTimer: number | null = null;
+    let playbackStartupTimer: number | null = null;
     const campusVideo = campusVideoRef.current;
     const reducedMotion =
       prefersReducedMotion ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canPlayCampusVideo =
       Boolean(campusVideoSrc && campusVideo) &&
-      !reducedMotion &&
-      window.matchMedia("(min-width: 768px)").matches;
-    const duration = reducedMotion
+      !reducedMotion;
+    const fallbackDuration = reducedMotion
       ? 520
-      : canPlayCampusVideo
-        ? 3000
-        : campusPosterSrc || campusVideoSrc
-          ? 1600
-          : 1200;
+      : campusPosterSrc || campusVideoSrc
+        ? 1600
+        : 1200;
+
+    const clearTimers = () => {
+      if (finishTimer !== null) {
+        window.clearTimeout(finishTimer);
+        finishTimer = null;
+      }
+      if (playbackStartupTimer !== null) {
+        window.clearTimeout(playbackStartupTimer);
+        playbackStartupTimer = null;
+      }
+    };
 
     const finish = () => {
       if (finished) return;
       finished = true;
+      clearTimers();
       campusVideo?.pause();
-      window.clearTimeout(finishTimer);
       completeRef.current();
+    };
+
+    const scheduleFallback = () => {
+      if (finished || finishTimer !== null) return;
+      finishTimer = window.setTimeout(finish, fallbackDuration);
     };
 
     finishRef.current = finish;
@@ -56,21 +71,32 @@ export default function AtmosphericIntro({
       campusVideo.load();
     }
 
-    const handlePlayFailure = (error: unknown) => {
-      if (
-        error instanceof DOMException &&
-        (error.name === "NotAllowedError" || error.name === "AbortError")
-      ) {
-        return;
+    const handlePlaying = () => {
+      if (finishTimer !== null) {
+        window.clearTimeout(finishTimer);
+        finishTimer = null;
       }
-      console.error("Campus video playback failed.", error);
+      if (playbackStartupTimer !== null) {
+        window.clearTimeout(playbackStartupTimer);
+        playbackStartupTimer = null;
+      }
+    };
+
+    const handlePlayFailure = (error: unknown) => {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      if (!(error instanceof DOMException && error.name === "NotAllowedError")) {
+        console.error("Campus video playback failed.", error);
+      }
+      scheduleFallback();
     };
 
     if (canPlayCampusVideo && campusVideo) {
+      playbackStartupTimer = window.setTimeout(finish, 10000);
+      campusVideo.addEventListener("playing", handlePlaying);
       void campusVideo.play().catch(handlePlayFailure);
+    } else {
+      scheduleFallback();
     }
-
-    const finishTimer = window.setTimeout(finish, duration);
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -91,7 +117,8 @@ export default function AtmosphericIntro({
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.clearTimeout(finishTimer);
+      clearTimers();
+      campusVideo?.removeEventListener("playing", handlePlaying);
       campusVideo?.pause();
       campusVideo?.removeAttribute("src");
       campusVideo?.load();
@@ -116,7 +143,6 @@ export default function AtmosphericIntro({
             src={campusPosterSrc}
             alt=""
             fill
-            priority
             sizes="100vw"
             className="intro-campus-poster"
           />
@@ -172,7 +198,9 @@ export default function AtmosphericIntro({
               "Campus video failed to load; the available fallback remains visible.",
               event.currentTarget.error,
             );
+            finishRef.current?.();
           }}
+          onEnded={(event) => event.currentTarget.pause()}
         />
       )}
       <div className="intro-campus-overlay" aria-hidden="true" />
