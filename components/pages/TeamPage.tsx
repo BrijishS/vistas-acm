@@ -30,36 +30,44 @@ export default function TeamPage() {
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute -right-48 -top-20 -z-10 h-[34rem] w-[34rem] bg-[radial-gradient(ellipse_at_center,rgba(20,125,204,0.15),transparent_68%)]"
-          initial={{ opacity: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.7 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: motionEase }}
         />
         <div className="mx-auto max-w-6xl px-6">
           <motion.p
-            initial={{ opacity: 0, y: 8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+              ease: motionEase,
+            }}
             className="mb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#7DD3FC] sm:mb-6 sm:text-xs sm:tracking-[0.3em]"
           >
             VISTAS ACM / STUDENT CHAPTER
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 18, clipPath: "inset(0 0 100% 0)" }}
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, y: 18, clipPath: "inset(0 0 100% 0)" }
+            }
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0 0)" }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.68,
-              ease: [0.22, 1, 0.36, 1],
+              duration: prefersReducedMotion ? 0 : motionDurations.heading,
+              ease: motionEase,
             }}
             className="font-display text-[clamp(2.5rem,8vw,6.75rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
           >
             MEET THE <span className="text-[#28B8FF]">TEAM</span>
           </motion.h1>
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.45,
+              duration: prefersReducedMotion ? 0 : motionDurations.reveal,
               delay: prefersReducedMotion ? 0 : 0.12,
+              ease: motionEase,
             }}
             className="mt-5 sm:mt-6"
           >
@@ -106,12 +114,12 @@ export default function TeamPage() {
               <motion.article
                 key={member.id}
                 id={`team-member-${member.id}`}
-                initial={{ opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.48,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+                  ease: motionEase,
                 }}
                 className="scroll-mt-28"
               >
@@ -140,12 +148,12 @@ export default function TeamPage() {
                 </div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{
-                    duration: prefersReducedMotion ? 0 : 0.38,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+                    ease: motionEase,
                   }}
                   className="mx-auto w-full max-w-4xl px-5 sm:px-10"
                 >

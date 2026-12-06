@@ -2,7 +2,11 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
-import { motionDurations, motionEase } from "@/components/ui/motionTokens";
+import {
+  motionDurations,
+  motionEase,
+  motionStagger,
+} from "@/components/ui/motionTokens";
 
 type MotionProfile = {
   initial: { opacity: number; x?: number; y?: number; scale?: number };
@@ -132,6 +136,65 @@ export function SlideInLeft({
         prefersReducedMotion,
         profile.ease,
       )}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerGroup({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReducedMotion = useReducedMotion() === true;
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, margin: "-48px 0px" }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            delayChildren: prefersReducedMotion ? 0 : motionStagger.delay,
+            staggerChildren: prefersReducedMotion ? 0 : motionStagger.children,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReducedMotion = useReducedMotion() === true;
+
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 8 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+            ease: motionEase,
+          },
+        },
+      }}
       className={className}
     >
       {children}

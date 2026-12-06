@@ -81,7 +81,7 @@ export default function LegacyPage() {
                   <motion.li
                     key={`${milestone.year}-${milestone.title}`}
                     initial={
-                      prefersReducedMotion ? false : { opacity: 0.9, y: 10 }
+                      prefersReducedMotion ? false : { opacity: 0, y: 10 }
                     }
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -9,22 +9,70 @@ import {
 } from "framer-motion";
 import { galleryItems } from "@/data/gallery";
 import { FadeUp } from "@/components/ui/Animated";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 export default function GalleryPage() {
-  const [lightbox, setLightbox] = useState<(typeof galleryItems)[number] | null>(null);
   const categories = ["All moments", ...Array.from(new Set(galleryItems.map((g) => g.category)))];
   const [activeCategory, setActiveCategory] = useState("All moments");
-  const filtered = activeCategory === "All moments" ? galleryItems : galleryItems.filter((g) => g.category === activeCategory);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const filtered = useMemo(
+    () =>
+      activeCategory === "All moments"
+        ? galleryItems
+        : galleryItems.filter((g) => g.category === activeCategory),
+    [activeCategory],
+  );
+  const lightboxIndex = filtered.findIndex((item) => item.id === lightboxId);
+  const lightbox = lightboxIndex < 0 ? null : filtered[lightboxIndex];
+  const isLightboxOpen = lightbox !== null;
   const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
-    if (!lightbox) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightbox(null);
+    if (!isLightboxOpen) return;
+
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [lightbox]);
+  }, [isLightboxOpen]);
+
+  useEffect(() => {
+    if (!lightbox) return;
+
+    const handleViewerKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setLightboxId(null);
+        return;
+      }
+      if (filtered.length < 2) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setLightboxId(
+          filtered[(lightboxIndex - 1 + filtered.length) % filtered.length].id,
+        );
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setLightboxId(filtered[(lightboxIndex + 1) % filtered.length].id);
+      }
+    };
+    window.addEventListener("keydown", handleViewerKeyDown);
+    return () => window.removeEventListener("keydown", handleViewerKeyDown);
+  }, [filtered, lightboxIndex, lightbox]);
+
+  const selectRelativeImage = (offset: number) => {
+    if (lightboxIndex < 0 || filtered.length < 2) return;
+    const nextIndex =
+      (lightboxIndex + offset + filtered.length) % filtered.length;
+    setLightboxId(filtered[nextIndex].id);
+  };
 
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
@@ -61,7 +109,10 @@ export default function GalleryPage() {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => {
+                    setActiveCategory(cat);
+                    setLightboxId(null);
+                  }}
                   aria-pressed={activeCategory === cat}
                   className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-widest border transition-all duration-200 ${
                     activeCategory === cat
@@ -113,15 +164,15 @@ export default function GalleryPage() {
                     exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.985 }}
                     viewport={{ once: true, margin: "-64px 0px" }}
                     transition={{
-                      duration: prefersReducedMotion ? 0 : 0.36,
+                      duration: prefersReducedMotion ? 0 : motionDurations.reveal,
                       delay: prefersReducedMotion ? 0 : Math.min(index * 0.035, 0.14),
-                      ease: "easeOut",
+                      ease: motionEase,
                     }}
                     className="h-full"
                   >
                   <button
                     type="button"
-                    onClick={() => setLightbox(item)}
+                    onClick={() => setLightboxId(item.id)}
                     aria-label={`Expand image: ${item.caption}`}
                     className="h-full w-full text-left rounded-2xl overflow-hidden cursor-zoom-in group relative border border-[rgba(200,197,213,0.12)] bg-[#13243A]"
                   >
@@ -153,23 +204,81 @@ export default function GalleryPage() {
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            onClick={() => setLightbox(null)}
+            transition={{
+              duration: prefersReducedMotion ? 0 : motionDurations.modal,
+              ease: motionEase,
+            }}
+            onClick={() => setLightboxId(null)}
+            onKeyDown={(event) => {
+              if (event.key !== "Tab") return;
+              const focusable = Array.from(
+                event.currentTarget.querySelectorAll<HTMLButtonElement>(
+                  "button:not([disabled])",
+                ),
+              );
+              if (focusable.length === 0) return;
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+              }
+            }}
             role="dialog"
             aria-modal="true"
             aria-label="Expanded gallery image"
             className="fixed inset-0 z-50 bg-[#080B12]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
           >
-            <motion.img
-              initial={prefersReducedMotion ? false : { scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={prefersReducedMotion ? { opacity: 1 } : { scale: 0.9, opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
-              src={lightbox.src}
-              alt={lightbox.alt}
-              className="max-w-full max-h-[86vh] rounded-xl object-contain border border-[rgba(200,197,213,0.16)] shadow-[0_24px_100px_rgba(0,0,0,0.6)]"
-            />
-            <button type="button" onClick={() => setLightbox(null)} aria-label="Close image" className="absolute top-5 right-5 sm:top-8 sm:right-8 h-11 w-11 rounded-full border border-white/20 bg-black/30 text-white/80 hover:text-white hover:border-white/50 text-2xl transition-colors">×</button>
+            <div
+              className="relative flex max-h-full max-w-full items-center justify-center"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <motion.img
+                key={lightbox.id}
+                initial={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 1 } : { scale: 0.96, opacity: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : motionDurations.modal,
+                  ease: motionEase,
+                }}
+                src={lightbox.src}
+                alt={lightbox.alt}
+                className="max-h-[86vh] max-w-full rounded-xl border border-[rgba(200,197,213,0.16)] object-contain shadow-[0_24px_100px_rgba(0,0,0,0.6)]"
+              />
+              {filtered.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => selectRelativeImage(-1)}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-[#7DD3FC] hover:text-[#7DD3FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => selectRelativeImage(1)}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-[#7DD3FC] hover:text-[#7DD3FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </>
+              )}
+            </div>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => setLightboxId(null)}
+              aria-label="Close image"
+              className="absolute right-5 top-5 h-11 w-11 rounded-full border border-white/20 bg-black/30 text-2xl text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] sm:right-8 sm:top-8"
+            >
+              ×
+            </button>
             <p className="absolute bottom-5 left-5 right-5 text-center font-mono text-[10px] text-white/75 uppercase tracking-widest">{lightbox.caption}</p>
           </motion.div>
         )}

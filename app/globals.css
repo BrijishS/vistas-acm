@@ -23,7 +23,7 @@
   --motion-duration-fast: 200ms;
   --motion-duration-reveal: 420ms;
   --motion-duration-page: 480ms;
-  --motion-duration-activation: 620ms;
+  --motion-duration-activation: 800ms;
 }
 
 /* ─── Base Reset ────────────────────────────────────────── */
@@ -67,7 +67,7 @@ body {
 /* ─── App Router Page Entry ─────────────────────────────── */
 .page-transition-shell {
   --route-entry-transform: translate3d(0, 6px, 0);
-  --route-entry-duration: 240ms;
+  --route-entry-duration: var(--motion-duration-page);
   --route-entry-opacity: 0.94;
   animation: page-transition-enter var(--route-entry-duration) var(--motion-ease-premium) both;
   transform-origin: center top;
@@ -82,7 +82,7 @@ body {
 
 .page-transition-shell[data-page-motion="admin"] {
   --route-entry-transform: translate3d(0, 4px, 0);
-  --route-entry-duration: 280ms;
+  --route-entry-duration: 380ms;
   --route-entry-opacity: 0.96;
 }
 

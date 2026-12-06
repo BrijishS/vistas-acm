@@ -15,10 +15,11 @@ function getEntranceProps(
     delay: prefersReducedMotion ? 0 : delay,
     ease: motionEase,
   };
+  const initial = prefersReducedMotion ? false : { opacity: 0, y: 12 };
 
   if (scrollReveal) {
     return {
-      initial: { opacity: 0, y: 12 },
+      initial,
       whileInView: { opacity: 1, y: 0 },
       viewport: { once: true, amount: 0.25 },
       transition,
@@ -26,7 +27,7 @@ function getEntranceProps(
   }
 
   return {
-    initial: { opacity: 0, y: 12 },
+    initial,
     animate: { opacity: 1, y: 0 },
     transition,
   };

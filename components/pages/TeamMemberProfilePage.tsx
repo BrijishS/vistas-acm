@@ -12,7 +12,7 @@ export default function TeamMemberProfilePage({
 }: {
   member: TeamMember;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() === true;
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden pb-20 pt-28 text-[#F8F7FF] sm:pt-36">
@@ -24,7 +24,7 @@ export default function TeamMemberProfilePage({
         <AnimatePresence mode="wait" initial={false}>
           <motion.article
             key={member.id}
-            initial={{ opacity: 0, x: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
             transition={{
@@ -35,7 +35,9 @@ export default function TeamMemberProfilePage({
           >
             <section aria-label="Cinematic portrait">
               <motion.div
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
+                initial={
+                  prefersReducedMotion ? false : { clipPath: "inset(0 100% 0 0)" }
+                }
                 animate={{ clipPath: "inset(0 0 0 0)" }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : motionDurations.page,

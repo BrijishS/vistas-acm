@@ -5,12 +5,14 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { events, Event } from "@/data/events";
 import { FadeUp } from "@/components/ui/Animated";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 type Filter = "all" | "upcoming" | "past";
 
 export default function EventsPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion() === true;
   const filtered: Event[] = events.filter((event) => {
     const matchesType = filter === "all" || event.type === filter;
@@ -77,7 +79,10 @@ export default function EventsPage() {
                 <input
                   type="search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setSelectedEventId(null);
+                  }}
                   placeholder="Search events, venue or topic"
                   className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[rgba(16,27,43,0.72)] px-4 font-body text-sm text-[#E9F2FF] placeholder:text-[#8897AA] focus:border-[#147DCC] focus:outline-none"
                 />
@@ -87,7 +92,10 @@ export default function EventsPage() {
               {(["all", "upcoming", "past"] as Filter[]).map((f) => (
                 <button
                   key={f}
-                  onClick={() => setFilter(f)}
+                  onClick={() => {
+                    setFilter(f);
+                    setSelectedEventId(null);
+                  }}
                   aria-pressed={filter === f}
                   className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-widest border transition-all duration-200 ${
                     filter === f
@@ -128,7 +136,11 @@ export default function EventsPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout" initial={false}>
-                {filtered.map((event, i) => (
+                {filtered.map((event, i) => {
+                  const isSelected = selectedEventId === event.id;
+                  const detailsId = `event-details-${event.id}`;
+
+                  return (
                   <motion.div
                     key={event.id}
                     layout={!prefersReducedMotion}
@@ -137,9 +149,9 @@ export default function EventsPage() {
                     exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -7, scale: 0.985 }}
                     viewport={{ once: true, margin: "-64px 0px" }}
                     transition={{
-                      duration: prefersReducedMotion ? 0 : 0.38,
+                      duration: prefersReducedMotion ? 0 : motionDurations.reveal,
                       delay: prefersReducedMotion ? 0 : Math.min(i * 0.04, 0.16),
-                      ease: "easeOut",
+                      ease: motionEase,
                     }}
                     className="h-full"
                   >
@@ -169,6 +181,61 @@ export default function EventsPage() {
                       <h3 className="font-heading font-semibold text-white text-lg mb-2">{event.title}</h3>
                       <p className="font-body text-[#D5DEEA] text-sm leading-relaxed mb-3">{event.description}</p>
                       <p className="font-mono text-[9px] text-[#AEBBCD]">📍 {event.venue}</p>
+                      <button
+                        type="button"
+                        aria-expanded={isSelected}
+                        aria-controls={isSelected ? detailsId : undefined}
+                        onClick={() =>
+                          setSelectedEventId(isSelected ? null : event.id)
+                        }
+                        className="mt-4 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
+                      >
+                        {isSelected ? "Close event details" : "Event details"}
+                        <span aria-hidden="true">{isSelected ? "−" : "↗"}</span>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isSelected && (
+                          <motion.div
+                            id={detailsId}
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { opacity: 0, height: 0, y: 6 }
+                            }
+                            animate={{ opacity: 1, height: "auto", y: 0 }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, height: 0, y: 4 }
+                            }
+                            transition={{
+                              duration: prefersReducedMotion
+                                ? 0
+                                : motionDurations.reveal,
+                              ease: motionEase,
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-3 border-t border-white/[0.08] pt-4">
+                              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#AEBBCD]">
+                                Event information
+                              </p>
+                              {event.tags.length > 0 && (
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                  {event.tags.map((tag) => (
+                                    <span
+                                      key={tag}
+                                      className="rounded-full border border-white/[0.1] px-2.5 py-1 font-mono text-[9px] text-[#D5DEEA]"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                       {event.registrationLink && event.type === "upcoming" && (
                         <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-4 font-mono text-xs text-[#147DCC] hover:text-white transition-colors uppercase tracking-widest">
                           Register ↗
@@ -177,7 +244,8 @@ export default function EventsPage() {
                     </div>
                   </article>
                   </motion.div>
-                ))}
+                  );
+                })}
               </AnimatePresence>
             </div>
           )}

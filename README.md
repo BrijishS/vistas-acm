@@ -147,6 +147,7 @@ configured. It does not create sample or fabricated chapter updates.
 - [x] Skip intro / session memory (no repeat on page reload)
 - [x] Responsive design (mobile / tablet / desktop)
 - [x] Smooth scroll (Lenis)
+- [x] Shared Framer Motion timing, reduced-motion-aware reveals, and staggered admin dashboard transitions
 - [x] Animated homepage sections with scroll triggers
 - [x] Interactive domains explorer
 - [x] Team directory with bio modal

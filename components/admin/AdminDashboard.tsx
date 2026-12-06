@@ -10,6 +10,8 @@ import { teamMembers as team } from "@/data/team";
 import { galleryItems as gallery, type GalleryItem } from "@/data/gallery";
 import AnnouncementStudio from "@/components/admin/AnnouncementStudio";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
+import { StaggerGroup, StaggerItem } from "@/components/ui/Animated";
+import type { ReactNode } from "react";
 
 type Tab =
   | "overview"
@@ -71,6 +73,31 @@ function EmptyState({ label }: { label: string }) {
   );
 }
 
+function DashboardPanel({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReducedMotion = useReducedMotion() === true;
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : motionDurations.tab,
+        ease: motionEase,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function AdminDashboard() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -86,14 +113,6 @@ export default function AdminDashboard() {
   const [backendStatus, setBackendStatus] = useState<
     "checking" | "connected" | "unconfigured"
   >("checking");
-  const tabPanelInitial = prefersReducedMotion
-    ? false
-    : { opacity: 0, y: 6 };
-  const tabPanelExit = prefersReducedMotion ? undefined : { opacity: 0 };
-  const tabPanelTransition = {
-    duration: prefersReducedMotion ? 0 : motionDurations.fast,
-  };
-
   useEffect(() => {
     let cancelled = false;
 
@@ -172,7 +191,7 @@ export default function AdminDashboard() {
       }
       animate={{ opacity: 1 }}
       transition={{
-        duration: prefersReducedMotion ? 0 : motionDurations.reveal,
+        duration: prefersReducedMotion ? 0 : motionDurations.activation,
         ease: motionEase,
       }}
       className="min-h-screen flex flex-col lg:flex-row"
@@ -231,14 +250,26 @@ export default function AdminDashboard() {
                 delay: prefersReducedMotion ? 0 : 0.06 + index * 0.018,
               }}
               onClick={() => setTab(n.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
+              aria-pressed={tab === n.id}
+              className={`relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
                 tab === n.id
-                  ? "bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] text-[#147DCC]"
+                  ? "text-[#147DCC]"
                   : "text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)]"
               }`}
             >
-              <span className="text-sm flex-shrink-0">{n.icon}</span>
-              {sidebarOpen && <span className="font-heading font-medium text-xs">{n.label}</span>}
+              {tab === n.id && (
+                <motion.span
+                  aria-hidden="true"
+                  layoutId="admin-active-tab"
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : motionDurations.tab,
+                    ease: motionEase,
+                  }}
+                  className="absolute inset-0 rounded-xl border border-[rgba(20,125,204,0.2)] bg-[rgba(20,125,204,0.1)]"
+                />
+              )}
+              <span className="relative z-10 flex-shrink-0 text-sm">{n.icon}</span>
+              {sidebarOpen && <span className="relative z-10 font-heading font-medium text-xs">{n.label}</span>}
             </motion.button>
           ))}
         </nav>
@@ -296,34 +327,41 @@ export default function AdminDashboard() {
           <AnimatePresence mode="wait">
             {/* ── Overview ── */}
             {tab === "overview" && (
-              <motion.div
+              <DashboardPanel
                 key="overview"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
                 className="space-y-8"
               >
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  {overviewCards.map((card, index) => (
-                    <motion.div
+                <motion.section
+                  aria-labelledby="admin-welcome-title"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion
+                      ? 0
+                      : motionDurations.reveal,
+                    ease: motionEase,
+                  }}
+                  className="pb-1"
+                >
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+                    VISTAS ACM / Administration
+                  </p>
+                  <h2
+                    id="admin-welcome-title"
+                    className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl"
+                  >
+                    Welcome to your dashboard.
+                  </h2>
+                </motion.section>
+                <StaggerGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  {overviewCards.map((card) => (
+                    <StaggerItem
                       key={card.label}
-                      initial={
-                        !prefersReducedMotion
-                          ? { opacity: 0.96, y: 4 }
-                          : false
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : motionDurations.reveal,
-                        delay: prefersReducedMotion ? 0 : 0.08 + index * 0.04,
-                        ease: motionEase,
-                      }}
                     >
                       <StatCard {...card} />
-                    </motion.div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </StaggerGroup>
 
                 {/* Quick actions */}
                 <motion.div
@@ -386,132 +424,116 @@ export default function AdminDashboard() {
                       : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migration."}
                   </p>
                 </motion.div>
-              </motion.div>
+              </DashboardPanel>
             )}
 
             {/* ── Events ── */}
             {tab === "events" && (
-              <motion.div
+              <DashboardPanel
                 key="events"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
                 {events.length === 0 ? (
                   <EmptyState label="Events" />
                 ) : (
-                  <div className="space-y-3">
-                    {events.map((ev: Event, i: number) => (
-                      <div key={i} className="glass-card rounded-2xl p-5 flex items-center justify-between">
-                        <div>
-                          <p className="font-heading font-semibold text-white text-sm">{ev.title}</p>
-                          <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mt-1">{ev.date}</p>
+                  <StaggerGroup className="space-y-3">
+                    {events.map((ev: Event) => (
+                      <StaggerItem key={ev.id}>
+                        <div className="glass-card rounded-2xl p-5 flex items-center justify-between">
+                          <div>
+                            <p className="font-heading font-semibold text-white text-sm">{ev.title}</p>
+                            <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mt-1">{ev.date}</p>
+                          </div>
                         </div>
-                      </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerGroup>
                 )}
-              </motion.div>
+              </DashboardPanel>
             )}
 
             {/* ── Projects ── */}
             {tab === "projects" && (
-              <motion.div
+              <DashboardPanel
                 key="projects"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
                 {projects.length === 0 ? (
                   <EmptyState label="Projects" />
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {projects.map((p: Project, i: number) => (
-                      <div key={i} className="glass-card rounded-2xl p-5">
+                  <StaggerGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {projects.map((p: Project) => (
+                      <StaggerItem key={p.id}>
+                        <div className="glass-card rounded-2xl p-5">
                         <p className="font-heading font-semibold text-white text-sm mb-2">{p.title}</p>
                         <p className="font-body text-[#D5DEEA] text-xs">{p.description}</p>
-                      </div>
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerGroup>
                 )}
-              </motion.div>
+              </DashboardPanel>
             )}
 
             {/* ── Team ── */}
             {tab === "team" && (
-              <motion.div
+              <DashboardPanel
                 key="team"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
-                <div className="space-y-3">
-                  {team.map((m, i) => (
-                    <div key={i} className="glass-card rounded-2xl p-5 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-heading font-bold text-sm text-[#147DCC] flex-shrink-0">
-                        {m.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+                <StaggerGroup className="space-y-3">
+                  {team.map((m) => (
+                    <StaggerItem key={m.id}>
+                      <div className="glass-card rounded-2xl p-5 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-heading font-bold text-sm text-[#147DCC] flex-shrink-0">
+                          {m.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-heading font-semibold text-white text-sm">{m.name}</p>
+                          <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{m.role}</p>
+                        </div>
+                        <span className="px-3 py-1 rounded-lg bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">
+                          {m.department}
+                        </span>
                       </div>
-                      <div className="flex-1">
-                        <p className="font-heading font-semibold text-white text-sm">{m.name}</p>
-                        <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{m.role}</p>
-                      </div>
-                      <span className="px-3 py-1 rounded-lg bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">
-                        {m.department}
-                      </span>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
-              </motion.div>
+                </StaggerGroup>
+              </DashboardPanel>
             )}
 
             {/* ── Gallery ── */}
             {tab === "gallery" && (
-              <motion.div
+              <DashboardPanel
                 key="gallery"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
                 {gallery.length === 0 ? (
                   <EmptyState label="Gallery" />
                 ) : (
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {gallery.map((g: GalleryItem, i: number) => (
-                      <div key={i} className="glass-card rounded-xl p-3 aspect-square flex items-center justify-center">
-                        <p className="font-mono text-[10px] text-[#9B90A7]">{g.caption}</p>
-                      </div>
+                  <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    {gallery.map((g: GalleryItem) => (
+                      <StaggerItem key={g.id}>
+                        <div className="glass-card rounded-xl p-3 aspect-square flex items-center justify-center">
+                          <p className="font-mono text-[10px] text-[#9B90A7]">{g.caption}</p>
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerGroup>
                 )}
-              </motion.div>
+              </DashboardPanel>
             )}
 
             {tab === "announcements" && (
-              <motion.div
+              <DashboardPanel
                 key="announcements"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
                 <AnnouncementStudio />
-              </motion.div>
+              </DashboardPanel>
             )}
 
             {tab === "memberships" && (
-              <motion.div
+              <DashboardPanel
                 key="memberships"
-                initial={tabPanelInitial}
-                animate={{ opacity: 1, y: 0 }}
-                exit={tabPanelExit}
-                transition={tabPanelTransition}
               >
                 <EmptyState label="Membership registrations" />
-              </motion.div>
+              </DashboardPanel>
             )}
           </AnimatePresence>
         </div>
