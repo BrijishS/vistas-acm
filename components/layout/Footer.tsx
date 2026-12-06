@@ -44,7 +44,7 @@ export default function Footer() {
                 </span>
               </span>
             </Link>
-            <p className="font-body text-sm text-[#A69AB5] leading-relaxed mt-4 max-w-xs">
+            <p className="font-body text-sm text-[#AEBBCD] leading-relaxed mt-4 max-w-xs">
               A student community at Vels Institute of Science, Technology and
               Advanced Studies, Chennai. Chartered May 2025.
             </p>
@@ -60,7 +60,7 @@ export default function Footer() {
 
           {/* Nav links */}
           <div>
-            <p className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest mb-4">
+            <p className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-4">
               Navigation
             </p>
             <ul className="flex flex-col gap-2">
@@ -68,7 +68,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-sm text-[#C8C5D5] hover:text-[#F8F7FF] transition-colors"
+                    className="font-body text-sm text-[#D5DEEA] hover:text-[#F8F7FF] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -79,24 +79,24 @@ export default function Footer() {
 
           {/* Chapter info */}
           <div>
-            <p className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest mb-4">
+            <p className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-4">
               Chapter Info
             </p>
-            <ul className="flex flex-col gap-3 text-sm font-body text-[#C8C5D5]">
+            <ul className="flex flex-col gap-3 text-sm font-body text-[#D5DEEA]">
               <li>
-                <span className="block font-mono text-[10px] text-[#A69AB5] uppercase tracking-wider mb-0.5">Institution</span>
+                <span className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-wider mb-0.5">Institution</span>
                 Vels Institute of Science, Technology and Advanced Studies
               </li>
               <li>
-                <span className="block font-mono text-[10px] text-[#A69AB5] uppercase tracking-wider mb-0.5">Location</span>
+                <span className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-wider mb-0.5">Location</span>
                 Chennai, India
               </li>
               <li>
-                <span className="block font-mono text-[10px] text-[#A69AB5] uppercase tracking-wider mb-0.5">Chartered</span>
+                <span className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-wider mb-0.5">Chartered</span>
                 May 2025
               </li>
               <li>
-                <span className="block font-mono text-[10px] text-[#A69AB5] uppercase tracking-wider mb-0.5">Faculty Contact</span>
+                <span className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-wider mb-0.5">Faculty Contact</span>
                 <a
                   href="mailto:nudayakumar.se@vistas.ac.in"
                   className="text-[#28B8FF] hover:text-white transition-colors"
@@ -110,13 +110,13 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest">
+          <p className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest">
             © {new Date().getFullYear()} VISTAS ACM · Build / Lead / Create / Connect
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/#membership"
-              className="font-mono text-[10px] text-[#A69AB5] uppercase tracking-widest hover:text-[#7DD3FC] transition-colors"
+              className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest hover:text-[#7DD3FC] transition-colors"
             >
               Join the chapter ↗
             </Link>

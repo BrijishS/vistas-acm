@@ -8,6 +8,46 @@ import AtmosphericIntro, {
 
 const IntroCompleteContext = createContext(true);
 
+function getLocalIntroAsset(
+  value: string | undefined,
+  directory: "/videos/" | "/images/",
+  extensions: readonly string[],
+) {
+  const assetPath = value?.trim();
+  if (!assetPath) return undefined;
+
+  const hasAllowedExtension = extensions.some((extension) =>
+    assetPath.toLowerCase().endsWith(extension),
+  );
+  if (
+    !assetPath.startsWith(directory) ||
+    assetPath.includes("..") ||
+    assetPath.includes("\\") ||
+    assetPath.includes("?") ||
+    assetPath.includes("#") ||
+    !hasAllowedExtension
+  ) {
+    console.error(
+      `Invalid local VISTAS intro asset path. Expected a ${extensions.join(" or ")} file under ${directory}`,
+    );
+    return undefined;
+  }
+
+  return assetPath;
+}
+
+const campusVideoSrc = getLocalIntroAsset(
+  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_VIDEO,
+  "/videos/",
+  [".mp4", ".webm"],
+);
+const campusPosterSrc = getLocalIntroAsset(
+  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_POSTER,
+  "/images/",
+  [".jpg", ".jpeg", ".png", ".webp"],
+);
+const hasCampusIntroMedia = Boolean(campusVideoSrc && campusPosterSrc);
+
 export function useIntroComplete() {
   return useContext(IntroCompleteContext);
 }
@@ -62,7 +102,13 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
         {children}
       </div>
       <AnimatePresence>
-        {showIntro && <AtmosphericIntro onComplete={completeIntro} />}
+        {showIntro && (
+          <AtmosphericIntro
+            onComplete={completeIntro}
+            campusVideoSrc={hasCampusIntroMedia ? campusVideoSrc : undefined}
+            campusPosterSrc={hasCampusIntroMedia ? campusPosterSrc : undefined}
+          />
+        )}
       </AnimatePresence>
     </IntroCompleteContext.Provider>
   );

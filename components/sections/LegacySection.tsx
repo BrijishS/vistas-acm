@@ -7,7 +7,7 @@ export default function LegacySection() {
     <section id="chapter-journey" className="relative overflow-hidden py-24 sm:py-32">
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <FadeUp>
-          <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-[#8B35FF]">
+          <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-[#147DCC]">
             Our chapter / milestones
           </p>
           <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -15,7 +15,7 @@ export default function LegacySection() {
               A chapter in<br />
               <span className="gradient-neon">the making.</span>
             </h2>
-            <p className="max-w-md font-body text-sm leading-relaxed text-[#C8C5D5]">
+            <p className="max-w-md font-body text-sm leading-relaxed text-[#D5DEEA]">
               A concise record of verified milestones in the VISTAS ACM
               Student Chapter&apos;s journey.
             </p>
@@ -27,17 +27,17 @@ export default function LegacySection() {
             <FadeUp key={`${milestone.year}-${milestone.title}`} delay={index * 0.1}>
               <article className="glass-card h-full rounded-2xl p-7 sm:p-8">
                 <div className="mb-6 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B35FF]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#147DCC]">
                     {milestone.year}
                   </span>
-                  <span aria-hidden className="font-mono text-lg text-[#8B35FF]">
+                  <span aria-hidden className="font-mono text-lg text-[#147DCC]">
                     {milestone.icon}
                   </span>
                 </div>
                 <h3 className="font-heading text-xl font-semibold text-[#F8F7FF]">
                   {milestone.title}
                 </h3>
-                <p className="mt-3 font-body text-sm leading-relaxed text-[#C8C5D5]">
+                <p className="mt-3 font-body text-sm leading-relaxed text-[#D5DEEA]">
                   {milestone.description}
                 </p>
               </article>
@@ -48,7 +48,7 @@ export default function LegacySection() {
         <FadeUp delay={0.2}>
           <Link
             href="/reports"
-            className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8B35FF] transition-colors hover:text-[#F8F7FF]"
+            className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#147DCC] transition-colors hover:text-[#F8F7FF]"
           >
             View activity reports <span aria-hidden>→</span>
           </Link>

@@ -4,10 +4,10 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function SocialSection() {
   return (
-    <section className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
+    <section className="py-28 sm:py-36 bg-[#101B2B] relative overflow-hidden">
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <FadeUp className="flex items-center justify-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">07 / Social Connect</span>
+          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">07 / Social Connect</span>
         </FadeUp>
 
         <FadeUp delay={0.1}>
@@ -17,7 +17,7 @@ export default function SocialSection() {
         </FadeUp>
 
         <FadeUp delay={0.2}>
-          <p className="font-body text-[#C8C5D5] text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
+          <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
             Discover our latest workshops, events, projects, behind-the-scenes
             moments, and everything happening at VISTAS ACM.
           </p>
@@ -37,14 +37,14 @@ export default function SocialSection() {
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Instagram</p>
+                <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">Instagram</p>
                 <p className="font-heading font-semibold text-white text-sm">@vistas_acm</p>
               </div>
             </div>
-            <p className="font-body text-[#C8C5D5] text-sm leading-relaxed text-left mb-4">
+            <p className="font-body text-[#D5DEEA] text-sm leading-relaxed text-left mb-4">
               Life at VISTAS. Workshops. Ideas. People. Possibilities.
             </p>
-            <span className="font-mono text-xs text-[#8B35FF] group-hover:text-white transition-colors uppercase tracking-widest">
+            <span className="font-mono text-xs text-[#147DCC] group-hover:text-white transition-colors uppercase tracking-widest">
               Follow on Instagram ↗
             </span>
           </a>

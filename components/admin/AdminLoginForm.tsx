@@ -70,13 +70,13 @@ export default function AdminLoginForm() {
           </div>
         </div>
 
-        <p className="mb-7 font-body text-sm leading-relaxed text-[#C8C5D5]">
+        <p className="mb-7 font-body text-sm leading-relaxed text-[#D5DEEA]">
           This area is restricted. Sign in with the password configured on the server.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="admin-password" className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[#C8C5D5]">
+            <label htmlFor="admin-password" className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-[#D5DEEA]">
               Admin password
             </label>
             <input
@@ -87,7 +87,7 @@ export default function AdminLoginForm() {
               required
               minLength={12}
               maxLength={1024}
-              className="w-full rounded-xl border border-[rgba(200,197,213,0.18)] bg-[rgba(7,6,16,0.7)] px-4 py-3.5 font-body text-sm text-white outline-none transition-colors placeholder:text-[#81758F] focus:border-[rgba(139,53,255,0.7)]"
+              className="w-full rounded-xl border border-[rgba(200,197,213,0.18)] bg-[rgba(7,6,16,0.7)] px-4 py-3.5 font-body text-sm text-white outline-none transition-colors placeholder:text-[#8897AA] focus:border-[rgba(20,125,204,0.7)]"
               placeholder="Enter your admin password"
             />
           </div>
@@ -99,15 +99,15 @@ export default function AdminLoginForm() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-xl bg-gradient-to-r from-[#8B35FF] to-[#E600FF] px-5 py-3.5 font-heading text-sm font-semibold text-[#070610] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+            className="w-full rounded-xl bg-gradient-to-r from-[#147DCC] to-[#28B8FF] px-5 py-3.5 font-heading text-sm font-semibold text-[#080B12] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
           >
             {pending ? "Verifying…" : "Access dashboard"}
           </button>
         </form>
 
-        <p className="mt-6 border-t border-[rgba(200,197,213,0.1)] pt-5 font-mono text-[9px] leading-relaxed text-[#A69AB5]">
-          To enable access, set <code className="text-[#C4A3FF]">ADMIN_PASSWORD</code> (12+ characters) and{" "}
-          <code className="text-[#C4A3FF]">ADMIN_SESSION_SECRET</code> (32+ characters) in the server environment.
+        <p className="mt-6 border-t border-[rgba(200,197,213,0.1)] pt-5 font-mono text-[9px] leading-relaxed text-[#AEBBCD]">
+          To enable access, set <code className="text-[#7DD3FC]">ADMIN_PASSWORD</code> (12+ characters) and{" "}
+          <code className="text-[#7DD3FC]">ADMIN_SESSION_SECRET</code> (32+ characters) in the server environment.
         </p>
       </motion.section>
     </div>

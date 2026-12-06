@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Template({ children }: { children: ReactNode }) {
+  const pathname = usePathname() ?? "/";
+  const motionPage = pathname === "/" ? "home" : pathname.split("/")[1] || "home";
+
   useEffect(() => {
     const body = document.body;
     body.classList.remove("route-transition-active");
@@ -18,8 +22,13 @@ export default function Template({ children }: { children: ReactNode }) {
     return () => {
       window.cancelAnimationFrame(frameId);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      body.classList.remove("route-transition-active");
     };
-  }, []);
+  }, [pathname]);
 
-  return <div className="page-transition-shell">{children}</div>;
+  return (
+    <div className="page-transition-shell" data-page-motion={motionPage}>
+      {children}
+    </div>
+  );
 }

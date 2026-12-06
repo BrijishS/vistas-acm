@@ -250,7 +250,7 @@ export default function Navbar() {
                     }}
                     aria-current={isActive ? "page" : undefined}
                     className={`relative whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] 2xl:px-2.5 2xl:text-[10px] 2xl:tracking-[0.12em] ${
-                      isActive ? "text-[#A7DFFF]" : "text-[#C8C5D5]"
+                      isActive ? "text-[#A7DFFF]" : "text-[#D5DEEA]"
                     }`}
                   >
                     {link.label}
@@ -298,7 +298,7 @@ export default function Navbar() {
                   }
                 }}
                 className={`relative flex cursor-pointer items-center gap-0.5 whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:gap-1 sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] 2xl:px-2.5 2xl:text-[10px] 2xl:tracking-[0.12em] ${
-                  isMoreActive ? "text-[#A7DFFF]" : "text-[#C8C5D5]"
+                  isMoreActive ? "text-[#A7DFFF]" : "text-[#D5DEEA]"
                 }`}
               >
                 More
@@ -347,7 +347,7 @@ export default function Navbar() {
                         : { duration: 0.16, ease: "easeOut" }
                     }
                     onKeyDown={handleMoreMenuKeyDown}
-                    className="absolute right-0 top-full mt-2 w-56 origin-top-right rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#0B0815]/95 p-2 shadow-xl backdrop-blur-xl"
+                    className="absolute right-0 top-full mt-2 w-56 origin-top-right rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#101B2B]/95 p-2 shadow-xl backdrop-blur-xl"
                   >
                     {moreLinks.map((link) => (
                       <li key={link.href} role="none">
@@ -358,7 +358,7 @@ export default function Navbar() {
                           className={`block rounded-lg px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors hover:bg-white/[0.04] hover:text-[#7DD3FC] ${
                             isRouteActive(pathname, link.href)
                               ? "text-[#A7DFFF]"
-                              : "text-[#C8C5D5]"
+                              : "text-[#D5DEEA]"
                           }`}
                         >
                           {link.label}
@@ -382,7 +382,7 @@ export default function Navbar() {
             <button
               ref={mobileMenuButtonRef}
               type="button"
-              className="rounded-lg border border-[rgba(200,197,213,0.12)] bg-white/[0.03] p-2 text-[#C8C5D5] transition-colors hover:bg-white/[0.06] hover:text-[#7DD3FC] max-[359px]:p-1.5 2xl:hidden"
+              className="rounded-lg border border-[rgba(200,197,213,0.12)] bg-white/[0.03] p-2 text-[#D5DEEA] transition-colors hover:bg-white/[0.06] hover:text-[#7DD3FC] max-[359px]:p-1.5 2xl:hidden"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
@@ -468,7 +468,7 @@ export default function Navbar() {
               href="https://www.instagram.com/vistas_acm/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-auto pt-8 font-mono text-xs text-[#C8C5D5] transition-colors hover:text-[#7DD3FC]"
+              className="mt-auto pt-8 font-mono text-xs text-[#D5DEEA] transition-colors hover:text-[#7DD3FC]"
             >
               @vistas_acm ↗
             </a>

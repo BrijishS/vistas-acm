@@ -93,10 +93,10 @@ export default function MembershipSection() {
   };
 
   return (
-    <section id="membership" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
+    <section id="membership" className="py-28 sm:py-36 bg-[#080B12] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">08 / Membership</span>
+          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">08 / Membership</span>
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -108,7 +108,7 @@ export default function MembershipSection() {
               </h2>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p className="font-body text-[#C8C5D5] text-lg leading-relaxed mb-10">
+              <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
                 Join our community of builders, researchers and innovators. Gain access to workshops,
                 hackathons, industry events and a network of like-minded technologists.
               </p>
@@ -118,16 +118,16 @@ export default function MembershipSection() {
             <FadeUp delay={0.3}>
               <div className="space-y-3">
                 {[
-                  { icon: "⚡", text: "Exclusive technical workshops and sessions" },
-                  { icon: "🤝", text: "Industry mentorship and networking opportunities" },
-                  { icon: "🏆", text: "Access to national and international ACM events" },
-                  { icon: "💡", text: "Collaborative projects and research exposure" },
+                  { mark: "01", text: "Exclusive technical workshops and sessions" },
+                  { mark: "02", text: "Industry mentorship and networking opportunities" },
+                  { mark: "03", text: "Access to national and international ACM events" },
+                  { mark: "04", text: "Collaborative projects and research exposure" },
                 ].map((b, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] flex items-center justify-center text-sm flex-shrink-0">
-                      {b.icon}
+                    <div aria-hidden="true" className="w-8 h-8 rounded-lg bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-mono text-[9px] font-medium text-[#7DD3FC] flex-shrink-0">
+                      {b.mark}
                     </div>
-                    <span className="font-body text-[#C8C5D5] text-sm">{b.text}</span>
+                    <span className="font-body text-[#D5DEEA] text-sm">{b.text}</span>
                   </div>
                 ))}
               </div>
@@ -146,18 +146,18 @@ export default function MembershipSection() {
                     exit={{ opacity: 0 }}
                     className="flex flex-col items-center text-center py-12"
                   >
-                    <div className="w-16 h-16 rounded-full bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.3)] flex items-center justify-center mb-6">
-                      <svg className="w-8 h-8 text-[#8B35FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <div className="w-16 h-16 rounded-full bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.3)] flex items-center justify-center mb-6">
+                      <svg className="w-8 h-8 text-[#147DCC]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
                     <h3 className="font-heading font-semibold text-white text-xl mb-3">Registration Received!</h3>
-                    <p className="font-body text-[#C8C5D5] text-sm leading-relaxed mb-8">
+                    <p className="font-body text-[#D5DEEA] text-sm leading-relaxed mb-8">
                       Thank you for your interest in VISTAS ACM. We&apos;ll reach out to you at your registered email shortly.
                     </p>
                     <button
                       onClick={reset}
-                      className="font-mono text-xs text-[#8B35FF] hover:text-white transition-colors uppercase tracking-widest"
+                      className="font-mono text-xs text-[#147DCC] hover:text-white transition-colors uppercase tracking-widest"
                     >
                       Submit another →
                     </button>
@@ -194,7 +194,7 @@ export default function MembershipSection() {
                           placeholder="Your full name"
                           value={form.name}
                           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(139,53,255,0.15)] text-white font-body text-sm placeholder:text-[#81758F] focus:outline-none focus:border-[rgba(139,53,255,0.5)] transition-colors"
+                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(20,125,204,0.15)] text-white font-body text-sm placeholder:text-[#8897AA] focus:outline-none focus:border-[rgba(20,125,204,0.5)] transition-colors"
                         />
                         {errors.name && <p className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.name}</p>}
                       </div>
@@ -205,7 +205,7 @@ export default function MembershipSection() {
                           placeholder="your@email.com"
                           value={form.email}
                           onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(139,53,255,0.15)] text-white font-body text-sm placeholder:text-[#81758F] focus:outline-none focus:border-[rgba(139,53,255,0.5)] transition-colors"
+                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(20,125,204,0.15)] text-white font-body text-sm placeholder:text-[#8897AA] focus:outline-none focus:border-[rgba(20,125,204,0.5)] transition-colors"
                         />
                         {errors.email && <p className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.email}</p>}
                       </div>
@@ -218,11 +218,11 @@ export default function MembershipSection() {
                         <select
                           value={form.department}
                           onChange={(e) => setForm((f) => ({ ...f, department: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(139,53,255,0.15)] text-white font-body text-sm focus:outline-none focus:border-[rgba(139,53,255,0.5)] transition-colors appearance-none"
+                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(20,125,204,0.15)] text-white font-body text-sm focus:outline-none focus:border-[rgba(20,125,204,0.5)] transition-colors appearance-none"
                         >
-                          <option value="" className="bg-[#070610]">Select department</option>
+                          <option value="" className="bg-[#080B12]">Select department</option>
                           {DEPARTMENTS.map((d) => (
-                            <option key={d} value={d} className="bg-[#070610]">{d}</option>
+                            <option key={d} value={d} className="bg-[#080B12]">{d}</option>
                           ))}
                         </select>
                         {errors.department && <p className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.department}</p>}
@@ -232,11 +232,11 @@ export default function MembershipSection() {
                         <select
                           value={form.year}
                           onChange={(e) => setForm((f) => ({ ...f, year: e.target.value }))}
-                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(139,53,255,0.15)] text-white font-body text-sm focus:outline-none focus:border-[rgba(139,53,255,0.5)] transition-colors appearance-none"
+                          className="w-full px-4 py-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(20,125,204,0.15)] text-white font-body text-sm focus:outline-none focus:border-[rgba(20,125,204,0.5)] transition-colors appearance-none"
                         >
-                          <option value="" className="bg-[#070610]">Select year</option>
+                          <option value="" className="bg-[#080B12]">Select year</option>
                           {YEARS.map((y) => (
-                            <option key={y} value={y} className="bg-[#070610]">{y}</option>
+                            <option key={y} value={y} className="bg-[#080B12]">{y}</option>
                           ))}
                         </select>
                         {errors.year && <p className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.year}</p>}
@@ -246,7 +246,7 @@ export default function MembershipSection() {
                     {/* Areas of interest */}
                     <div>
                       <label className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-3">
-                        Areas of Interest <span className="text-[#81758F]">(optional)</span>
+                        Areas of Interest <span className="text-[#8897AA]">(optional)</span>
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {INTERESTS.map((interest) => {
@@ -258,8 +258,8 @@ export default function MembershipSection() {
                               onClick={() => toggleInterest(interest.id)}
                               className={`px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider border transition-all duration-200 ${
                                 active
-                                  ? "bg-[rgba(139,53,255,0.12)] border-[rgba(139,53,255,0.5)] text-[#8B35FF]"
-                                  : "bg-transparent border-[rgba(139,53,255,0.15)] text-[#9B90A7] hover:border-[rgba(139,53,255,0.3)] hover:text-[#C8C5D5]"
+                                  ? "bg-[rgba(20,125,204,0.12)] border-[rgba(20,125,204,0.5)] text-[#147DCC]"
+                                  : "bg-transparent border-[rgba(20,125,204,0.15)] text-[#9B90A7] hover:border-[rgba(20,125,204,0.3)] hover:text-[#D5DEEA]"
                               }`}
                             >
                               {interest.label}
@@ -273,7 +273,7 @@ export default function MembershipSection() {
                     <button
                       type="submit"
                       disabled={state === "sending"}
-                      className="w-full py-4 rounded-xl bg-[#8B35FF] text-[#070610] font-heading font-semibold text-sm tracking-wide hover:bg-white transition-colors duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
+                      className="w-full py-4 rounded-xl bg-[#147DCC] text-[#080B12] font-heading font-semibold text-sm tracking-wide hover:bg-white transition-colors duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
                     >
                       {state === "sending" ? (
                         <>

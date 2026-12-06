@@ -45,10 +45,26 @@ function StatCard({ label, value, icon, sub }: { label: string; value: number; i
 function EmptyState({ label }: { label: string }) {
   return (
     <div className="glass-card rounded-2xl p-10 flex flex-col items-center text-center">
-      <div className="w-12 h-12 rounded-full bg-[rgba(139,53,255,0.08)] border border-[rgba(139,53,255,0.2)] flex items-center justify-center mb-4 text-xl">📭</div>
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(20,125,204,0.2)] bg-[rgba(20,125,204,0.08)] text-[#7DD3FC]">
+        <svg
+          aria-hidden="true"
+          className="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={1.5}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M4 5.75A1.75 1.75 0 0 1 5.75 4h12.5A1.75 1.75 0 0 1 20 5.75v10.5A1.75 1.75 0 0 1 18.25 18H9l-5 3V5.75Z"
+          />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M8 9h8M8 13h5" />
+        </svg>
+      </div>
       <p className="font-heading font-semibold text-white mb-2">No {label} yet</p>
       <p className="font-body text-[#9B90A7] text-sm max-w-sm">
-        Connect Supabase or add entries to <code className="text-[#8B35FF] font-mono text-xs">data/{label.toLowerCase()}.ts</code> to populate this section.
+        Connect Supabase or add entries to <code className="text-[#147DCC] font-mono text-xs">data/{label.toLowerCase()}.ts</code> to populate this section.
       </p>
     </div>
   );
@@ -135,7 +151,7 @@ export default function AdminDashboard() {
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Sidebar */}
       <aside
-        className={`flex-shrink-0 ${sidebarOpen ? "w-56" : "w-16"} transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-r border-[rgba(139,53,255,0.08)] flex flex-col py-6`}
+        className={`flex-shrink-0 ${sidebarOpen ? "w-56" : "w-16"} transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-r border-[rgba(20,125,204,0.08)] flex flex-col py-6`}
       >
         {/* Logo row */}
         <div className={`flex items-center gap-3 px-4 mb-8 ${sidebarOpen ? "" : "justify-center"}`}>
@@ -168,8 +184,8 @@ export default function AdminDashboard() {
               onClick={() => setTab(n.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
                 tab === n.id
-                  ? "bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] text-[#8B35FF]"
-                  : "text-[#9B90A7] hover:text-[#C8C5D5] hover:bg-[rgba(255,255,255,0.03)]"
+                  ? "bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] text-[#147DCC]"
+                  : "text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)]"
               }`}
             >
               <span className="text-sm flex-shrink-0">{n.icon}</span>
@@ -182,7 +198,7 @@ export default function AdminDashboard() {
         <div className="px-2 mt-4 space-y-2">
           <button
             onClick={() => setSidebarOpen((v) => !v)}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#9B90A7] hover:text-[#C8C5D5] hover:bg-[rgba(255,255,255,0.03)] transition-all duration-200"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)] transition-all duration-200"
           >
             <span className="text-sm flex-shrink-0">{sidebarOpen ? "◀" : "▶"}</span>
             {sidebarOpen && <span className="font-mono text-[10px] uppercase tracking-wider">Collapse</span>}
@@ -202,7 +218,7 @@ export default function AdminDashboard() {
       {/* Main content */}
       <main className="flex-1 overflow-auto">
         {/* Top bar */}
-        <div className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(139,53,255,0.08)] px-8 py-4 flex items-center justify-between">
+        <div className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(20,125,204,0.08)] px-8 py-4 flex items-center justify-between">
           <div>
             <h1 className="font-heading font-semibold text-white text-sm">
               {NAV.find((item) => item.id === tab)?.label ?? tab}
@@ -246,7 +262,7 @@ export default function AdminDashboard() {
                       <button
                         key={a.label}
                         onClick={() => setTab(a.tab)}
-                        className="px-5 py-2.5 rounded-xl bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] font-heading font-medium text-sm text-[#8B35FF] hover:bg-[rgba(139,53,255,0.2)] transition-all duration-200"
+                        className="px-5 py-2.5 rounded-xl bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] font-heading font-medium text-sm text-[#147DCC] hover:bg-[rgba(20,125,204,0.2)] transition-all duration-200"
                       >
                         {a.label} <span aria-hidden>→</span>
                       </button>
@@ -255,7 +271,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Info banner */}
-                <div className="glass-card rounded-2xl p-6 border-l-2 border-[#8B35FF]">
+                <div className="glass-card rounded-2xl p-6 border-l-2 border-[#147DCC]">
                   <p className="font-heading font-semibold text-white text-sm mb-2">
                     {backendStatus === "connected"
                       ? "Supabase connected"
@@ -263,7 +279,7 @@ export default function AdminDashboard() {
                         ? "Checking backend"
                         : "Backend configuration required"}
                   </p>
-                  <p className="font-body text-[#C8C5D5] text-sm leading-relaxed">
+                  <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">
                     {backendStatus === "connected"
                       ? "Live Supabase records are available to authorized administrators."
                       : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migration."}
@@ -314,7 +330,7 @@ export default function AdminDashboard() {
                     {projects.map((p: Project, i: number) => (
                       <div key={i} className="glass-card rounded-2xl p-5">
                         <p className="font-heading font-semibold text-white text-sm mb-2">{p.title}</p>
-                        <p className="font-body text-[#C8C5D5] text-xs">{p.description}</p>
+                        <p className="font-body text-[#D5DEEA] text-xs">{p.description}</p>
                       </div>
                     ))}
                   </div>
@@ -334,14 +350,14 @@ export default function AdminDashboard() {
                 <div className="space-y-3">
                   {team.map((m, i) => (
                     <div key={i} className="glass-card rounded-2xl p-5 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] flex items-center justify-center font-heading font-bold text-sm text-[#8B35FF] flex-shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-heading font-bold text-sm text-[#147DCC] flex-shrink-0">
                         {m.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
                       </div>
                       <div className="flex-1">
                         <p className="font-heading font-semibold text-white text-sm">{m.name}</p>
                         <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{m.role}</p>
                       </div>
-                      <span className="px-3 py-1 rounded-lg bg-[rgba(139,53,255,0.08)] border border-[rgba(139,53,255,0.15)] font-mono text-[9px] text-[#8B35FF] uppercase tracking-widest">
+                      <span className="px-3 py-1 rounded-lg bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">
                         {m.department}
                       </span>
                     </div>

@@ -9,9 +9,14 @@ export const INTRO_SEEN_SESSION_KEY = "vistas_acm_intro_seen";
 
 export default function AtmosphericIntro({
   onComplete,
+  campusVideoSrc,
+  campusPosterSrc,
 }: {
   onComplete: () => void;
+  campusVideoSrc?: string;
+  campusPosterSrc?: string;
 }) {
+  const campusVideoRef = useRef<HTMLVideoElement>(null);
   const ambientRef = useRef<HTMLDivElement>(null);
   const sweepRef = useRef<HTMLDivElement>(null);
   const transitionLineRef = useRef<HTMLDivElement>(null);
@@ -31,10 +36,15 @@ export default function AtmosphericIntro({
     let finished = false;
     let timeline: gsap.core.Timeline | undefined;
     let fallbackTimer: number | undefined;
+    const campusVideo = campusVideoRef.current;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const finish = () => {
       if (finished) return;
       finished = true;
+      campusVideo?.pause();
       if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
       try {
         window.sessionStorage.setItem(INTRO_SEEN_SESSION_KEY, "1");
@@ -50,7 +60,12 @@ export default function AtmosphericIntro({
 
     finishRef.current = finish;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const shouldPlayCampusVideo =
+      Boolean(campusVideoSrc) &&
+      !reducedMotion &&
+      window.matchMedia("(min-width: 768px)").matches;
+
+    if (reducedMotion) {
       fallbackTimer = window.setTimeout(finish, 480);
     } else if (
       ambientRef.current &&
@@ -61,8 +76,13 @@ export default function AtmosphericIntro({
       subtitleRef.current &&
       taglineRef.current
     ) {
-      fallbackTimer = window.setTimeout(finish, 3400);
-      timeline = gsap.timeline({ onComplete: finish });
+      fallbackTimer = window.setTimeout(
+        finish,
+        shouldPlayCampusVideo ? 8400 : 3400,
+      );
+      timeline = gsap.timeline({
+        onComplete: shouldPlayCampusVideo ? undefined : finish,
+      });
       timeline.fromTo(
         ambientRef.current,
         { autoAlpha: 0.35, scale: 0.97 },
@@ -131,6 +151,11 @@ export default function AtmosphericIntro({
         duration: 0.18,
         ease: "power1.out",
       });
+      if (shouldPlayCampusVideo && campusVideoSrc && campusVideo) {
+        campusVideo.src = campusVideoSrc;
+        campusVideo.load();
+        void campusVideo.play().catch(() => finish());
+      }
     } else {
       finish();
       return () => {
@@ -141,9 +166,11 @@ export default function AtmosphericIntro({
     return () => {
       if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
       timeline?.kill();
+      campusVideo?.pause();
+      campusVideo?.removeAttribute("src");
       finishRef.current = null;
     };
-  }, []);
+  }, [campusVideoSrc]);
 
   return (
     <motion.div
@@ -151,7 +178,7 @@ export default function AtmosphericIntro({
       initial={false}
       exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.01 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: "easeOut" }}
-      className="intro-screen fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
+      className={`intro-screen fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden${campusVideoSrc ? " intro-screen--campus-video" : ""}`}
       aria-label="VISTAS ACM Student Chapter introduction"
       role="dialog"
       aria-modal="true"
@@ -159,6 +186,20 @@ export default function AtmosphericIntro({
         if (event.key === "Escape") finishRef.current?.();
       }}
     >
+      {campusVideoSrc && (
+        <video
+          ref={campusVideoRef}
+          className="intro-campus-video"
+          poster={campusPosterSrc}
+          muted
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onEnded={() => finishRef.current?.()}
+          onError={() => finishRef.current?.()}
+        />
+      )}
       <div ref={ambientRef} className="intro-ambient" aria-hidden="true" />
       <div ref={sweepRef} className="intro-light-sweep" aria-hidden="true" />
       <div

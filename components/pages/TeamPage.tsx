@@ -1,763 +1,392 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import type { TeamMember } from "@/data/team";
+import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
+import TeamMemberDetails from "@/components/team/TeamMemberDetails";
 import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import Image from "next/image";
-import {
-  teamDirectoryMembers as teamMembers,
-  type TeamMember,
-} from "@/data/team";
-
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-  effect = "rise",
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  effect?: "rise" | "clip";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const clipRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  useIsomorphicLayoutEffect(() => {
-    const element = ref.current;
-    const revealElement = effect === "clip" ? clipRef.current : element;
-    if (!element || !revealElement || prefersReducedMotion) {
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      return;
-    }
-
-    revealElement.style.setProperty("--team-reveal-delay", `${delay}s`);
-    revealElement.classList.add("team-scroll-reveal--pending");
-
-    let frame: number | undefined;
-    const reveal = () => {
-      frame = window.requestAnimationFrame(() => {
-        revealElement.classList.add("team-scroll-reveal--visible");
-      });
-    };
-
-    const bounds = element.getBoundingClientRect();
-    if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
-      reveal();
-      return () => {
-        if (frame !== undefined) window.cancelAnimationFrame(frame);
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          reveal();
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-    );
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      if (frame !== undefined) window.cancelAnimationFrame(frame);
-    };
-  }, [delay, effect, prefersReducedMotion]);
-
-  return (
-    <div
-      ref={ref}
-      className={`${effect === "rise" ? "team-scroll-reveal" : ""} ${className}`}
-    >
-      {effect === "clip" ? (
-        <div
-          ref={clipRef}
-          className="team-scroll-reveal team-scroll-reveal--clip h-full w-full"
-        >
-          {children}
-        </div>
-      ) : (
-        children
-      )}
-    </div>
-  );
-}
+  orderedTeamMembers,
+  teamCategories,
+} from "@/components/team/orderedTeamMembers";
 
 const ALL_MEMBERS = "All Members";
-const leadershipMembers = teamMembers.filter(
-  (member) =>
-    member.category === "Executive Council" ||
-    member.category === "Faculty Advisory",
-);
-const leadershipMemberIds = new Set(leadershipMembers.map((member) => member.id));
-const categories = Array.from(
-  new Set(
-    teamMembers
-      .map((member) => member.category?.trim())
-      .filter((category): category is string => Boolean(category)),
-  ),
-);
 
-function getInitials(name: string) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .filter((part) => !/^(mr|ms|mrs|dr)\.?$/i.test(part))
-    .slice(0, 2)
-    .map((part) => part.charAt(0))
-    .join("")
-    .toUpperCase();
-}
-
-function ProfilePortrait({
+function TeamScrollProgress({
   member,
-  className,
+  index,
+  total,
 }: {
   member: TeamMember;
-  className: string;
+  index: number;
+  total: number;
 }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const imageSource = member.image && !imageFailed ? member.image : null;
+  if (total === 0) return null;
+
+  const current = String(index + 1).padStart(2, "0");
+  const count = String(total).padStart(2, "0");
+  const progress = (index + 1) / total;
+  const progressBarProps = {
+    role: "progressbar",
+    "aria-label": "Team member scroll progress",
+    "aria-valuemin": 1,
+    "aria-valuemax": total,
+    "aria-valuenow": index + 1,
+    "aria-valuetext": `Member ${index + 1} of ${total}: ${member.name}`,
+  } as const;
 
   return (
-    <div
-      className={`group/portrait relative overflow-hidden bg-[#0B0815] ${className}`}
-    >
-      {imageSource ? (
-        <Image
-          src={imageSource}
-          alt={member.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
-          unoptimized
-          loading="lazy"
-          decoding="async"
-          onError={() => setImageFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/portrait:scale-[1.03]"
-        />
-      ) : (
+    <>
+      <aside className="pointer-events-none absolute right-0 top-[calc(50svh-7rem)] hidden -translate-y-1/2 xl:block">
         <div
-          role="img"
-          aria-label={`Portrait not provided for ${member.name}`}
-          className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_26%,rgba(139,53,255,0.22),transparent_60%)]"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#080D15]/90 px-4 py-4 shadow-[0_12px_42px_rgba(0,0,0,0.35)] backdrop-blur-md"
         >
-          <span className="font-display text-5xl font-semibold tracking-tight text-[#F8F7FF] sm:text-6xl">
-            {getInitials(member.name)}
-          </span>
-          <span className="absolute bottom-3 px-2 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-[#C8C5D5]/60">
-            Portrait not provided
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function SocialLinks({
-  member,
-  className = "",
-}: {
-  member: TeamMember;
-  className?: string;
-}) {
-  const links = [
-    { label: "LinkedIn", href: member.linkedin },
-    { label: "GitHub", href: member.github },
-    { label: "Instagram", href: member.instagram },
-    { label: "Email", href: member.email ? `mailto:${member.email}` : undefined },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
-
-  if (links.length === 0) return null;
-
-  return (
-    <div className={`flex flex-wrap gap-x-5 gap-y-2 ${className}`}>
-      {links.map((link) => (
-        <a
-          key={link.label}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${member.name} on ${link.label}`}
-          className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
-        >
-          {link.label} <span aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
-  );
-}
-
-function MemberCard({
-  member,
-  onOpen,
-  delay = 0,
-}: {
-  member: TeamMember;
-  onOpen: () => void;
-  delay?: number;
-}) {
-  return (
-    <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1">
-      {member.showPortrait !== false && (
-        <ScrollReveal
-          effect="clip"
-          delay={delay}
-          className="aspect-[4/5] overflow-hidden"
-        >
-          <ProfilePortrait member={member} className="h-full w-full" />
-        </ScrollReveal>
-      )}
-      <ScrollReveal
-        delay={delay + 0.06}
-        className={`flex flex-1 flex-col p-5 sm:p-6 ${member.showPortrait === false ? "justify-center" : ""}`}
-      >
-        <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
-          {member.department}
-        </p>
-        <h3 className="font-heading text-lg font-semibold leading-snug text-[#F8F7FF]">
-          {member.name}
-        </h3>
-        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B35FF]">
-          {member.role}
-        </p>
-        {member.bio && (
-          <button
-            type="button"
-            onClick={onOpen}
-            className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
+          <div
+            {...progressBarProps}
+            className="relative h-24 w-px overflow-hidden bg-white/15"
           >
-            Read profile <span aria-hidden="true">→</span>
-          </button>
-        )}
-        <SocialLinks member={member} className="mt-5" />
-      </ScrollReveal>
-    </article>
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 origin-top bg-gradient-to-b from-[#28B8FF] to-[#147DCC] transition-transform duration-500 motion-reduce:transition-none"
+              style={{ height: "100%", transform: `scaleY(${progress})` }}
+            />
+          </div>
+          <div className="min-w-0 max-w-32">
+            <p className="font-mono text-[8px] uppercase tracking-[0.17em] text-[#7DD3FC]">
+              Leadership
+            </p>
+            <p className="mt-1 font-mono text-sm tracking-[0.1em] text-white">
+              {current} <span className="text-white/40">/ {count}</span>
+            </p>
+            <p className="mt-2 line-clamp-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-[#D5DEEA]/70">
+              {member.role}
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <aside className="pointer-events-none absolute inset-x-0 top-[calc(100svh-8rem)] px-3 xl:hidden">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mx-auto flex max-w-sm items-center gap-3 rounded-xl border border-white/10 bg-[#080D15]/95 px-3 py-2 shadow-[0_12px_42px_rgba(0,0,0,0.4)] backdrop-blur-md"
+        >
+          <p className="shrink-0 font-mono text-[10px] tracking-[0.08em] text-white">
+            {current} <span className="text-white/40">/ {count}</span>
+          </p>
+          <div
+            {...progressBarProps}
+            className="relative h-px min-w-8 flex-1 overflow-hidden bg-white/15"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-[#147DCC] to-[#28B8FF] transition-transform duration-500 motion-reduce:transition-none"
+              style={{ width: "100%", transform: `scaleX(${progress})` }}
+            />
+          </div>
+          <p className="min-w-0 truncate font-mono text-[8px] uppercase tracking-[0.1em] text-[#7DD3FC]">
+            {member.role}
+          </p>
+        </div>
+      </aside>
+    </>
   );
 }
 
 export default function TeamPage() {
-  const [selected, setSelected] = useState<TeamMember | null>(null);
-  const [directoryQuery, setDirectoryQuery] = useState("");
+  const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(ALL_MEMBERS);
-  const heroRef = useRef<HTMLElement>(null);
+  const [activeMemberId, setActiveMemberId] = useState(
+    orderedTeamMembers[0]?.id ?? 0,
+  );
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroParallax = useTransform(heroProgress, [0, 1], [0, 34]);
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleMembers = useMemo(
+    () =>
+      orderedTeamMembers.filter((member) => {
+        const category = member.category ?? member.department;
+        const matchesCategory =
+          selectedCategory === ALL_MEMBERS || category === selectedCategory;
+        const matchesQuery =
+          !normalizedQuery ||
+          [member.name, member.role, category, member.department].some((value) =>
+            value.toLowerCase().includes(normalizedQuery),
+          );
+        return matchesCategory && matchesQuery;
+      }),
+    [normalizedQuery, selectedCategory],
+  );
+  const storyKey = visibleMembers.map((member) => member.id).join(",");
+  const activeMemberIndex = Math.max(
+    0,
+    visibleMembers.findIndex((member) => member.id === activeMemberId),
+  );
+  const activeMember = visibleMembers[activeMemberIndex];
+  const hasActiveFilters =
+    query.trim().length > 0 || selectedCategory !== ALL_MEMBERS;
 
   useEffect(() => {
-    if (!selected) return;
+    if (!storyKey) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selected]);
-
-  const normalizedQuery = directoryQuery.trim().toLowerCase();
-  const visibleMembers = teamMembers.filter((member) => {
-    const matchesCategory =
-      selectedCategory === ALL_MEMBERS || member.category === selectedCategory;
-    const matchesQuery =
-      !normalizedQuery ||
-      [member.name, member.role, member.category ?? "", member.department].some(
-        (value) => value.toLowerCase().includes(normalizedQuery),
+    const portraits = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-team-story-id]"),
+    );
+    const observePortraits = () => {
+      const bottomInset = Math.round(window.innerHeight * 0.18);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const activeEntry = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+              (first, second) =>
+                second.intersectionRatio - first.intersectionRatio,
+            )[0];
+          const memberId = activeEntry?.target.getAttribute(
+            "data-team-story-id",
+          );
+          if (memberId) setActiveMemberId(Number(memberId));
+        },
+        {
+          rootMargin: `0px 0px -${bottomInset}px 0px`,
+          threshold: [0.2, 0.35, 0.5],
+        },
       );
 
-    return matchesCategory && matchesQuery;
-  });
-  const visibleLeadershipMembers = visibleMembers.filter((member) =>
-    leadershipMemberIds.has(member.id),
-  );
-  const visibleDirectoryMembers = visibleMembers.filter(
-    (member) => !leadershipMemberIds.has(member.id),
-  );
-  const featuredLeader =
-    visibleLeadershipMembers.find(
-      (member) => member.role === "Student Chairperson",
-    ) ?? visibleLeadershipMembers[0];
-  const supportingLeaders = visibleLeadershipMembers.filter(
-    (member) => member.id !== featuredLeader?.id,
-  );
-  const visibleCategories = categories.filter((category) =>
-    visibleDirectoryMembers.some((member) => member.category === category),
-  );
-  const hasActiveFilters =
-    normalizedQuery.length > 0 || selectedCategory !== ALL_MEMBERS;
+      portraits.forEach((portrait) => observer.observe(portrait));
+      return observer;
+    };
+    let observer = observePortraits();
+    const handleResize = () => {
+      observer.disconnect();
+      observer = observePortraits();
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [storyKey]);
 
   return (
-    <>
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-px origin-left bg-gradient-to-r from-[#8B35FF] via-[#E600FF] to-[#8B35FF]"
-        style={{ scaleX: scrollYProgress }}
-      />
-      <div className="min-h-screen text-[#F8F7FF]">
-        <section
-          ref={heroRef}
-          className="relative isolate overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pt-44"
-        >
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-36 -top-20 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(139,53,255,0.12),transparent_68%)]"
-            style={prefersReducedMotion ? undefined : { y: heroParallax }}
-          />
-          <div className="relative z-10 mx-auto max-w-6xl px-6">
-            <ScrollReveal>
-              <p className="mb-7 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8B35FF] sm:text-xs">
-                VISTAS ACM / OUR TEAM
-              </p>
-            </ScrollReveal>
-
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)] lg:items-end">
-              <div>
-                <h1
-                  aria-label="THE PEOPLE BEHIND THE VISION."
-                  className="font-display text-[clamp(3.2rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.055em] text-[#F8F7FF]"
-                >
-                  <span aria-hidden="true" className="block">
-                    {["THE", "PEOPLE", "BEHIND"].map((word, index) => (
-                      <span
-                        key={word}
-                        className="team-hero-word"
-                        style={{ animationDelay: `${index * 100}ms` }}
-                      >
-                        {word}
-                      </span>
-                    ))}
-                  </span>
-                  <span aria-hidden="true" className="block">
-                    {["THE", "VISION."].map((word, index) => (
-                      <span
-                        key={word}
-                        className="team-hero-word gradient-neon"
-                        style={{ animationDelay: `${300 + index * 100}ms` }}
-                      >
-                        {word}
-                      </span>
-                    ))}
-                  </span>
-                </h1>
-              </div>
-
-              <ScrollReveal delay={0.16}>
-                <div className="max-w-lg lg:pb-2">
-                  <p className="font-body text-base leading-relaxed text-[#C8C5D5] sm:text-lg">
-                    One team, one vision. Meet the people bringing ideas,
-                    technology and innovation to life at VISTAS ACM.
-                  </p>
-                  <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8C5D5]/70">
-                    {String(teamMembers.length).padStart(2, "0")} people
-                    <span className="mx-3 text-[#8B35FF]">/</span>
-                    One chapter
-                  </p>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            <ScrollReveal delay={0.24}>
-              <a
-                href="#team-directory"
-                className="team-scroll-link mt-14 inline-flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.25em] text-[#C8C5D5]/75 transition-colors hover:text-[#F8F7FF] sm:mt-16"
-              >
-                <span className="team-scroll-indicator flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(200,197,213,0.22)] text-[#8B35FF]">
-                  ↓
-                </span>
-                Scroll to meet the team
-              </a>
-            </ScrollReveal>
-          </div>
-        </section>
-
-      <section
-        id="team-directory"
-        className="scroll-mt-24 pb-8 pt-10 sm:pb-10 sm:pt-14"
-        aria-label="Search and filter the team directory"
-      >
+    <main className="min-h-screen pb-24 pt-32 text-[#F8F7FF] sm:pt-40">
+      <section className="relative isolate overflow-hidden pb-12 sm:pb-16">
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-48 -top-20 -z-10 h-[34rem] w-[34rem] bg-[radial-gradient(ellipse_at_center,rgba(20,125,204,0.15),transparent_68%)]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.7 }}
+        />
         <div className="mx-auto max-w-6xl px-6">
-          <ScrollReveal>
-            <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#28B8FF]">
-                  Chapter / People
-                </p>
-                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
-                  Team directory.
-                </h2>
-              </div>
-              <div className="flex items-center gap-4">
-                <p
-                  aria-live="polite"
-                  aria-atomic="true"
-                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5]/70"
-                >
-                  {String(visibleMembers.length).padStart(2, "0")} /{" "}
-                  {String(teamMembers.length).padStart(2, "0")} members
-                </p>
-                {(directoryQuery.length > 0 ||
-                  selectedCategory !== ALL_MEMBERS) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDirectoryQuery("");
-                      setSelectedCategory(ALL_MEMBERS);
-                    }}
-                    className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white"
-                  >
-                    Clear filters
-                  </button>
-                )}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.08}>
-            <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] bg-[rgba(17,13,32,0.46)] p-3 sm:p-4">
-              <label className="relative block min-w-0">
-                <span className="sr-only">
-                  Search members by name, designation, or team category
-                </span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7DD3FC]"
-                >
-                  <circle
-                    cx="8.75"
-                    cy="8.75"
-                    r="5.75"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="m13 13 4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <input
-                  type="search"
-                  value={directoryQuery}
-                  onChange={(event) => setDirectoryQuery(event.target.value)}
-                  placeholder="Search name, designation, or category"
-                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[#070610]/70 pl-11 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#81758F] focus:border-[#147DCC] focus:outline-none"
-                />
-              </label>
-              <div
-                role="group"
-                aria-label="Filter members by team category"
-                className="mt-3 flex max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-1"
-              >
-                {[ALL_MEMBERS, ...categories].map((category) => (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    aria-pressed={selectedCategory === category}
-                    className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${
-                      selectedCategory === category
-                        ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
-                        : "border-[rgba(200,197,213,0.12)] text-[#C8C5D5] hover:border-[rgba(40,184,255,0.35)] hover:text-[#7DD3FC]"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
+            className="mb-7 font-mono text-[10px] uppercase tracking-[0.24em] text-[#7DD3FC] sm:text-xs sm:tracking-[0.3em]"
+          >
+            VISTAS ACM / STUDENT CHAPTER
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 18, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0 0)" }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.68,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="max-w-4xl font-display text-[clamp(2.35rem,7vw,5.5rem)] font-semibold leading-[0.96] tracking-[-0.06em]"
+          >
+            THE PEOPLE
+            <br />
+            <span className="text-[#28B8FF]">WHO LEAD</span>
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.45,
+              delay: prefersReducedMotion ? 0 : 0.16,
+            }}
+            className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <p className="max-w-xl font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg">
+              Meet the people bringing ideas, technology and innovation to life
+              at VISTAS ACM. Scroll to explore the chapter, one leader at a time.
+            </p>
+            <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D5DEEA]/70">
+              {String(orderedTeamMembers.length).padStart(2, "0")} members
+              <span className="mx-3 text-[#28B8FF]">/</span>
+              One chapter
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {featuredLeader && (
-        <section
-          id="team-leadership"
-          className="scroll-mt-24 py-14 sm:py-20"
-        >
-          <div className="mx-auto max-w-6xl px-6">
-            <ScrollReveal>
-              <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
-                <div>
-                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8B35FF]">
-                    01 / Leadership
-                  </p>
-                  <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8F7FF] sm:text-4xl">
-                    The people who lead.
-                  </h2>
-                </div>
-                <span className="hidden pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/65 sm:block">
-                  {String(visibleLeadershipMembers.length).padStart(2, "0")}{" "}
-                  {visibleLeadershipMembers.length === 1 ? "member" : "members"}
-                </span>
-              </div>
-            </ScrollReveal>
-
-            <div
-              className={`grid gap-5 ${
-                supportingLeaders.length > 0
-                  ? "lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)]"
-                  : "max-w-3xl"
-              }`}
-            >
-              <article className="glass-card grid h-full overflow-hidden rounded-2xl md:grid-cols-[0.8fr_1.2fr]">
-                <ScrollReveal
-                  effect="clip"
-                  className="aspect-[4/3] min-h-64 md:aspect-auto md:min-h-[27rem]"
+      <section
+        id="team-leadership"
+        aria-label="Cinematic team leadership stories"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
+      >
+        <div className="mb-12 rounded-2xl border border-white/[0.09] bg-[#0A111B]/75 p-3 sm:mb-16 sm:p-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <label className="relative block min-w-0 flex-1">
+              <span className="sr-only">
+                Search members by name, designation, or category
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7DD3FC]"
+              >
+                <circle
+                  cx="8.75"
+                  cy="8.75"
+                  r="5.75"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="m13 13 4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search name, designation, or category"
+                className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#080B12]/70 pl-11 pr-4 font-body text-sm text-[#F8F7FF] placeholder:text-[#8897AA] focus:border-[#147DCC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC]/40"
+              />
+            </label>
+            <div className="flex items-center justify-between gap-4 sm:justify-end">
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D5DEEA]/70"
+              >
+                {String(visibleMembers.length).padStart(2, "0")} /{" "}
+                {String(orderedTeamMembers.length).padStart(2, "0")} members
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedCategory(ALL_MEMBERS);
+                  }}
+                  className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
                 >
-                  <ProfilePortrait
-                    member={featuredLeader}
-                    className="h-full min-h-64 w-full md:min-h-[27rem]"
-                  />
-                </ScrollReveal>
-                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                  <ScrollReveal delay={0.12}>
-                    <h3 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#F8F7FF] sm:text-4xl">
-                      {featuredLeader.name}
-                    </h3>
-                  </ScrollReveal>
-                  <ScrollReveal delay={0.2}>
-                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]">
-                      {featuredLeader.role}
-                    </p>
-                  </ScrollReveal>
-                  <ScrollReveal delay={0.26}>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#C8C5D5]/70">
-                      {featuredLeader.department}
-                    </p>
-                  </ScrollReveal>
-                  {featuredLeader.bio && (
-                    <ScrollReveal delay={0.32}>
-                      <p className="mt-6 max-w-xl font-body text-sm leading-relaxed text-[#C8C5D5]">
-                        {featuredLeader.bio}
-                      </p>
-                    </ScrollReveal>
-                  )}
-                  <ScrollReveal delay={0.38}>
-                    <button
-                      type="button"
-                      onClick={() => setSelected(featuredLeader)}
-                      className="mt-5 self-start font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
-                    >
-                      Read full profile <span aria-hidden="true">→</span>
-                    </button>
-                  </ScrollReveal>
-                  <ScrollReveal delay={0.42}>
-                    <SocialLinks member={featuredLeader} className="mt-6" />
-                  </ScrollReveal>
-                </div>
-              </article>
-
-              <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                {supportingLeaders.map((member, index) => (
-                  <article
-                    key={member.id}
-                    className="glass-card grid h-full grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl p-3 sm:grid-cols-1 sm:items-start sm:p-4 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:items-center"
-                  >
-                    <ScrollReveal
-                      effect="clip"
-                      delay={0.08 + index * 0.05}
-                      className="aspect-[4/5] w-20 overflow-hidden rounded-xl sm:w-full lg:w-[5.5rem]"
-                    >
-                      <ProfilePortrait member={member} className="h-full w-full" />
-                    </ScrollReveal>
-                    <div className="min-w-0 py-2 sm:pt-1 lg:py-0">
-                      <ScrollReveal delay={0.14 + index * 0.05}>
-                        <h3 className="font-heading text-sm font-semibold leading-snug text-[#F8F7FF]">
-                          {member.name}
-                        </h3>
-                      </ScrollReveal>
-                      <ScrollReveal delay={0.2 + index * 0.05}>
-                        <p className="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-[#8B35FF]">
-                          {member.role}
-                        </p>
-                      </ScrollReveal>
-                      <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8C5D5]/65">
-                        {member.department}
-                      </p>
-                      <ScrollReveal delay={0.26 + index * 0.05}>
-                        <button
-                          type="button"
-                          onClick={() => setSelected(member)}
-                          className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
-                        >
-                          Read profile <span aria-hidden="true">→</span>
-                        </button>
-                      </ScrollReveal>
-                      <SocialLinks member={member} className="mt-3" />
-                    </div>
-                  </article>
-                ))}
-              </div>
+                  Clear filters
+                </button>
+              )}
             </div>
           </div>
-        </section>
-      )}
+          <div
+            role="group"
+            aria-label="Filter members by category"
+            className="mt-3 flex max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-1"
+          >
+            {[ALL_MEMBERS, ...teamCategories].map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                aria-pressed={selectedCategory === category}
+                className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] ${
+                  selectedCategory === category
+                    ? "border-[#147DCC] bg-[rgba(20,125,204,0.12)] text-[#28B8FF]"
+                    : "border-white/[0.1] text-[#D5DEEA] hover:border-[#28B8FF]/35 hover:text-[#7DD3FC]"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
 
-      {visibleMembers.length === 0 && (
-        <section
-          className="mx-auto max-w-6xl px-6 pb-24 pt-4 sm:pb-32"
-          role="status"
-        >
-          <div className="rounded-2xl border border-[rgba(200,197,213,0.1)] px-6 py-12 text-center">
+        {activeMember && (
+          <div className="pointer-events-none sticky top-28 z-40 h-0">
+            <TeamScrollProgress
+              member={activeMember}
+              index={activeMemberIndex}
+              total={visibleMembers.length}
+            />
+          </div>
+        )}
+
+        {visibleMembers.length > 0 ? (
+          <div className="space-y-16 sm:space-y-24">
+            {visibleMembers.map((member, index) => (
+              <motion.article
+                key={member.id}
+                id={`team-member-${member.id}`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.48,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="scroll-mt-28"
+              >
+                <div className="relative xl:h-[120svh]">
+                  <div
+                    data-team-story-id={member.id}
+                    className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-[#070B12] shadow-[0_35px_100px_rgba(0,0,0,0.32)] sm:aspect-[4/3] sm:rounded-[1.75rem] lg:aspect-video xl:sticky xl:top-28"
+                  >
+                    <CinematicRolePortrait
+                      member={member}
+                      priority={index === 0}
+                      scrollReveal
+                      className="h-full w-full"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/5 bg-gradient-to-t from-[#070B12]/55 to-transparent"
+                    />
+                    <p className="absolute bottom-5 left-5 z-40 font-mono text-[9px] uppercase tracking-[0.2em] text-white/75 sm:bottom-7 sm:left-7">
+                      {member.category ?? member.department}
+                    </p>
+                  </div>
+                </div>
+
+                <TeamMemberDetails
+                  member={member}
+                  scrollReveal
+                  showFullProfileLink
+                />
+
+                {index < visibleMembers.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto mt-8 h-px max-w-4xl bg-gradient-to-r from-transparent via-[#147DCC]/50 to-transparent"
+                  />
+                )}
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          <div
+            role="status"
+            className="rounded-2xl border border-white/10 px-6 py-12 text-center"
+          >
             <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
               No matching team members
             </p>
-            <p className="mt-2 font-body text-sm text-[#C8C5D5]">
+            <p className="mt-2 font-body text-sm text-[#D5DEEA]">
               Try another name, designation, or category.
             </p>
           </div>
-        </section>
-      )}
-
-      {visibleDirectoryMembers.length > 0 && (
-        <section
-          id="team-directory-results"
-          className="scroll-mt-24 pb-24 pt-4 sm:pb-32 sm:pt-8"
-        >
-          <div className="mx-auto max-w-6xl px-6">
-            <ScrollReveal>
-              <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
-                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#28B8FF]">
-                  02 / Chapter teams
-                </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8C5D5]/70">
-                  {String(visibleDirectoryMembers.length).padStart(2, "0")}{" "}
-                  {hasActiveFilters ? "matching" : "additional"} members
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <div className="space-y-12">
-              {visibleCategories.map((category) => {
-                const members = visibleDirectoryMembers.filter(
-                  (member) => member.category === category,
-                );
-
-                return (
-                  <section key={category} aria-label={`${category} team`}>
-                    <ScrollReveal>
-                      <div className="mb-5 flex items-center justify-between gap-4">
-                        <h3 className="font-heading text-sm font-medium text-[#C8C5D5] sm:text-base">
-                          {category}
-                        </h3>
-                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C8C5D5]/60">
-                          {String(members.length).padStart(2, "0")}
-                        </span>
-                      </div>
-                    </ScrollReveal>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {members.map((member, index) => (
-                        <MemberCard
-                          key={member.id}
-                          member={member}
-                          onOpen={() => setSelected(member)}
-                          delay={(index % 3) * 0.06}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#070610]/85 p-5 backdrop-blur-md sm:p-6"
-          >
-            <motion.div
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, scale: 0.97, y: 12 }
-              }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.22,
-                ease: "easeOut",
-              }}
-              onClick={(event) => event.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="team-profile-title"
-              className="glass max-h-[calc(100vh-2.5rem)] w-full max-w-lg overflow-y-auto rounded-2xl p-6 sm:p-8"
-            >
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <div>
-                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#8B35FF]">
-                    {selected.department}
-                  </p>
-                  <h2
-                    id="team-profile-title"
-                    className="font-display text-2xl font-semibold text-[#F8F7FF]"
-                  >
-                    {selected.name}
-                  </h2>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8C5D5]">
-                    {selected.role}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  aria-label="Close profile"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(200,197,213,0.18)] text-xl text-[#C8C5D5] transition-colors hover:text-[#F8F7FF]"
-                >
-                  ×
-                </button>
-              </div>
-              {selected.bio && (
-                <p className="font-body text-sm leading-relaxed text-[#C8C5D5]">
-                  {selected.bio}
-                </p>
-              )}
-              {selected.responsibilities && (
-                <div className="mt-6">
-                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8B35FF]">
-                    Official responsibilities
-                  </p>
-                  <p className="font-body text-sm leading-relaxed text-[#C8C5D5]">
-                    {selected.responsibilities}
-                  </p>
-                </div>
-              )}
-              <SocialLinks member={selected} className="mt-6" />
-            </motion.div>
-          </motion.div>
         )}
-      </AnimatePresence>
-      </div>
-    </>
+      </section>
+
+    </main>
   );
 }

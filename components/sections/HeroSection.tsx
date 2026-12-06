@@ -14,7 +14,7 @@ export default function HeroSection() {
   const revealContent = introComplete || prefersReducedMotion;
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#070610]">
+    <section className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#080B12]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-24 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
@@ -112,7 +112,7 @@ export default function HeroSection() {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-display font-bold text-[clamp(1rem,4vw,1.875rem)] text-[#F8F7FF]">{stat.value}</p>
-                  <p className="font-mono text-[9px] sm:text-[10px] text-[#C8C1D2] uppercase tracking-[0.12em] mt-1">{stat.label}</p>
+                  <p className="font-mono text-[9px] sm:text-[10px] text-[#B7C7DA] uppercase tracking-[0.12em] mt-1">{stat.label}</p>
                 </div>
               ))}
             </motion.div>
@@ -134,7 +134,7 @@ export default function HeroSection() {
           >
             <div className="relative flex min-h-[280px] w-full items-center justify-center lg:min-h-[340px]">
               <div
-                className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#147DCC]/15 blur-[72px]"
+                className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#147DCC]/[0.07] blur-[64px]"
                 aria-hidden="true"
               />
               <div className="relative z-10 flex flex-col items-center text-center">
@@ -165,7 +165,7 @@ export default function HeroSection() {
         }}
         className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">Scroll</span>
+        <span className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-[rgba(40,184,255,0.5)] to-transparent animate-pulse" />
       </motion.div>
     </section>

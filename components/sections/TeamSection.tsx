@@ -8,10 +8,10 @@ export default function TeamSection() {
   const featured = teamDirectoryMembers.slice(0, 4);
 
   return (
-    <section id="team" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
+    <section id="team" className="py-28 sm:py-36 bg-[#080B12] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">Our Team</span>
+          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">Our Team</span>
         </FadeUp>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
@@ -21,7 +21,7 @@ export default function TeamSection() {
             </h2>
           </FadeUp>
           <FadeUp delay={0.2}>
-            <Link href="/team" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+            <Link href="/team" className="inline-flex items-center gap-2 font-mono text-xs text-[#147DCC] hover:text-white transition-colors link-underline uppercase tracking-widest">
               Meet the full team ↗
             </Link>
           </FadeUp>
@@ -31,14 +31,14 @@ export default function TeamSection() {
           {featured.map((member, i) => (
             <FadeUp key={member.id} delay={i * 0.08}>
               <div className="glass-card rounded-2xl p-5 group hover:-translate-y-1 transition-transform duration-300">
-                <div className="w-14 h-14 rounded-xl bg-[rgba(139,53,255,0.08)] border border-[rgba(139,53,255,0.15)] flex items-center justify-center mb-4 group-hover:border-[rgba(139,53,255,0.4)] transition-colors duration-300">
-                  <span className="font-heading font-bold text-xl text-[#8B35FF]">{member.name.charAt(0)}</span>
+                <div className="w-14 h-14 rounded-xl bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] flex items-center justify-center mb-4 group-hover:border-[rgba(20,125,204,0.4)] transition-colors duration-300">
+                  <span className="font-heading font-bold text-xl text-[#147DCC]">{member.name.charAt(0)}</span>
                 </div>
                 <h3 className="font-heading font-semibold text-white text-sm leading-tight mb-1">{member.name}</h3>
-                <p className="font-mono text-[9px] text-[#8B35FF] uppercase tracking-widest mb-1">{member.role}</p>
-                <p className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest">{member.department}</p>
+                <p className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest mb-1">{member.role}</p>
+                <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">{member.department}</p>
                 {member.linkedin && (
-                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 font-mono text-[9px] text-[#A69AB5] hover:text-[#8B35FF] transition-colors uppercase tracking-widest">
+                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 font-mono text-[9px] text-[#AEBBCD] hover:text-[#147DCC] transition-colors uppercase tracking-widest">
                     LinkedIn ↗
                   </a>
                 )}
@@ -48,9 +48,9 @@ export default function TeamSection() {
         </div>
 
         <FadeUp delay={0.3}>
-          <p className="mt-6 font-mono text-[10px] text-[#A69AB5] text-center">
+          <p className="mt-6 font-mono text-[10px] text-[#AEBBCD] text-center">
             + {teamDirectoryMembers.length - featured.length} more members →{" "}
-            <Link href="/team" className="text-[#8B35FF] hover:text-white transition-colors">see all</Link>
+            <Link href="/team" className="text-[#147DCC] hover:text-white transition-colors">see all</Link>
           </p>
         </FadeUp>
       </div>

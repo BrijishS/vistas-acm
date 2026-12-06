@@ -6,13 +6,13 @@ import Link from "next/link";
 import { domains } from "@/data/domains";
 import { FadeUp } from "@/components/ui/Animated";
 
-const domainIcons: Record<string, string> = {
-  "ai-ml": "🧠",
-  "cybersecurity": "🛡",
-  "web-dev": "💻",
-  "data-science": "📊",
-  "cloud-computing": "☁",
-  "emerging-tech": "⚡",
+const domainMarks: Record<string, string> = {
+  "ai-ml": "AI",
+  cybersecurity: "SC",
+  "web-dev": "WD",
+  "data-science": "DS",
+  "cloud-computing": "CL",
+  "emerging-tech": "ET",
 };
 
 export default function DomainsSection() {
@@ -20,10 +20,10 @@ export default function DomainsSection() {
   const activeDomain = domains[active];
 
   return (
-    <section id="domains" className="py-28 sm:py-36 bg-[#070610] relative overflow-hidden">
+    <section id="domains" className="py-28 sm:py-36 bg-[#080B12] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">02 / Domains</span>
+          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">02 / Domains</span>
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
@@ -35,7 +35,7 @@ export default function DomainsSection() {
               </h2>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p className="font-body text-[#C8C5D5] text-lg leading-relaxed mb-10">
+              <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
                 Computing is a wide world. Explore the areas that spark questions and invite experimentation.
               </p>
             </FadeUp>
@@ -48,18 +48,20 @@ export default function DomainsSection() {
                     onClick={() => setActive(i)}
                     className={`w-full flex flex-col items-start gap-2 px-4 py-4 rounded-xl text-left transition-all duration-300 border ${
                       active === i
-                        ? "border-[rgba(139,53,255,0.5)] bg-[rgba(139,53,255,0.08)]"
-                        : "border-transparent hover:border-[rgba(139,53,255,0.2)] hover:bg-[rgba(139,53,255,0.03)]"
+                        ? "border-[rgba(20,125,204,0.5)] bg-[rgba(20,125,204,0.08)]"
+                        : "border-transparent hover:border-[rgba(20,125,204,0.2)] hover:bg-[rgba(20,125,204,0.03)]"
                     }`}
                   >
-                    <span className="text-xl">{domainIcons[d.slug] || d.icon}</span>
-                    <span className={`font-heading font-medium text-xs leading-tight transition-colors ${active === i ? "text-white" : "text-[#C8C5D5]"}`}>
+                    <span aria-hidden="true" className="font-mono text-[10px] font-semibold tracking-wider text-[#7DD3FC]">
+                      {domainMarks[d.slug] || d.icon}
+                    </span>
+                    <span className={`font-heading font-medium text-xs leading-tight transition-colors ${active === i ? "text-white" : "text-[#D5DEEA]"}`}>
                       {d.name}
                     </span>
                     {active === i && (
                       <div className="flex flex-wrap gap-1">
                         {d.actions.map((a) => (
-                          <span key={a} className="font-mono text-[8px] text-[#8B35FF] uppercase tracking-wider">{a}</span>
+                          <span key={a} className="font-mono text-[8px] text-[#147DCC] uppercase tracking-wider">{a}</span>
                         ))}
                       </div>
                     )}
@@ -70,7 +72,7 @@ export default function DomainsSection() {
 
             <FadeUp delay={0.6}>
               <div className="mt-8">
-                <Link href="/domains" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+                <Link href="/domains" className="inline-flex items-center gap-2 font-mono text-xs text-[#147DCC] hover:text-white transition-colors link-underline uppercase tracking-widest">
                   Explore all domains ↗
                 </Link>
               </div>
@@ -89,34 +91,36 @@ export default function DomainsSection() {
                 className="glass-card rounded-2xl p-8"
               >
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-14 h-14 rounded-xl bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] flex items-center justify-center text-2xl">
-                    {domainIcons[activeDomain.slug] || activeDomain.icon}
+                  <div className="w-14 h-14 rounded-xl bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-mono text-lg font-semibold tracking-wider text-[#7DD3FC]">
+                    <span aria-hidden="true">
+                      {domainMarks[activeDomain.slug] || activeDomain.icon}
+                    </span>
                   </div>
                   <div>
-                    <p className="font-mono text-[9px] text-[#8B35FF] uppercase tracking-widest mb-1">{activeDomain.tagline}</p>
+                    <p className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest mb-1">{activeDomain.tagline}</p>
                     <h3 className="font-heading font-semibold text-white text-lg leading-tight">{activeDomain.name}</h3>
                   </div>
                 </div>
 
-                <p className="font-body text-[#C8C5D5] text-sm leading-relaxed mb-6">{activeDomain.description}</p>
+                <p className="font-body text-[#D5DEEA] text-sm leading-relaxed mb-6">{activeDomain.description}</p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {activeDomain.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1.5 rounded-lg bg-[rgba(139,53,255,0.08)] border border-[rgba(139,53,255,0.15)] font-mono text-[10px] text-[#C8C5D5] uppercase tracking-wider">
+                    <span key={tag} className="px-3 py-1.5 rounded-lg bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] font-mono text-[10px] text-[#D5DEEA] uppercase tracking-wider">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3 pt-5 border-t border-[rgba(139,53,255,0.1)]">
+                <div className="flex items-center gap-3 pt-5 border-t border-[rgba(20,125,204,0.1)]">
                   {activeDomain.actions.map((a) => (
-                    <span key={a} className="px-4 py-2 rounded-lg bg-[rgba(139,53,255,0.1)] border border-[rgba(139,53,255,0.2)] font-heading font-medium text-sm text-[#8B35FF]">
+                    <span key={a} className="px-4 py-2 rounded-lg bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] font-heading font-medium text-sm text-[#147DCC]">
                       {a}
                     </span>
                   ))}
                   <div className="ml-auto flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#8B35FF] animate-pulse" />
-                    <span className="font-mono text-[9px] text-[#8B35FF] uppercase tracking-widest">Active</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#147DCC] animate-pulse" />
+                    <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">Active</span>
                   </div>
                 </div>
               </motion.div>

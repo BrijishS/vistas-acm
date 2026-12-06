@@ -6,6 +6,7 @@ export interface TeamMember {
   category?: string;
   bio?: string;
   responsibilities?: string;
+  achievements?: string;
   email?: string;
   showPortrait?: boolean;
   linkedin?: string;

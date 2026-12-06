@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   NEWS_CATEGORIES,
   type Announcement,
@@ -38,6 +39,7 @@ export default function AnnouncementFeed({
   const [loadError, setLoadError] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | NewsCategory>("all");
+  const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
     let active = true;
@@ -114,7 +116,7 @@ export default function AnnouncementFeed({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search updates"
-              className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 font-body text-sm text-white placeholder:text-[#A69AB5] focus:border-[#147DCC] focus:outline-none"
+              className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 font-body text-sm text-white placeholder:text-[#AEBBCD] focus:border-[#147DCC] focus:outline-none"
             />
           </label>
           <label>
@@ -124,7 +126,7 @@ export default function AnnouncementFeed({
               onChange={(event) =>
                 setCategory(event.target.value as "all" | NewsCategory)
               }
-              className="h-11 w-full rounded-xl border border-white/10 bg-[#0B0815] px-4 font-body text-sm text-white focus:border-[#147DCC] focus:outline-none"
+              className="h-11 w-full rounded-xl border border-white/10 bg-[#101B2B] px-4 font-body text-sm text-white focus:border-[#147DCC] focus:outline-none"
             >
               <option value="all">All categories</option>
               {NEWS_CATEGORIES.map((item) => (
@@ -138,7 +140,7 @@ export default function AnnouncementFeed({
       )}
 
       {loading ? (
-        <p className="font-body text-sm text-[#A69AB5]" role="status">
+        <p className="font-body text-sm text-[#AEBBCD]" role="status">
           Loading chapter updates…
         </p>
       ) : loadError ? (
@@ -146,7 +148,7 @@ export default function AnnouncementFeed({
           {loadError}
         </p>
       ) : visibleAnnouncements.length === 0 ? (
-        <p className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 font-body text-sm leading-relaxed text-[#C8C5D5]">
+        <p className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 font-body text-sm leading-relaxed text-[#D5DEEA]">
           No published chapter updates are available yet. Confirmed news and
           activity reports will appear here when the chapter team publishes
           them.
@@ -159,9 +161,20 @@ export default function AnnouncementFeed({
               : "grid gap-5 md:grid-cols-2"
           }
         >
-          {visibleAnnouncements.map((announcement) => (
-            <article
+          <AnimatePresence mode="popLayout" initial={false}>
+          {visibleAnnouncements.map((announcement, index) => (
+            <motion.article
               key={announcement.id}
+              layout={!prefersReducedMotion}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.99 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.99 }}
+              viewport={{ once: true, margin: "-64px 0px" }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.38,
+                delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.16),
+                ease: "easeOut",
+              }}
               className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6"
             >
               <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -170,7 +183,7 @@ export default function AnnouncementFeed({
                 </span>
                 {announcement.published_at && (
                   <time
-                    className="font-mono text-[10px] text-[#A69AB5]"
+                    className="font-mono text-[10px] text-[#AEBBCD]"
                     dateTime={announcement.published_at}
                   >
                     {formatDate(announcement.published_at)}
@@ -186,12 +199,13 @@ export default function AnnouncementFeed({
                 </p>
               )}
               {announcement.body && (
-                <p className="mt-3 whitespace-pre-line font-body text-sm leading-relaxed text-[#C8C5D5]">
+                <p className="mt-3 whitespace-pre-line font-body text-sm leading-relaxed text-[#D5DEEA]">
                   {announcement.body}
                 </p>
               )}
-            </article>
+            </motion.article>
           ))}
+          </AnimatePresence>
         </div>
       )}
     </div>

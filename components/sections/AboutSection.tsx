@@ -8,10 +8,10 @@ import { FadeUp } from "@/components/ui/Animated";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-28 sm:py-36 bg-[#0B0815] relative overflow-hidden">
+    <section id="about" className="py-28 sm:py-36 bg-[#101B2B] relative overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#8B35FF] uppercase tracking-[0.5em]">01 / About</span>
+          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">01 / About</span>
         </FadeUp>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
@@ -24,7 +24,7 @@ export default function AboutSection() {
             </FadeUp>
 
             <FadeUp delay={0.2}>
-              <p className="font-body text-[#C8C5D5] text-lg leading-relaxed mb-10">
+              <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
                 VISTAS ACM is a place to connect with people who enjoy asking
                 questions and building useful things. We make room for learning
                 at every level and for ideas to grow through collaboration.
@@ -39,10 +39,10 @@ export default function AboutSection() {
                 <FadeUp key={item.n} delay={0.3 + i * 0.1}>
                   <div className="glass-card rounded-xl p-6">
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="font-mono text-[9px] text-[#8B35FF] uppercase tracking-widest">{item.n}</span>
-                      <span className="font-heading text-xs text-[#A69AB5] uppercase tracking-widest">{item.label}</span>
+                      <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">{item.n}</span>
+                      <span className="font-heading text-xs text-[#AEBBCD] uppercase tracking-widest">{item.label}</span>
                     </div>
-                    <p className="font-body text-[#C8C5D5] text-sm leading-relaxed">{item.text}</p>
+                    <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">{item.text}</p>
                   </div>
                 </FadeUp>
               ))}
@@ -50,7 +50,7 @@ export default function AboutSection() {
 
             <FadeUp delay={0.5}>
               <div className="mt-8">
-                <Link href="/about" className="inline-flex items-center gap-2 font-mono text-xs text-[#8B35FF] hover:text-white transition-colors link-underline uppercase tracking-widest">
+                <Link href="/about" className="inline-flex items-center gap-2 font-mono text-xs text-[#147DCC] hover:text-white transition-colors link-underline uppercase tracking-widest">
                   Read our story ↗
                 </Link>
               </div>
@@ -61,12 +61,12 @@ export default function AboutSection() {
             {chapterInfo.pillars.map((pillar, i) => (
               <FadeUp key={pillar.title} delay={i * 0.1}>
                 <div className="glass-card rounded-xl p-6 aspect-square flex flex-col justify-between group cursor-default">
-                  <div className="w-8 h-8 rounded-lg border border-[rgba(139,53,255,0.2)] flex items-center justify-center group-hover:border-[#8B35FF] transition-colors duration-300">
-                    <span className="font-mono text-[10px] text-[#8B35FF]">0{i + 1}</span>
+                  <div className="w-8 h-8 rounded-lg border border-[rgba(20,125,204,0.2)] flex items-center justify-center group-hover:border-[#147DCC] transition-colors duration-300">
+                    <span className="font-mono text-[10px] text-[#147DCC]">0{i + 1}</span>
                   </div>
                   <div>
                     <h3 className="font-heading font-semibold text-xl text-white mb-1">{pillar.title}</h3>
-                    <p className="font-body text-xs text-[#A69AB5] leading-relaxed">{pillar.description}</p>
+                    <p className="font-body text-xs text-[#AEBBCD] leading-relaxed">{pillar.description}</p>
                   </div>
                 </div>
               </FadeUp>
@@ -83,7 +83,7 @@ export default function AboutSection() {
             ].map((s) => (
               <div key={s.label} className="text-center p-4 glass-card rounded-xl">
                 <p className="font-display font-black text-[clamp(1rem,4vw,1.875rem)] gradient-neon">{s.value}</p>
-                <p className="font-mono text-[9px] text-[#A69AB5] uppercase tracking-widest mt-1">{s.label}</p>
+                <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest mt-1">{s.label}</p>
               </div>
             ))}
           </div>

@@ -24,7 +24,7 @@ export default function NewsroomPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#070610] pb-24 pt-36 text-[#F8F7FF] sm:pt-40">
+    <main className="min-h-screen bg-[#080B12] pb-24 pt-36 text-[#F8F7FF] sm:pt-40">
       <div className="mx-auto max-w-6xl px-6">
         <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.4em] text-[#78C8FF]">
           VISTAS ACM / Newsroom
@@ -40,7 +40,7 @@ export default function NewsroomPage() {
           </span>
           <span className="sr-only">Chapter updates.</span>
         </h1>
-        <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-[#C8C5D5] sm:text-lg">
+        <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg">
           Verified announcements, technical writing, event reports and
           community achievements from VISTAS ACM.
         </p>

@@ -289,7 +289,7 @@ export default function AnnouncementStudio() {
         >
           {error}
           {configured === false && (
-            <span className="mt-2 block text-xs text-[#C8C5D5]">
+            <span className="mt-2 block text-xs text-[#D5DEEA]">
               Configure the Supabase environment variables and apply the
               newsroom migration before publishing content.
             </span>
@@ -317,7 +317,7 @@ export default function AnnouncementStudio() {
           </div>
 
           <label className="block">
-            <span className="mb-2 block text-xs text-[#C8C5D5]">Title</span>
+            <span className="mb-2 block text-xs text-[#D5DEEA]">Title</span>
             <input
               required
               maxLength={160}
@@ -328,13 +328,13 @@ export default function AnnouncementStudio() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-xs text-[#C8C5D5]">Category</span>
+            <span className="mb-2 block text-xs text-[#D5DEEA]">Category</span>
             <select
               value={form.category}
               onChange={(event) =>
                 updateForm("category", event.target.value as NewsCategory)
               }
-              className="h-11 w-full rounded-lg border border-white/10 bg-[#0B0815] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-white/10 bg-[#101B2B] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
             >
               {NEWS_CATEGORIES.map((category) => (
                 <option key={category} value={category}>
@@ -345,7 +345,7 @@ export default function AnnouncementStudio() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-xs text-[#C8C5D5]">Summary</span>
+            <span className="mb-2 block text-xs text-[#D5DEEA]">Summary</span>
             <textarea
               rows={2}
               maxLength={400}
@@ -356,7 +356,7 @@ export default function AnnouncementStudio() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-xs text-[#C8C5D5]">Content</span>
+            <span className="mb-2 block text-xs text-[#D5DEEA]">Content</span>
             <textarea
               rows={7}
               value={form.body}
@@ -366,7 +366,7 @@ export default function AnnouncementStudio() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-xs text-[#C8C5D5]">
+            <span className="mb-2 block text-xs text-[#D5DEEA]">
               Publication
             </span>
             <select
@@ -374,7 +374,7 @@ export default function AnnouncementStudio() {
               onChange={(event) =>
                 updateForm("mode", event.target.value as PublishMode)
               }
-              className="h-11 w-full rounded-lg border border-white/10 bg-[#0B0815] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-white/10 bg-[#101B2B] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
             >
               <option value="draft">Save as draft</option>
               <option value="publish">Publish now</option>
@@ -384,7 +384,7 @@ export default function AnnouncementStudio() {
 
           {form.mode === "schedule" && (
             <label className="block">
-              <span className="mb-2 block text-xs text-[#C8C5D5]">
+              <span className="mb-2 block text-xs text-[#D5DEEA]">
                 Publish date and time (your local timezone)
               </span>
               <input
@@ -395,7 +395,7 @@ export default function AnnouncementStudio() {
                 onChange={(event) =>
                   updateForm("scheduledAt", event.target.value)
                 }
-                className="h-11 w-full rounded-lg border border-white/10 bg-[#0B0815] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
+                className="h-11 w-full rounded-lg border border-white/10 bg-[#101B2B] px-3 text-sm text-white focus:border-[#147DCC] focus:outline-none"
               />
             </label>
           )}
@@ -412,7 +412,7 @@ export default function AnnouncementStudio() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-lg border border-white/10 px-5 py-2.5 text-sm text-[#C8C5D5] hover:text-white"
+                className="rounded-lg border border-white/10 px-5 py-2.5 text-sm text-[#D5DEEA] hover:text-white"
               >
                 Cancel edit
               </button>
@@ -440,17 +440,17 @@ export default function AnnouncementStudio() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search content"
-                className="h-10 w-full rounded-lg border border-white/10 bg-black/20 px-3 text-sm text-white placeholder:text-[#A69AB5] focus:border-[#147DCC] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-white/10 bg-black/20 px-3 text-sm text-white placeholder:text-[#AEBBCD] focus:border-[#147DCC] focus:outline-none"
               />
             </label>
           </div>
 
           {loading ? (
-            <p role="status" className="text-sm text-[#A69AB5]">
+            <p role="status" className="text-sm text-[#AEBBCD]">
               Loading newsroom records…
             </p>
           ) : filteredAnnouncements.length === 0 ? (
-            <p className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 text-sm text-[#C8C5D5]">
+            <p className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 text-sm text-[#D5DEEA]">
               {announcements.length === 0
                 ? "No newsroom records yet."
                 : "No updates match your search."}
@@ -467,14 +467,14 @@ export default function AnnouncementStudio() {
                       <p className="font-heading text-sm font-semibold text-white">
                         {announcement.title}
                       </p>
-                      <p className="mt-1 text-xs text-[#A69AB5]">
+                      <p className="mt-1 text-xs text-[#AEBBCD]">
                         {categoryLabels[announcement.category] ??
                           "Chapter update"}{" "}
                         · {getAnnouncementStatus(announcement)} ·{" "}
                         {formatDate(announcement.published_at)}
                       </p>
                       {announcement.summary && (
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#C8C5D5]">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#D5DEEA]">
                           {announcement.summary}
                         </p>
                       )}
@@ -483,7 +483,7 @@ export default function AnnouncementStudio() {
                       <button
                         type="button"
                         onClick={() => editAnnouncement(announcement)}
-                        className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-[#C8C5D5] hover:text-white"
+                        className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-[#D5DEEA] hover:text-white"
                       >
                         Edit
                       </button>
