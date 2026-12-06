@@ -162,7 +162,7 @@ export default function TeamPage() {
 
   return (
     <main className="min-h-screen pb-24 pt-32 text-[#F8F7FF] sm:pt-40">
-      <section className="relative isolate overflow-hidden pb-12 sm:pb-16">
+      <section className="relative isolate overflow-hidden pb-9 sm:pb-12">
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute -right-48 -top-20 -z-10 h-[34rem] w-[34rem] bg-[radial-gradient(ellipse_at_center,rgba(20,125,204,0.15),transparent_68%)]"
@@ -175,7 +175,7 @@ export default function TeamPage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
-            className="mb-7 font-mono text-[10px] uppercase tracking-[0.24em] text-[#7DD3FC] sm:text-xs sm:tracking-[0.3em]"
+            className="mb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#7DD3FC] sm:mb-6 sm:text-xs sm:tracking-[0.3em]"
           >
             VISTAS ACM / STUDENT CHAPTER
           </motion.p>
@@ -186,29 +186,22 @@ export default function TeamPage() {
               duration: prefersReducedMotion ? 0 : 0.68,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="max-w-4xl font-display text-[clamp(2.35rem,7vw,5.5rem)] font-semibold leading-[0.96] tracking-[-0.06em]"
+            className="font-display text-[clamp(2.5rem,8vw,6.75rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
           >
-            THE PEOPLE
-            <br />
-            <span className="text-[#28B8FF]">WHO LEAD</span>
+            MEET THE <span className="text-[#28B8FF]">TEAM</span>
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.45,
-              delay: prefersReducedMotion ? 0 : 0.16,
+              delay: prefersReducedMotion ? 0 : 0.12,
             }}
-            className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+            className="mt-5 sm:mt-6"
           >
-            <p className="max-w-xl font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg">
-              Meet the people bringing ideas, technology and innovation to life
-              at VISTAS ACM. Scroll to explore the chapter, one leader at a time.
-            </p>
-            <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D5DEEA]/70">
-              {String(orderedTeamMembers.length).padStart(2, "0")} members
-              <span className="mx-3 text-[#28B8FF]">/</span>
-              One chapter
+            <p className="max-w-2xl font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg lg:text-xl">
+              The people driving technology, innovation and community at VISTAS
+              ACM.
             </p>
           </motion.div>
         </div>
@@ -219,7 +212,7 @@ export default function TeamPage() {
         aria-label="Cinematic team leadership stories"
         className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
       >
-        <div className="mb-10 sm:mb-14">
+        <div className="mb-8 sm:mb-10">
           <div
             role="group"
             aria-label="Filter members by category"
@@ -313,7 +306,7 @@ export default function TeamPage() {
               No matching team members
             </p>
             <p className="mt-2 font-body text-sm text-[#D5DEEA]">
-              Try another name, designation, or category.
+              Choose another category to explore the team.
             </p>
           </div>
         )}
