@@ -6,12 +6,16 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
 } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useIntroComplete } from "@/components/providers/IntroProvider";
+import {
+  useIntroComplete,
+  useReplayIntro,
+} from "@/components/providers/IntroProvider";
 
 const primaryLinks = [
   { label: "Home", href: "/" },
@@ -54,6 +58,7 @@ export default function Navbar() {
   const pathname = usePathname() ?? "/";
   const prefersReducedMotion = useReducedMotion() !== false;
   const introComplete = useIntroComplete();
+  const replayIntro = useReplayIntro();
   const [navbarVisible, setNavbarVisible] = useState(true);
   const [navbarScrolled, setNavbarScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,6 +71,24 @@ export default function Navbar() {
   const isMoreActive = moreLinks.some((link) =>
     isRouteActive(pathname, link.href),
   );
+
+  const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    setMenuOpen(false);
+    setMoreOpen(false);
+    replayIntro();
+  };
 
   useEffect(() => {
     let previousY = window.scrollY;
@@ -214,11 +237,8 @@ export default function Navbar() {
         <div className="mx-auto flex w-[calc(100%-2rem)] max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 max-[359px]:gap-x-2 max-[359px]:px-2 sm:px-5 2xl:flex-nowrap 2xl:gap-4">
           <Link
             href="/"
-            aria-label="VISTAS ACM Student Chapter home"
-            onClick={() => {
-              setMenuOpen(false);
-              setMoreOpen(false);
-            }}
+            aria-label="Replay the VISTAS ACM introduction and go to home"
+            onClick={handleBrandClick}
             className="group order-1 flex shrink-0 items-center gap-2.5 max-[359px]:gap-1.5 sm:gap-3"
           >
             <Image

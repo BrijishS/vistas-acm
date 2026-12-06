@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
-
-export const INTRO_SEEN_SESSION_KEY = "vistas_acm_intro_seen";
 
 export default function AtmosphericIntro({
   onComplete,
@@ -17,15 +15,20 @@ export default function AtmosphericIntro({
   campusPosterSrc?: string;
 }) {
   const campusVideoRef = useRef<HTMLVideoElement>(null);
+  const campusCaptionRef = useRef<HTMLDivElement>(null);
+  const mediaOverlayRef = useRef<HTMLDivElement>(null);
   const ambientRef = useRef<HTMLDivElement>(null);
   const sweepRef = useRef<HTMLDivElement>(null);
   const transitionLineRef = useRef<HTMLDivElement>(null);
+  const universitySceneRef = useRef<HTMLDivElement>(null);
+  const chapterSceneRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
   const completeRef = useRef(onComplete);
   const finishRef = useRef<(() => void) | null>(null);
+  const [campusVideoPlaying, setCampusVideoPlaying] = useState(false);
   const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
@@ -37,65 +40,116 @@ export default function AtmosphericIntro({
     let timeline: gsap.core.Timeline | undefined;
     let fallbackTimer: number | undefined;
     const campusVideo = campusVideoRef.current;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reducedMotion =
+      prefersReducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canPlayCampusVideo =
+      Boolean(campusVideoSrc && campusPosterSrc && campusVideo) &&
+      !reducedMotion &&
+      window.matchMedia("(min-width: 768px)").matches;
+    const campusDuration = canPlayCampusVideo
+      ? 3
+      : campusPosterSrc
+        ? 1.6
+        : 1.2;
+    const universityStart = campusDuration;
+    const chapterStart = universityStart + 2;
+    const exitStart = chapterStart + 2;
 
     const finish = () => {
       if (finished) return;
       finished = true;
+      timeline?.kill();
       campusVideo?.pause();
       if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
-      try {
-        window.sessionStorage.setItem(INTRO_SEEN_SESSION_KEY, "1");
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "SecurityError") {
-          // The intro still completes when browser storage is restricted.
-        } else {
-          console.error("Could not save the intro session state.", error);
-        }
-      }
       completeRef.current();
     };
 
     finishRef.current = finish;
 
-    const shouldPlayCampusVideo =
-      Boolean(campusVideoSrc) &&
-      !reducedMotion &&
-      window.matchMedia("(min-width: 768px)").matches;
+    const campusCaption = campusCaptionRef.current;
+    const mediaOverlay = mediaOverlayRef.current;
+    const ambient = ambientRef.current;
+    const sweep = sweepRef.current;
+    const transitionLine = transitionLineRef.current;
+    const universityScene = universitySceneRef.current;
+    const chapterScene = chapterSceneRef.current;
+    const logo = logoRef.current;
+    const title = titleRef.current;
+    const subtitle = subtitleRef.current;
+    const tagline = taglineRef.current;
+
+    if (
+      !campusCaption ||
+      !mediaOverlay ||
+      !ambient ||
+      !sweep ||
+      !transitionLine ||
+      !universityScene ||
+      !chapterScene ||
+      !logo ||
+      !title ||
+      !subtitle ||
+      !tagline
+    ) {
+      finish();
+      return () => {
+        finishRef.current = null;
+      };
+    }
+
+    const handlePlayFailure = (error: unknown) => {
+      setCampusVideoPlaying(false);
+      if (error instanceof DOMException && error.name === "NotAllowedError") {
+        return;
+      }
+      console.error(
+        "Campus video playback failed; the supplied poster remains visible.",
+        error,
+      );
+    };
 
     if (reducedMotion) {
-      fallbackTimer = window.setTimeout(finish, 480);
-    } else if (
-      ambientRef.current &&
-      sweepRef.current &&
-      transitionLineRef.current &&
-      logoRef.current &&
-      titleRef.current &&
-      subtitleRef.current &&
-      taglineRef.current
-    ) {
-      fallbackTimer = window.setTimeout(
-        finish,
-        shouldPlayCampusVideo ? 8400 : 3400,
+      gsap.set(
+        [campusCaption, universityScene, sweep, transitionLine],
+        { autoAlpha: 0 },
       );
-      timeline = gsap.timeline({
-        onComplete: shouldPlayCampusVideo ? undefined : finish,
+      gsap.set(mediaOverlay, { autoAlpha: 0.48 });
+      gsap.set(ambient, { autoAlpha: 0.25, scale: 1 });
+      gsap.set(chapterScene, { autoAlpha: 1, y: 0, scale: 1 });
+      gsap.set([logo, title, subtitle, tagline], {
+        autoAlpha: 1,
+        y: 0,
+        scale: 1,
       });
+      fallbackTimer = window.setTimeout(finish, 520);
+    } else {
+      timeline = gsap.timeline({ onComplete: finish });
       timeline.fromTo(
-        ambientRef.current,
-        { autoAlpha: 0.35, scale: 0.97 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          duration: 0.55,
-          ease: "power3.out",
-        },
+        ambient,
+        { autoAlpha: 0.16, scale: 0.985 },
+        { autoAlpha: 0.8, scale: 1, duration: 0.62, ease: "power3.out" },
         0,
       );
       timeline.fromTo(
-        sweepRef.current,
+        mediaOverlay,
+        { autoAlpha: 0.3 },
+        { autoAlpha: 0.58, duration: 0.8, ease: "power2.out" },
+        0,
+      );
+      timeline.fromTo(
+        campusCaption,
+        { autoAlpha: 0, y: 8 },
+        { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" },
+        0.16,
+      );
+      timeline.to(
+        campusCaption,
+        { autoAlpha: 0, y: -4, duration: 0.24, ease: "power1.out" },
+        Math.max(0.35, campusDuration - 0.24),
+      );
+      timeline.fromTo(
+        sweep,
         { autoAlpha: 0, xPercent: -170 },
         {
           autoAlpha: 0.9,
@@ -103,103 +157,211 @@ export default function AtmosphericIntro({
           duration: 0.92,
           ease: "power2.inOut",
         },
-        0.08,
+        Math.max(0.1, universityStart - 0.22),
       );
       timeline.fromTo(
-        logoRef.current,
-        { autoAlpha: 0, y: 12, scale: 0.96 },
+        universityScene,
+        { autoAlpha: 0, y: 12, clipPath: "inset(0 0 100% 0)" },
+        {
+          autoAlpha: 1,
+          y: 0,
+          clipPath: "inset(0 0 0 0)",
+          duration: 0.58,
+          ease: "power3.out",
+        },
+        universityStart,
+      );
+      timeline.to(
+        universityScene,
+        { autoAlpha: 0, y: -6, duration: 0.34, ease: "power2.in" },
+        chapterStart - 0.18,
+      );
+      timeline.fromTo(
+        chapterScene,
+        { autoAlpha: 0, y: 10, scale: 0.99 },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          duration: 0.76,
+          duration: 0.46,
           ease: "power3.out",
         },
-        0.34,
+        chapterStart,
       );
       timeline.fromTo(
-        titleRef.current,
-        { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.44, ease: "power2.out" },
-        0.92,
+        logo,
+        { autoAlpha: 0, y: 10, scale: 0.97 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.54,
+          ease: "power3.out",
+        },
+        chapterStart + 0.08,
       );
       timeline.fromTo(
-        subtitleRef.current,
-        { autoAlpha: 0, y: 8 },
-        { autoAlpha: 1, y: 0, duration: 0.38, ease: "power2.out" },
-        1.12,
+        title,
+        { autoAlpha: 0, y: 10 },
+        { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        chapterStart + 0.3,
       );
       timeline.fromTo(
-        taglineRef.current,
+        subtitle,
         { autoAlpha: 0, y: 7 },
-        { autoAlpha: 1, y: 0, duration: 0.36, ease: "power2.out" },
-        1.34,
+        { autoAlpha: 1, y: 0, duration: 0.34, ease: "power2.out" },
+        chapterStart + 0.5,
       );
       timeline.fromTo(
-        transitionLineRef.current,
+        tagline,
+        { autoAlpha: 0, y: 6 },
+        { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" },
+        chapterStart + 0.68,
+      );
+      timeline.fromTo(
+        transitionLine,
         { autoAlpha: 0, scaleX: 0 },
         {
           autoAlpha: 1,
           scaleX: 1,
-          duration: 0.48,
+          duration: 0.46,
           ease: "power2.inOut",
         },
-        1.86,
+        exitStart,
       );
-      timeline.to(transitionLineRef.current, {
-        autoAlpha: 0,
-        duration: 0.18,
-        ease: "power1.out",
-      });
-      if (shouldPlayCampusVideo && campusVideoSrc && campusVideo) {
+      timeline.to(
+        [chapterScene, ambient, mediaOverlay],
+        { autoAlpha: 0, duration: 0.34, ease: "power2.out" },
+        exitStart + 0.32,
+      );
+
+      if (canPlayCampusVideo && campusVideo && campusVideoSrc) {
         campusVideo.src = campusVideoSrc;
         campusVideo.load();
-        void campusVideo.play().catch(() => finish());
+        void campusVideo.play().catch(handlePlayFailure);
       }
-    } else {
-      finish();
-      return () => {
-        finishRef.current = null;
-      };
     }
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        timeline?.pause();
+        campusVideo?.pause();
+        setCampusVideoPlaying(false);
+        return;
+      }
+
+      timeline?.resume();
+      if (
+        canPlayCampusVideo &&
+        campusVideo &&
+        !campusVideo.ended &&
+        !finished
+      ) {
+        void campusVideo.play().catch(handlePlayFailure);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
       timeline?.kill();
       campusVideo?.pause();
       campusVideo?.removeAttribute("src");
+      campusVideo?.load();
       finishRef.current = null;
     };
-  }, [campusVideoSrc]);
+  }, [campusPosterSrc, campusVideoSrc, prefersReducedMotion]);
 
   return (
     <motion.div
       id="atmospheric-intro"
       initial={false}
-      exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.01 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: "easeOut" }}
-      className={`intro-screen fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden${campusVideoSrc ? " intro-screen--campus-video" : ""}`}
-      aria-label="VISTAS ACM Student Chapter introduction"
+      exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.005 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.34,
+        ease: "easeOut",
+      }}
+      className="intro-screen fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
+      aria-label="VISTAS ACM cinematic introduction"
       role="dialog"
       aria-modal="true"
       onKeyDown={(event) => {
         if (event.key === "Escape") finishRef.current?.();
       }}
     >
-      {campusVideoSrc && (
+      <div className="intro-campus-backdrop" aria-hidden="true">
+        {campusPosterSrc ? (
+          <Image
+            src={campusPosterSrc}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="intro-campus-poster"
+          />
+        ) : (
+          <div className="intro-campus-placeholder">
+            <div className="intro-placeholder-frame">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 48 36"
+                fill="none"
+                className="h-9 w-12"
+              >
+                <rect
+                  x="1"
+                  y="1"
+                  width="46"
+                  height="34"
+                  rx="3"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M17 22.5 22 17l4 4 3-3 5 6.5H14l3-2Z"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinejoin="round"
+                />
+                <circle cx="18" cy="12" r="2" fill="currentColor" />
+              </svg>
+            </div>
+            <span className="intro-placeholder-title">VISTAS PALLAVARAM</span>
+            <span className="intro-placeholder-copy">
+              Authentic campus footage placeholder
+            </span>
+          </div>
+        )}
+      </div>
+      {campusVideoSrc && campusPosterSrc && (
         <video
           ref={campusVideoRef}
-          className="intro-campus-video"
+          className={`intro-campus-video${campusVideoPlaying ? " intro-campus-video--playing" : ""}`}
           poster={campusPosterSrc}
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
-          onEnded={() => finishRef.current?.()}
-          onError={() => finishRef.current?.()}
+          onPlaying={() => setCampusVideoPlaying(true)}
+          onPause={() => setCampusVideoPlaying(false)}
+          onEnded={() => setCampusVideoPlaying(false)}
+          onError={(event) => {
+            setCampusVideoPlaying(false);
+            console.error(
+              "Campus video failed to load; the supplied poster remains visible.",
+              event.currentTarget.error,
+            );
+          }}
         />
       )}
+      <div
+        ref={mediaOverlayRef}
+        className="intro-campus-overlay"
+        aria-hidden="true"
+      />
       <div ref={ambientRef} className="intro-ambient" aria-hidden="true" />
       <div ref={sweepRef} className="intro-light-sweep" aria-hidden="true" />
       <div
@@ -208,23 +370,54 @@ export default function AtmosphericIntro({
         aria-hidden="true"
       />
 
-      <div className="intro-brand-lockup">
+      <div
+        ref={campusCaptionRef}
+        className="intro-campus-caption"
+        aria-hidden="true"
+      >
+        {campusPosterSrc ? (
+          <>
+            <span>VISTAS PALLAVARAM</span>
+            <span className="intro-campus-caption-divider" />
+            <span>CHENNAI</span>
+          </>
+        ) : (
+          <span>Authentic campus footage awaiting approval</span>
+        )}
+      </div>
+
+      <div
+        ref={universitySceneRef}
+        className="intro-identity-scene intro-university-scene"
+        aria-hidden="true"
+      >
+        <p className="intro-institution-name">
+          VELS INSTITUTE OF SCIENCE, TECHNOLOGY AND ADVANCED STUDIES
+        </p>
+        <h1 className="intro-university-title">VISTAS</h1>
+        <p className="intro-university-location">PALLAVARAM · CHENNAI</p>
+      </div>
+
+      <div
+        ref={chapterSceneRef}
+        className="intro-brand-lockup intro-chapter-scene"
+        aria-hidden="true"
+      >
         <div ref={logoRef} className="intro-logo-wrap">
           <Image
             src="/images/vistas-acm-blue-logo-transparent.png"
-            alt="VISTAS ACM Student Chapter official logo"
+            alt=""
             width={442}
             height={374}
-            sizes="(min-width: 768px) 220px, (min-width: 640px) 192px, 176px"
+            sizes="(min-width: 768px) 176px, 136px"
             priority
-            onError={() => finishRef.current?.()}
-            className="intro-logo h-auto w-44 object-contain sm:w-48 md:w-[13.75rem]"
+            className="intro-logo h-auto w-32 object-contain sm:w-36 md:w-44"
           />
         </div>
         <div className="intro-copy">
-          <h1 ref={titleRef} className="intro-title">
+          <h2 ref={titleRef} className="intro-title">
             VISTAS <span>ACM</span>
-          </h1>
+          </h2>
           <p ref={subtitleRef} className="intro-subtitle">
             STUDENT CHAPTER
           </p>

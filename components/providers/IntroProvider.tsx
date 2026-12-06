@@ -1,12 +1,19 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { AnimatePresence } from "framer-motion";
-import AtmosphericIntro, {
-  INTRO_SEEN_SESSION_KEY,
-} from "@/components/intro/AtmosphericIntro";
+import { usePathname, useRouter } from "next/navigation";
+import AtmosphericIntro from "@/components/intro/AtmosphericIntro";
 
 const IntroCompleteContext = createContext(true);
+const IntroReplayContext = createContext<(() => void) | null>(null);
 
 function getLocalIntroAsset(
   value: string | undefined,
@@ -47,33 +54,36 @@ const campusPosterSrc = getLocalIntroAsset(
   [".jpg", ".jpeg", ".png", ".webp"],
 );
 const hasCampusIntroMedia = Boolean(campusVideoSrc && campusPosterSrc);
+const introVideoSrc = hasCampusIntroMedia ? campusVideoSrc : undefined;
+
+if (campusVideoSrc && !campusPosterSrc) {
+  console.error(
+    "The VISTAS campus intro video requires a matching local poster image; video playback is disabled.",
+  );
+}
 
 export function useIntroComplete() {
   return useContext(IntroCompleteContext);
 }
 
+export function useReplayIntro() {
+  const replayIntro = useContext(IntroReplayContext);
+  if (!replayIntro) {
+    throw new Error("useReplayIntro must be used within IntroProvider.");
+  }
+  return replayIntro;
+}
+
 export function IntroProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
   const [showIntro, setShowIntro] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
+  const navigateHomeAfterIntro = useRef(false);
 
   useEffect(() => {
-    let alreadySeen = false;
-    try {
-      alreadySeen = Boolean(
-        window.sessionStorage.getItem(INTRO_SEEN_SESSION_KEY),
-      );
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "SecurityError")) {
-        throw error;
-      }
-    }
-
     const frame = window.requestAnimationFrame(() => {
-      if (alreadySeen) {
-        setIntroComplete(true);
-      } else {
-        setShowIntro(true);
-      }
+      setShowIntro(true);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -81,7 +91,20 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
   const completeIntro = useCallback(() => {
     setShowIntro(false);
     setIntroComplete(true);
-  }, []);
+    if (navigateHomeAfterIntro.current) {
+      navigateHomeAfterIntro.current = false;
+      router.push("/");
+    }
+  }, [router]);
+
+  const replayIntro = useCallback(() => {
+    navigateHomeAfterIntro.current =
+      pathname !== "/" ||
+      window.location.search.length > 0 ||
+      window.location.hash.length > 0;
+    setIntroComplete(false);
+    setShowIntro(true);
+  }, [pathname]);
 
   useEffect(() => {
     if (!showIntro) return;
@@ -94,22 +117,24 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <IntroCompleteContext.Provider value={introComplete}>
-      <div
-        className={introComplete ? "" : "site-content--intro-pending"}
-        aria-hidden={!introComplete}
-        inert={!introComplete}
-      >
-        {children}
-      </div>
-      <AnimatePresence>
-        {showIntro && (
-          <AtmosphericIntro
-            onComplete={completeIntro}
-            campusVideoSrc={hasCampusIntroMedia ? campusVideoSrc : undefined}
-            campusPosterSrc={hasCampusIntroMedia ? campusPosterSrc : undefined}
-          />
-        )}
-      </AnimatePresence>
+      <IntroReplayContext.Provider value={replayIntro}>
+        <div
+          className={introComplete ? "" : "site-content--intro-pending"}
+          aria-hidden={!introComplete}
+          inert={!introComplete}
+        >
+          {children}
+        </div>
+        <AnimatePresence>
+          {showIntro && (
+            <AtmosphericIntro
+              onComplete={completeIntro}
+              campusVideoSrc={introVideoSrc}
+              campusPosterSrc={campusPosterSrc}
+            />
+          )}
+        </AnimatePresence>
+      </IntroReplayContext.Provider>
     </IntroCompleteContext.Provider>
   );
 }
