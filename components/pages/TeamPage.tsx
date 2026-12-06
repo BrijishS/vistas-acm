@@ -5,23 +5,43 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
-import {
-  orderedTeamMembers,
-  teamCategories,
-} from "@/components/team/orderedTeamMembers";
+import { sortTeamMembers } from "@/components/team/orderedTeamMembers";
+import { teamDirectoryMembers } from "@/data/team";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicTeamMember } from "@/lib/public-content";
 
 const ALL_MEMBERS = "All Members";
 
 export default function TeamPage() {
   const [selectedCategory, setSelectedCategory] = useState(ALL_MEMBERS);
   const prefersReducedMotion = useReducedMotion();
+  const { records: teamMembers, loading, error } = usePublicContent(
+    "team_members",
+    teamDirectoryMembers,
+    mapPublicTeamMember,
+  );
+  const orderedTeamMembers = useMemo(
+    () => sortTeamMembers(teamMembers),
+    [teamMembers],
+  );
+  const teamCategories = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          orderedTeamMembers.map(
+            (member) => member.category ?? member.department,
+          ),
+        ),
+      ),
+    [orderedTeamMembers],
+  );
   const visibleMembers = useMemo(
     () =>
       orderedTeamMembers.filter((member) => {
         const category = member.category ?? member.department;
         return selectedCategory === ALL_MEMBERS || category === selectedCategory;
       }),
-    [selectedCategory],
+    [orderedTeamMembers, selectedCategory],
   );
 
   return (
@@ -84,6 +104,11 @@ export default function TeamPage() {
         aria-label="Cinematic team leadership stories"
         className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
       >
+        {error && (
+          <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
+            Published team records could not be refreshed. Showing the available local roster.
+          </p>
+        )}
         <div className="mb-8 sm:mb-10">
           <div
             role="group"
@@ -108,7 +133,11 @@ export default function TeamPage() {
           </div>
         </div>
 
-        {visibleMembers.length > 0 ? (
+        {loading && teamMembers.length === 0 ? (
+          <p role="status" className="py-12 text-center font-body text-sm text-[#B7C7DA]">
+            Checking the published team directory…
+          </p>
+        ) : visibleMembers.length > 0 ? (
           <div className="space-y-16 sm:space-y-24">
             {visibleMembers.map((member, index) => (
               <motion.article
@@ -199,10 +228,14 @@ export default function TeamPage() {
             className="rounded-2xl border border-white/10 px-6 py-12 text-center"
           >
             <p className="font-heading text-lg font-semibold text-[#F8F7FF]">
-              No matching team members
+              {teamMembers.length === 0
+                ? "No team profiles have been published yet."
+                : "No matching team members"}
             </p>
             <p className="mt-2 font-body text-sm text-[#D5DEEA]">
-              Choose another category to explore the team.
+              {teamMembers.length === 0
+                ? "Published profiles will appear here when available."
+                : "Choose another category to explore the team."}
             </p>
           </div>
         )}

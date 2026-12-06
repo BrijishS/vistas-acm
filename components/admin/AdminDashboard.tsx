@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { events, type Event } from "@/data/events";
-import { projects, type Project } from "@/data/projects";
-import { teamMembers as team } from "@/data/team";
-import { galleryItems as gallery, type GalleryItem } from "@/data/gallery";
 import AnnouncementStudio from "@/components/admin/AnnouncementStudio";
+import ActivityLogFeed from "@/components/admin/ActivityLogFeed";
+import ContentStudio from "@/components/admin/ContentStudio";
+import MembershipManager from "@/components/admin/MembershipManager";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Animated";
 import type { ReactNode } from "react";
@@ -32,7 +31,7 @@ const NAV: { id: Tab; label: string; icon: string }[] = [
   { id: "memberships", label: "Memberships", icon: "🪪" },
 ];
 
-function StatCard({ label, value, icon, sub }: { label: string; value: number; icon: string; sub?: string }) {
+function StatCard({ label, value, icon, sub }: { label: string; value: number | string; icon: string; sub?: string }) {
   return (
     <div className="glass-card rounded-2xl p-6 flex flex-col gap-4">
       <div className="flex items-center justify-between">
@@ -41,34 +40,6 @@ function StatCard({ label, value, icon, sub }: { label: string; value: number; i
       </div>
       <span className="font-display font-black text-[2.5rem] text-white leading-none">{value}</span>
       {sub && <span className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{sub}</span>}
-    </div>
-  );
-}
-
-function EmptyState({ label }: { label: string }) {
-  return (
-    <div className="glass-card rounded-2xl p-10 flex flex-col items-center text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(20,125,204,0.2)] bg-[rgba(20,125,204,0.08)] text-[#7DD3FC]">
-        <svg
-          aria-hidden="true"
-          className="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M4 5.75A1.75 1.75 0 0 1 5.75 4h12.5A1.75 1.75 0 0 1 20 5.75v10.5A1.75 1.75 0 0 1 18.25 18H9l-5 3V5.75Z"
-          />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M8 9h8M8 13h5" />
-        </svg>
-      </div>
-      <p className="font-heading font-semibold text-white mb-2">No {label} yet</p>
-      <p className="font-body text-[#9B90A7] text-sm max-w-sm">
-        Connect Supabase or add entries to <code className="text-[#147DCC] font-mono text-xs">data/{label.toLowerCase()}.ts</code> to populate this section.
-      </p>
     </div>
   );
 }
@@ -104,15 +75,16 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [logoutError, setLogoutError] = useState("");
-  const [liveCounts, setLiveCounts] = useState({
-    events: events.length,
-    projects: projects.length,
-    members: team.length,
-    gallery: gallery.length,
-  });
+  const [liveCounts, setLiveCounts] = useState<{
+    events: number | null;
+    projects: number | null;
+    members: number | null;
+    gallery: number | null;
+  }>({ events: null, projects: null, members: null, gallery: null });
   const [backendStatus, setBackendStatus] = useState<
-    "checking" | "connected" | "unconfigured"
+    "checking" | "connected" | "unconfigured" | "error"
   >("checking");
+  const [backendError, setBackendError] = useState("");
   useEffect(() => {
     let cancelled = false;
 
@@ -122,34 +94,58 @@ export default function AdminDashboard() {
           const response = await fetch(`/api/admin/content/${table}`, {
             cache: "no-store",
           });
-          if (!response.ok) return null;
-          const payload = await response.json();
-          if (payload.configured === false) return null;
-          return Array.isArray(payload.data) ? payload.data.length : null;
+          const payload: unknown = await response.json();
+          if (!response.ok) {
+            const message =
+              typeof payload === "object" &&
+              payload !== null &&
+              "error" in payload &&
+              typeof payload.error === "string"
+                ? payload.error
+                : "Unable to load dashboard totals.";
+            throw new Error(message);
+          }
+          if (
+            typeof payload !== "object" ||
+            payload === null ||
+            !("data" in payload)
+          ) {
+            throw new Error("Dashboard totals returned an invalid response.");
+          }
+          if ("configured" in payload && payload.configured === false) {
+            return null;
+          }
+          if (!Array.isArray(payload.data)) {
+            throw new Error("Dashboard totals returned an invalid record list.");
+          }
+          return payload.data.length;
         },
       ),
     )
       .then(([eventCount, projectCount, memberCount, galleryCount]) => {
         if (cancelled) return;
-        if (
-          eventCount === null &&
-          projectCount === null &&
-          memberCount === null &&
-          galleryCount === null
-        ) {
-          setBackendStatus("unconfigured");
-          return;
-        }
         setLiveCounts({
-          events: eventCount ?? events.length,
-          projects: projectCount ?? projects.length,
-          members: memberCount ?? team.length,
-          gallery: galleryCount ?? gallery.length,
+          events: eventCount,
+          projects: projectCount,
+          members: memberCount,
+          gallery: galleryCount,
         });
-        setBackendStatus("connected");
+        const hasConfiguredSource = [
+          eventCount,
+          projectCount,
+          memberCount,
+          galleryCount,
+        ].some((count) => count !== null);
+        setBackendStatus(hasConfiguredSource ? "connected" : "unconfigured");
       })
-      .catch(() => {
-        if (!cancelled) setBackendStatus("unconfigured");
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setBackendStatus("error");
+        setBackendError(
+          error instanceof Error
+            ? error.message
+            : "Unable to load dashboard totals.",
+        );
       });
 
     return () => {
@@ -176,11 +172,23 @@ export default function AdminDashboard() {
   };
 
   const overviewCards = [
-    { label: "Events", value: liveCounts.events, icon: "📅", sub: "Total entries" },
-    { label: "Projects", value: liveCounts.projects, icon: "🗂", sub: "Total entries" },
-    { label: "Members", value: liveCounts.members, icon: "👥", sub: "Verified team" },
-    { label: "Gallery", value: liveCounts.gallery, icon: "🖼", sub: "Media items" },
+    { label: "Events", value: liveCounts.events ?? "—", icon: "📅", sub: "Database records" },
+    { label: "Projects", value: liveCounts.projects ?? "—", icon: "🗂", sub: "Database records" },
+    { label: "Members", value: liveCounts.members ?? "—", icon: "👥", sub: "Database records" },
+    { label: "Gallery", value: liveCounts.gallery ?? "—", icon: "🖼", sub: "Database records" },
   ];
+  const analyticsValues = [
+    { label: "Events", value: liveCounts.events },
+    { label: "Projects", value: liveCounts.projects },
+    { label: "Team members", value: liveCounts.members },
+    { label: "Gallery items", value: liveCounts.gallery },
+  ];
+  const analyticsMaximum = Math.max(
+    1,
+    ...analyticsValues
+      .map((item) => item.value)
+      .filter((value): value is number => value !== null),
+  );
 
   return (
     <motion.div
@@ -209,10 +217,10 @@ export default function AdminDashboard() {
           delay: prefersReducedMotion ? 0 : 0.03,
           ease: motionEase,
         }}
-        className={`flex-shrink-0 ${sidebarOpen ? "w-56" : "w-16"} transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-r border-[rgba(20,125,204,0.08)] flex flex-col py-6`}
+        className={`w-full transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-b border-[rgba(20,125,204,0.08)] flex flex-col py-3 lg:flex-shrink-0 lg:border-b-0 lg:border-r lg:py-6 ${sidebarOpen ? "lg:w-56" : "lg:w-16"}`}
       >
         {/* Logo row */}
-        <div className={`flex items-center gap-3 px-4 mb-8 ${sidebarOpen ? "" : "justify-center"}`}>
+        <div className={`mb-3 flex items-center gap-3 px-4 lg:mb-8 ${sidebarOpen ? "" : "lg:justify-center"}`}>
           <div className="h-10 w-10 flex-shrink-0">
             <Image
               src="/images/vistas-acm-blue-logo-transparent.png"
@@ -235,7 +243,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 space-y-1 px-2">
+        <nav aria-label="Dashboard sections" className="flex max-w-full flex-1 gap-1 overflow-x-auto px-2 lg:block lg:space-y-1 lg:overflow-visible">
           {NAV.map((n, index) => (
             <motion.button
               key={n.id}
@@ -251,7 +259,7 @@ export default function AdminDashboard() {
               }}
               onClick={() => setTab(n.id)}
               aria-pressed={tab === n.id}
-              className={`relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 ${
+              className={`relative flex min-h-11 w-auto shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left transition-all duration-200 lg:w-full lg:gap-3 lg:py-2.5 ${
                 tab === n.id
                   ? "text-[#147DCC]"
                   : "text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)]"
@@ -269,16 +277,17 @@ export default function AdminDashboard() {
                 />
               )}
               <span className="relative z-10 flex-shrink-0 text-sm">{n.icon}</span>
-              {sidebarOpen && <span className="relative z-10 font-heading font-medium text-xs">{n.label}</span>}
+              {sidebarOpen && <span className="relative z-10 whitespace-nowrap font-heading font-medium text-xs">{n.label}</span>}
             </motion.button>
           ))}
         </nav>
 
         {/* Collapse toggle */}
-        <div className="px-2 mt-4 space-y-2">
+        <div className="mt-2 flex gap-2 px-2 lg:mt-4 lg:flex-col lg:space-y-2">
           <button
+            type="button"
             onClick={() => setSidebarOpen((v) => !v)}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)] transition-all duration-200"
+            className="hidden min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[#9B90A7] transition-all duration-200 hover:bg-[rgba(255,255,255,0.03)] hover:text-[#D5DEEA] lg:flex"
           >
             <span className="text-sm flex-shrink-0">{sidebarOpen ? "◀" : "▶"}</span>
             {sidebarOpen && <span className="font-mono text-[10px] uppercase tracking-wider">Collapse</span>}
@@ -286,17 +295,17 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#9B90A7] hover:text-red-400 hover:bg-[rgba(255,0,0,0.04)] transition-all duration-200"
+            className="flex min-h-11 flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-[#9B90A7] transition-all duration-200 hover:bg-[rgba(255,0,0,0.04)] hover:text-red-400 lg:w-full lg:flex-none"
           >
             <span className="text-sm flex-shrink-0">🚪</span>
             {sidebarOpen && <span className="font-mono text-[10px] uppercase tracking-wider">Sign Out</span>}
           </button>
-          {logoutError && <p role="alert" className="px-3 font-mono text-[9px] text-red-300">{logoutError}</p>}
+          {logoutError && <p role="alert" className="self-center px-3 font-mono text-[9px] text-red-300">{logoutError}</p>}
         </div>
       </motion.aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto">
+      <main className="min-w-0 flex-1 overflow-auto">
         {/* Top bar */}
         <motion.div
           initial={
@@ -309,7 +318,7 @@ export default function AdminDashboard() {
             duration: prefersReducedMotion ? 0 : motionDurations.fast,
             delay: prefersReducedMotion ? 0 : 0.04,
           }}
-          className="sticky top-0 z-30 bg-[rgba(7,6,16,0.9)] backdrop-blur-xl border-b border-[rgba(20,125,204,0.08)] px-8 py-4 flex items-center justify-between"
+          className="sticky top-0 z-30 flex items-center justify-between border-b border-[rgba(20,125,204,0.08)] bg-[rgba(7,6,16,0.9)] px-4 py-4 backdrop-blur-xl sm:px-8"
         >
           <div>
             <h1 className="font-heading font-semibold text-white text-sm">
@@ -318,12 +327,12 @@ export default function AdminDashboard() {
             <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">VISTAS ACM Control Panel</p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+            <div className={`h-1.5 w-1.5 rounded-full ${backendStatus === "connected" ? "bg-emerald-400" : backendStatus === "checking" ? "bg-amber-300" : "bg-red-400"}`} />
             <span className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">Admin</span>
           </div>
         </motion.div>
 
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
           <AnimatePresence mode="wait">
             {/* ── Overview ── */}
             {tab === "overview" && (
@@ -362,6 +371,62 @@ export default function AdminDashboard() {
                     </StaggerItem>
                   ))}
                 </StaggerGroup>
+
+                {backendStatus === "connected" && (
+                  <figure
+                    aria-labelledby="admin-content-inventory-title"
+                    className="glass-card rounded-2xl p-5 sm:p-6"
+                  >
+                    <figcaption className="mb-6">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+                        Analytics
+                      </p>
+                      <h3
+                        id="admin-content-inventory-title"
+                        className="mt-2 font-heading text-sm font-semibold text-white"
+                      >
+                        Live content inventory
+                      </h3>
+                    </figcaption>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      {analyticsValues.map(({ label, value }) => (
+                        <div key={label}>
+                          <div className="mb-2 flex items-center justify-between gap-3">
+                            <span className="font-body text-xs text-[#D5DEEA]">
+                              {label}
+                            </span>
+                            <span className="font-mono text-xs text-white">
+                              {value ?? "—"}
+                            </span>
+                          </div>
+                          <div
+                            aria-hidden="true"
+                            className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]"
+                          >
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{
+                                width:
+                                  value === null
+                                    ? "0%"
+                                    : `${Math.max(4, (value / analyticsMaximum) * 100)}%`,
+                              }}
+                              transition={{
+                                duration: prefersReducedMotion
+                                  ? 0
+                                  : motionDurations.reveal,
+                                ease: motionEase,
+                              }}
+                              className="h-full rounded-full bg-[#28B8FF]"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </figure>
+                )}
+
+                <ActivityLogFeed />
 
                 {/* Quick actions */}
                 <motion.div
@@ -416,12 +481,18 @@ export default function AdminDashboard() {
                       ? "Supabase connected"
                       : backendStatus === "checking"
                         ? "Checking backend"
-                        : "Backend configuration required"}
+                        : backendStatus === "error"
+                          ? "Backend data unavailable"
+                          : "Backend configuration required"}
                   </p>
                   <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">
                     {backendStatus === "connected"
                       ? "Live Supabase records are available to authorized administrators."
-                      : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migration."}
+                      : backendStatus === "checking"
+                        ? "Checking the configured content database."
+                        : backendStatus === "error"
+                          ? backendError
+                          : "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in the deployment environment, then apply the included SQL migrations."}
                   </p>
                 </motion.div>
               </DashboardPanel>
@@ -429,94 +500,29 @@ export default function AdminDashboard() {
 
             {/* ── Events ── */}
             {tab === "events" && (
-              <DashboardPanel
-                key="events"
-              >
-                {events.length === 0 ? (
-                  <EmptyState label="Events" />
-                ) : (
-                  <StaggerGroup className="space-y-3">
-                    {events.map((ev: Event) => (
-                      <StaggerItem key={ev.id}>
-                        <div className="glass-card rounded-2xl p-5 flex items-center justify-between">
-                          <div>
-                            <p className="font-heading font-semibold text-white text-sm">{ev.title}</p>
-                            <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mt-1">{ev.date}</p>
-                          </div>
-                        </div>
-                      </StaggerItem>
-                    ))}
-                  </StaggerGroup>
-                )}
+              <DashboardPanel key="events">
+                <ContentStudio table="events" />
               </DashboardPanel>
             )}
 
             {/* ── Projects ── */}
             {tab === "projects" && (
-              <DashboardPanel
-                key="projects"
-              >
-                {projects.length === 0 ? (
-                  <EmptyState label="Projects" />
-                ) : (
-                  <StaggerGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {projects.map((p: Project) => (
-                      <StaggerItem key={p.id}>
-                        <div className="glass-card rounded-2xl p-5">
-                        <p className="font-heading font-semibold text-white text-sm mb-2">{p.title}</p>
-                        <p className="font-body text-[#D5DEEA] text-xs">{p.description}</p>
-                        </div>
-                      </StaggerItem>
-                    ))}
-                  </StaggerGroup>
-                )}
+              <DashboardPanel key="projects">
+                <ContentStudio table="projects" />
               </DashboardPanel>
             )}
 
             {/* ── Team ── */}
             {tab === "team" && (
-              <DashboardPanel
-                key="team"
-              >
-                <StaggerGroup className="space-y-3">
-                  {team.map((m) => (
-                    <StaggerItem key={m.id}>
-                      <div className="glass-card rounded-2xl p-5 flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-heading font-bold text-sm text-[#147DCC] flex-shrink-0">
-                          {m.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-heading font-semibold text-white text-sm">{m.name}</p>
-                          <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{m.role}</p>
-                        </div>
-                        <span className="px-3 py-1 rounded-lg bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">
-                          {m.department}
-                        </span>
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerGroup>
+              <DashboardPanel key="team">
+                <ContentStudio table="team_members" />
               </DashboardPanel>
             )}
 
             {/* ── Gallery ── */}
             {tab === "gallery" && (
-              <DashboardPanel
-                key="gallery"
-              >
-                {gallery.length === 0 ? (
-                  <EmptyState label="Gallery" />
-                ) : (
-                  <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                    {gallery.map((g: GalleryItem) => (
-                      <StaggerItem key={g.id}>
-                        <div className="glass-card rounded-xl p-3 aspect-square flex items-center justify-center">
-                          <p className="font-mono text-[10px] text-[#9B90A7]">{g.caption}</p>
-                        </div>
-                      </StaggerItem>
-                    ))}
-                  </StaggerGroup>
-                )}
+              <DashboardPanel key="gallery">
+                <ContentStudio table="gallery_items" />
               </DashboardPanel>
             )}
 
@@ -529,10 +535,8 @@ export default function AdminDashboard() {
             )}
 
             {tab === "memberships" && (
-              <DashboardPanel
-                key="memberships"
-              >
-                <EmptyState label="Membership registrations" />
+              <DashboardPanel key="memberships">
+                <MembershipManager />
               </DashboardPanel>
             )}
           </AnimatePresence>

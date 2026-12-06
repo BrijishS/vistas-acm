@@ -8,8 +8,8 @@ A premium, production-ready website for the VISTAS ACM Student Chapter at Vels I
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion + GSAP |
-| Intro animation | GSAP atmospheric reveal |
+| Animation | Framer Motion with shared timing and reduced-motion support |
+| Campus intro | Native HTML video with a 7-second maximum |
 | Smooth Scroll | Lenis |
 | Fonts | Space Grotesk, Sora, Inter, IBM Plex Mono |
 
@@ -30,6 +30,8 @@ vistas-acm/
 │   ├── admin/              # Server-authenticated admin tools
 │   └── api/admin/          # Admin session endpoints
 ├── components/
+│   ├── admin/             # Authenticated content and membership management
+│   ├── hooks/             # Shared client-side content loading
 │   ├── intro/              # Atmospheric intro animation
 │   ├── layout/             # Navbar, Footer
 │   ├── pages/              # Full page components
@@ -38,7 +40,7 @@ vistas-acm/
 │   └── ui/                 # Reusable UI (atmospheric backgrounds, Animated)
 ├── data/                   # Content data files (TypeScript)
 │   ├── chapter.ts          # Verified ACM chapter info
-│   ├── team.ts             # 10 real team members
+│   ├── team.ts             # Verified team profiles and directory
 │   ├── domains.ts          # 6 technical domains
 │   ├── events.ts           # Events (populate as confirmed)
 │   ├── projects.ts         # Projects (populate as confirmed)
@@ -72,61 +74,34 @@ npm start
 
 ## 📝 Adding Content
 
-### Add an Event
-Edit `data/events.ts`:
-```ts
-{
-  id: "event-001",
-  title: "Workshop Name",
-  description: "...",
-  date: "December 15, 2025",
-  venue: "VISTAS Campus",
-  type: "upcoming",
-  tags: ["Workshop"],
-}
-```
+### Manage chapter content
 
-### Add a Project
-Edit `data/projects.ts`:
-```ts
-{
-  id: "project-001",
-  title: "Project Name",
-  description: "...",
-  techStack: ["React", "Python"],
-  githubUrl: "https://github.com/...",
-}
-```
+After configuring Supabase and applying the migrations, sign in at `/admin` to
+create, edit, publish, and remove events, projects, team profiles, and gallery
+items. Media fields accept an HTTPS URL or a path to an asset already stored in
+`public/`; a media-upload service is not configured. The Team tab can import the
+existing verified directory into Supabase before new profiles are added.
 
-### Add a Gallery Image
-Edit `data/gallery.ts`:
-```ts
-{
-  id: "gallery-001",
-  src: "/images/gallery/photo.jpg",
-  alt: "Description",
-  caption: "Event Name",
-  category: "Workshops",
-}
-```
-Place images in `public/images/gallery/`.
+Membership registrations are saved through the server-side membership API and
+can be reviewed and assigned a pending, accepted, or rejected status in the
+admin dashboard. The service-role key must never be exposed to the browser.
 
-### Add a Team Member Photo
-1. Add photo to `public/images/team/`
-2. Set `image: "/images/team/member.jpg"` in `data/team.ts`
+The Contact form opens a prefilled draft to the verified faculty contact in the
+visitor's email application. It does not send or store a message through the
+website.
 
 ## 🎨 Design System
 
 | Token | Value |
 |---|---|
-| Background | `#070610` |
-| Deep surface | `#0B0815` |
-| Surface | `#110D20` |
-| Raised surface | `#1A1230` |
-| Violet | `#9B5CFF` |
-| Magenta | `#EA2FFF` |
-| Text | `#F6F3FA` |
-| Muted | `#A69AB5` |
+| Background | `#080B12` |
+| Deep surface | `#070B12` |
+| Surface | `#101B2B` |
+| Raised surface | `#13243A` |
+| ACM blue | `#147DCC` |
+| Cyan accent | `#28B8FF` |
+| Text | `#F8F7FF` |
+| Muted | `#B7C7DA` |
 | Display / heading / body | Sora / Space Grotesk / Inter |
 
 ## 📰 Newsroom
@@ -143,20 +118,23 @@ configured. It does not create sample or fabricated chapter updates.
 
 ## ✅ Features
 
-- [x] Atmospheric intro reveal animated with GSAP
-- [x] Skip intro / session memory (no repeat on page reload)
+- [x] Campus video intro capped at 7 seconds, with skip and Escape controls
+- [x] VISTAS ACM logo can replay the campus intro
 - [x] Responsive design (mobile / tablet / desktop)
 - [x] Smooth scroll (Lenis)
 - [x] Shared Framer Motion timing, reduced-motion-aware reveals, and staggered admin dashboard transitions
 - [x] Animated homepage sections with scroll triggers
 - [x] Interactive domains explorer
-- [x] Team directory with bio modal
+- [x] Team directory with member profiles and verified local roster fallback
 - [x] Gallery lightbox and category filter when images are published
-- [x] Contact form with native validation (client-side demo; message delivery is not configured)
+- [x] Events, projects, team, and gallery read published Supabase content when configured
+- [x] Admin content management for events, projects, team, and gallery
+- [x] Membership registration review and status updates for authorized admins
+- [x] Recent activity feed and live content inventory when Supabase is configured
+- [x] Contact form validates fields and opens a clearly identified email draft
 - [x] Server-verified admin sign-in and protected content APIs
 - [x] Supabase-backed newsroom drafts, publishing, and scheduling (requires project configuration)
 - [x] Reduced-motion support
-- [x] Zero TypeScript errors
 - [x] Ready for Vercel deployment
 
 ## 📧 Chapter Info

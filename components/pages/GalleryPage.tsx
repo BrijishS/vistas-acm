@@ -7,11 +7,23 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
-import { galleryItems } from "@/data/gallery";
+import { galleryItems as fallbackGalleryItems } from "@/data/gallery";
 import { FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicGalleryItem } from "@/lib/public-content";
 
 export default function GalleryPage() {
+  const {
+    records: galleryItems,
+    loading,
+    error,
+    configured,
+  } = usePublicContent(
+    "gallery_items",
+    fallbackGalleryItems,
+    mapPublicGalleryItem,
+  );
   const categories = ["All moments", ...Array.from(new Set(galleryItems.map((g) => g.category)))];
   const [activeCategory, setActiveCategory] = useState("All moments");
   const [lightboxId, setLightboxId] = useState<string | null>(null);
@@ -21,7 +33,7 @@ export default function GalleryPage() {
       activeCategory === "All moments"
         ? galleryItems
         : galleryItems.filter((g) => g.category === activeCategory),
-    [activeCategory],
+    [activeCategory, galleryItems],
   );
   const lightboxIndex = filtered.findIndex((item) => item.id === lightboxId);
   const lightbox = lightboxIndex < 0 ? null : filtered[lightboxIndex];
@@ -104,6 +116,17 @@ export default function GalleryPage() {
             </span>
           </div>
 
+          {error && (
+            <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
+              Published gallery items could not be refreshed. Showing the available local content.
+            </p>
+          )}
+          {configured === false && galleryItems.length === 0 && (
+            <p role="status" className="mb-6 font-body text-sm text-[#B7C7DA]">
+              Publishing gallery items requires the Supabase content service to be configured.
+            </p>
+          )}
+
           {categories.length > 1 && (
             <div className="flex flex-wrap gap-2 mb-8">
               {categories.map((cat) => (
@@ -126,7 +149,11 @@ export default function GalleryPage() {
             </div>
           )}
 
-          {filtered.length === 0 ? (
+          {loading && galleryItems.length === 0 ? (
+            <p role="status" className="py-12 text-center font-body text-sm text-[#B7C7DA]">
+              Checking for published photographs…
+            </p>
+          ) : filtered.length === 0 ? (
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
                 <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">

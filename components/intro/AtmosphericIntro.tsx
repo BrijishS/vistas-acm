@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 
-const INTRO_DURATION_MS = 11000;
+const INTRO_DURATION_MS = 7000;
 
 export default function AtmosphericIntro({
   onComplete,
@@ -157,39 +157,6 @@ export default function AtmosphericIntro({
             sizes="100vw"
             className="intro-campus-poster"
           />
-        ) : !campusVideoSrc ? (
-          <div className="intro-campus-placeholder">
-            <div className="intro-placeholder-frame">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 48 36"
-                fill="none"
-                className="h-9 w-12"
-              >
-                <rect
-                  x="1"
-                  y="1"
-                  width="46"
-                  height="34"
-                  rx="3"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeDasharray="3 3"
-                />
-                <path
-                  d="M17 22.5 22 17l4 4 3-3 5 6.5H14l3-2Z"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinejoin="round"
-                />
-                <circle cx="18" cy="12" r="2" fill="currentColor" />
-              </svg>
-            </div>
-            <span className="intro-placeholder-title">VISTAS PALLAVARAM</span>
-            <span className="intro-placeholder-copy">
-              Authentic campus footage placeholder
-            </span>
-          </div>
         ) : null}
       </div>
       {campusVideoSrc && (
@@ -212,7 +179,7 @@ export default function AtmosphericIntro({
             finishRef.current?.();
           }}
           onTimeUpdate={(event) => {
-            if (event.currentTarget.currentTime >= 11) {
+            if (event.currentTarget.currentTime >= INTRO_DURATION_MS / 1000) {
               finishRef.current?.();
             }
           }}
@@ -227,9 +194,7 @@ export default function AtmosphericIntro({
             <span className="intro-campus-caption-divider" />
             <span>CHENNAI</span>
           </>
-        ) : (
-          <span>Authentic campus footage awaiting approval</span>
-        )}
+        ) : null}
       </div>
 
       <div className="intro-brand-lockup" aria-hidden="true">

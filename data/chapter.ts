@@ -11,8 +11,6 @@ export const chapterInfo = {
   
   contact: {
     faculty: "nudayakumar.se@vistas.ac.in",
-    email: "To be confirmed",
-    location: "To be confirmed",
   },
   
   social: {

@@ -43,6 +43,7 @@ const mobileLinks = [
   moreLinks[2],
   primaryLinks[4],
   moreLinks[3],
+  moreLinks[4],
   primaryLinks[5],
   primaryLinks[6],
   moreLinks[5],
@@ -234,7 +235,7 @@ export default function Navbar() {
         aria-label="Primary navigation"
         inert={!navbarVisible}
       >
-        <div className="mx-auto flex w-[calc(100%-2rem)] max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 max-[359px]:gap-x-2 max-[359px]:px-2 sm:px-5 2xl:flex-nowrap 2xl:gap-4">
+        <div className="mx-auto flex w-[calc(100%-2rem)] max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 max-[359px]:gap-x-2 max-[359px]:px-2 sm:px-5 xl:flex-nowrap xl:gap-4">
           <Link
             href="/"
             aria-label="Replay the VISTAS ACM introduction and go to home"
@@ -248,7 +249,6 @@ export default function Navbar() {
               width={442}
               height={374}
               sizes="(min-width: 640px) 44px, 40px"
-              priority
               className="h-10 w-10 shrink-0 object-contain max-[359px]:h-8 max-[359px]:w-8 sm:h-11 sm:w-11"
             />
             <span className="flex flex-col leading-none">
@@ -261,7 +261,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <ul className="order-3 flex w-full flex-nowrap items-center justify-between gap-0.5 py-1 sm:gap-1 sm:py-1.5 2xl:order-2 2xl:w-auto 2xl:gap-0.5 2xl:py-0">
+          <ul className="order-3 hidden w-full flex-nowrap items-center justify-between gap-0.5 py-1 sm:gap-1 sm:py-1.5 xl:order-2 xl:flex xl:w-auto xl:gap-0.5 xl:py-0">
             {primaryLinks.map((link) => {
               const isActive = isRouteActive(pathname, link.href);
 
@@ -274,7 +274,7 @@ export default function Navbar() {
                       setMoreOpen(false);
                     }}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] 2xl:px-2.5 2xl:text-[10px] 2xl:tracking-[0.12em] ${
+                    className={`relative whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] xl:px-2.5 xl:text-[10px] xl:tracking-[0.12em] ${
                       isActive ? "text-[#A7DFFF]" : "text-[#D5DEEA]"
                     }`}
                   >
@@ -288,7 +288,7 @@ export default function Navbar() {
                             : { type: "spring", stiffness: 520, damping: 38 }
                         }
                         aria-hidden="true"
-                        className="absolute inset-x-1 bottom-0 h-px bg-[#28B8FF] shadow-[0_0_8px_rgba(40,184,255,0.35)] 2xl:inset-x-2.5"
+                        className="absolute inset-x-1 bottom-0 h-px bg-[#28B8FF] shadow-[0_0_8px_rgba(40,184,255,0.35)] xl:inset-x-2.5"
                       />
                     )}
                   </Link>
@@ -322,7 +322,7 @@ export default function Navbar() {
                     focusFirstMoreLink();
                   }
                 }}
-                className={`relative flex cursor-pointer items-center gap-0.5 whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:gap-1 sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] 2xl:px-2.5 2xl:text-[10px] 2xl:tracking-[0.12em] ${
+                className={`relative flex cursor-pointer items-center gap-0.5 whitespace-nowrap px-0 py-1 font-mono text-[8px] uppercase tracking-[0.04em] transition-colors hover:text-[#7DD3FC] sm:gap-1 sm:px-1.5 sm:py-2 sm:text-[9px] sm:tracking-[0.1em] xl:px-2.5 xl:text-[10px] xl:tracking-[0.12em] ${
                   isMoreActive ? "text-[#A7DFFF]" : "text-[#D5DEEA]"
                 }`}
               >
@@ -344,7 +344,7 @@ export default function Navbar() {
                         : { type: "spring", stiffness: 520, damping: 38 }
                     }
                     aria-hidden="true"
-                    className="absolute inset-x-1 bottom-0 h-px bg-[#28B8FF] shadow-[0_0_8px_rgba(40,184,255,0.35)] 2xl:inset-x-2.5"
+                    className="absolute inset-x-1 bottom-0 h-px bg-[#28B8FF] shadow-[0_0_8px_rgba(40,184,255,0.35)] xl:inset-x-2.5"
                   />
                 )}
               </button>
@@ -396,7 +396,7 @@ export default function Navbar() {
             </li>
           </ul>
 
-          <div className="order-2 flex shrink-0 items-center gap-2 max-[359px]:gap-1 sm:gap-3 2xl:order-3">
+          <div className="order-2 flex shrink-0 items-center gap-2 max-[359px]:gap-1 sm:gap-3 xl:order-3">
             <Link
               href="/#membership"
               onClick={() => setMoreOpen(false)}
@@ -407,7 +407,7 @@ export default function Navbar() {
             <button
               ref={mobileMenuButtonRef}
               type="button"
-              className="rounded-lg border border-[rgba(200,197,213,0.12)] bg-white/[0.03] p-2 text-[#D5DEEA] transition-colors hover:bg-white/[0.06] hover:text-[#7DD3FC] max-[359px]:p-1.5 2xl:hidden"
+              className="rounded-lg border border-[rgba(200,197,213,0.12)] bg-white/[0.03] p-2 text-[#D5DEEA] transition-colors hover:bg-white/[0.06] hover:text-[#7DD3FC] max-[359px]:p-1.5 xl:hidden"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
@@ -450,7 +450,7 @@ export default function Navbar() {
               duration: prefersReducedMotion ? 0 : 0.2,
               ease: "easeOut",
             }}
-            className="glass fixed inset-0 z-40 flex flex-col overflow-y-auto px-6 pb-8 pt-24 2xl:hidden"
+            className="glass fixed inset-0 z-40 flex flex-col overflow-y-auto px-6 pb-8 pt-24 xl:hidden"
           >
             <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
               {mobileLinks.map((link, index) => (

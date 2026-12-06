@@ -2,10 +2,17 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { projects } from "@/data/projects";
+import { projects as fallbackProjects } from "@/data/projects";
 import { FadeUp } from "@/components/ui/Animated";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicProject } from "@/lib/public-content";
 
 export default function ProjectsSection() {
+  const { records: projects } = usePublicContent(
+    "projects",
+    fallbackProjects,
+    mapPublicProject,
+  );
   const featured = projects.slice(0, 3);
 
   return (

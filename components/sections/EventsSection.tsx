@@ -2,10 +2,17 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { events } from "@/data/events";
+import { events as fallbackEvents } from "@/data/events";
 import { FadeUp } from "@/components/ui/Animated";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicEvent } from "@/lib/public-content";
 
 export default function EventsSection() {
+  const { records: events } = usePublicContent(
+    "events",
+    fallbackEvents,
+    mapPublicEvent,
+  );
   const featured = events.slice(0, 3);
 
   return (

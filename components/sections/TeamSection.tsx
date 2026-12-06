@@ -3,9 +3,16 @@
 import Link from "next/link";
 import { teamDirectoryMembers } from "@/data/team";
 import { FadeUp } from "@/components/ui/Animated";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicTeamMember } from "@/lib/public-content";
 
 export default function TeamSection() {
-  const featured = teamDirectoryMembers.slice(0, 4);
+  const { records: members, loading } = usePublicContent(
+    "team_members",
+    teamDirectoryMembers,
+    mapPublicTeamMember,
+  );
+  const featured = members.slice(0, 4);
 
   return (
     <section id="team" className="py-28 sm:py-36 bg-[#080B12] relative overflow-hidden">
@@ -27,32 +34,68 @@ export default function TeamSection() {
           </FadeUp>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {featured.map((member, i) => (
-            <FadeUp key={member.id} delay={i * 0.08}>
-              <div className="glass-card rounded-2xl p-5 group hover:-translate-y-1 transition-transform duration-300">
-                <div className="w-14 h-14 rounded-xl bg-[rgba(20,125,204,0.08)] border border-[rgba(20,125,204,0.15)] flex items-center justify-center mb-4 group-hover:border-[rgba(20,125,204,0.4)] transition-colors duration-300">
-                  <span className="font-heading font-bold text-xl text-[#147DCC]">{member.name.charAt(0)}</span>
-                </div>
-                <h3 className="font-heading font-semibold text-white text-sm leading-tight mb-1">{member.name}</h3>
-                <p className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest mb-1">{member.role}</p>
-                <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">{member.department}</p>
-                {member.linkedin && (
-                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 font-mono text-[9px] text-[#AEBBCD] hover:text-[#147DCC] transition-colors uppercase tracking-widest">
-                    LinkedIn ↗
-                  </a>
-                )}
-              </div>
-            </FadeUp>
-          ))}
-        </div>
-
-        <FadeUp delay={0.3}>
-          <p className="mt-6 font-mono text-[10px] text-[#AEBBCD] text-center">
-            + {teamDirectoryMembers.length - featured.length} more members →{" "}
-            <Link href="/team" className="text-[#147DCC] hover:text-white transition-colors">see all</Link>
+        {loading ? (
+          <p role="status" className="text-sm text-[#B7C7DA]">
+            Loading the published team directory…
           </p>
-        </FadeUp>
+        ) : featured.length > 0 ? (
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {featured.map((member, i) => (
+              <FadeUp key={member.id} delay={i * 0.08}>
+                <div className="glass-card group rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(20,125,204,0.15)] bg-[rgba(20,125,204,0.08)] transition-colors duration-300 group-hover:border-[rgba(20,125,204,0.4)]">
+                    <span className="font-heading text-xl font-bold text-[#147DCC]">
+                      {member.name.charAt(0)}
+                    </span>
+                  </div>
+                  <h3 className="mb-1 font-heading text-sm font-semibold leading-tight">
+                    <Link
+                      href={`/team/${member.id}`}
+                      className="text-white transition-colors hover:text-[#7DD3FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+                    >
+                      {member.name}
+                    </Link>
+                  </h3>
+                  <p className="mb-1 font-mono text-[9px] uppercase tracking-widest text-[#147DCC]">
+                    {member.role}
+                  </p>
+                  <p className="font-mono text-[9px] uppercase tracking-widest text-[#AEBBCD]">
+                    {member.department}
+                  </p>
+                  <Link
+                    href={`/team/${member.id}`}
+                    className="mt-3 inline-flex min-h-11 items-center font-mono text-[9px] uppercase tracking-widest text-[#7DD3FC] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+                  >
+                    View profile ↗
+                  </Link>
+                  {member.linkedin && (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest text-[#AEBBCD] transition-colors hover:text-[#147DCC]"
+                    >
+                      LinkedIn ↗
+                    </a>
+                  )}
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+        ) : (
+          <p role="status" className="text-sm text-[#B7C7DA]">
+            No team profiles have been published yet.
+          </p>
+        )}
+
+        {members.length > featured.length && (
+          <FadeUp delay={0.3}>
+            <p className="mt-6 font-mono text-[10px] text-[#AEBBCD] text-center">
+              + {members.length - featured.length} more members →{" "}
+              <Link href="/team" className="text-[#147DCC] hover:text-white transition-colors">see all</Link>
+            </p>
+          </FadeUp>
+        )}
       </div>
     </section>
   );

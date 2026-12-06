@@ -6,6 +6,7 @@ import {
 } from "@/app/admin/auth";
 import { getSupabaseAdminClient } from "@/lib/supabase";
 import { validateAnnouncementRecord } from "@/lib/news";
+import { validateAdminContentRecord } from "@/lib/admin-content";
 
 const TABLES = new Set([
   "team_members",
@@ -85,10 +86,14 @@ export async function GET(
     );
   }
 
-  const { data, error } = await supabase
+  let query = supabase
     .from(table)
     .select("*")
     .order("created_at", { ascending: false });
+  if (table === "activity_logs") {
+    query = query.limit(10);
+  }
+  const { data, error } = await query;
 
   if (error) {
     console.error(`Could not load ${table}:`, error.message);
@@ -132,6 +137,11 @@ export async function POST(
     }
     if (typeof record.title === "string") {
       record.title = record.title.trim();
+    }
+  } else {
+    const validationError = validateAdminContentRecord(table, record, "create");
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
   }
 
@@ -196,6 +206,11 @@ export async function PATCH(
       return NextResponse.json({ error: validationError }, { status: 400 });
     }
     if (typeof record.title === "string") record.title = record.title.trim();
+  } else {
+    const validationError = validateAdminContentRecord(table, record, "update");
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
+    }
   }
   const source = payload as Record<string, unknown>;
   const id = source.id;

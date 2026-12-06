@@ -195,7 +195,7 @@ export default function MembershipSection() {
                     </div>
                     <h3 className="font-heading font-semibold text-white text-xl mb-3">Registration Received!</h3>
                     <p className="font-body text-[#D5DEEA] text-sm leading-relaxed mb-8">
-                      Thank you for your interest in VISTAS ACM. We&apos;ll reach out to you at your registered email shortly.
+                      Thank you for your interest in VISTAS ACM. The chapter team can review your registration in the admin dashboard.
                     </p>
                     <button
                       onClick={reset}

@@ -3,13 +3,21 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { events, Event } from "@/data/events";
+import { events as fallbackEvents, type Event } from "@/data/events";
 import { FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicEvent } from "@/lib/public-content";
 
 type Filter = "all" | "upcoming" | "past";
 
 export default function EventsPage() {
+  const {
+    records: events,
+    loading,
+    error,
+    configured,
+  } = usePublicContent("events", fallbackEvents, mapPublicEvent);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
@@ -71,6 +79,16 @@ export default function EventsPage() {
       {/* Filter + listing */}
       <section className="py-20 sm:py-24 bg-[#080B12]">
         <div className="max-w-6xl mx-auto px-6">
+          {error && (
+            <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
+              Published events could not be refreshed. Showing the available local content.
+            </p>
+          )}
+          {configured === false && events.length === 0 && (
+            <p role="status" className="mb-6 font-body text-sm text-[#B7C7DA]">
+              Publishing events requires the Supabase content service to be configured.
+            </p>
+          )}
           <div className="mb-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div>
               <h2 className="font-heading font-semibold text-xl text-white">Explore the program.</h2>
@@ -109,7 +127,11 @@ export default function EventsPage() {
             </div>
           </div>
 
-          {filtered.length === 0 ? (
+          {loading && events.length === 0 ? (
+            <p role="status" className="py-12 text-center font-body text-sm text-[#B7C7DA]">
+              Checking for published events…
+            </p>
+          ) : filtered.length === 0 ? (
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
                 <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">

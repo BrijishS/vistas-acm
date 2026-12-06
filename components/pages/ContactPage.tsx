@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { FadeUp } from "@/components/ui/Animated";
+import { buildContactMailto } from "@/lib/contact";
 
 const interests = [
   "AI & Machine Learning",
@@ -11,18 +12,22 @@ const interests = [
   "Emerging Tech",
 ];
 
-type FormState = "idle" | "sending" | "success" | "error";
+type FormState = "idle" | "draft-requested";
+
+const contactFields = [
+  { key: "name", label: "Name", type: "text", placeholder: "Your full name", required: true },
+  { key: "email", label: "College Email", type: "email", placeholder: "you@college.edu", required: true },
+  { key: "branchYear", label: "Branch & Year", type: "text", placeholder: "CSE, 2nd year", required: false },
+] as const;
 
 export default function ContactPage() {
   const [formState, setFormState] = useState<FormState>("idle");
   const [form, setForm] = useState({ name: "", email: "", branchYear: "", interest: "", message: "" });
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormState("sending");
-    // Simulate submission — connect to Supabase/API in future
-    await new Promise((r) => setTimeout(r, 1200));
-    setFormState("success");
+    window.location.href = buildContactMailto(form);
+    setFormState("draft-requested");
   };
 
   return (
@@ -58,9 +63,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { label: "Faculty Email", value: "nudayakumar.se@vistas.ac.in", href: "mailto:nudayakumar.se@vistas.ac.in", note: "Faculty coordinator contact" },
-                { label: "Chapter Email", value: "To be confirmed", href: undefined, note: "Official chapter email coming soon" },
                 { label: "Instagram", value: "@vistas_acm", href: "https://www.instagram.com/vistas_acm/", note: "Follow us for updates" },
-                { label: "Location", value: "To be confirmed", href: undefined, note: "Campus location details coming soon" },
               ].map((item, i) => (
                 <FadeUp key={item.label} delay={i * 0.1}>
                   <div className="glass-card rounded-xl p-5 h-full min-h-[138px] flex flex-col">
@@ -81,44 +84,38 @@ export default function ContactPage() {
 
           {/* Right: form */}
           <FadeUp delay={0.2}>
-            {formState === "success" ? (
-              <div role="status" className="contact-success-card glass-card rounded-2xl p-8 sm:p-10 text-center">
-                <div className="w-14 h-14 mx-auto mb-6 rounded-xl border border-[rgba(20,125,204,0.4)] flex items-center justify-center">
-                  <span className="text-[#147DCC] text-2xl">✓</span>
-                </div>
-                <h3 className="font-heading font-semibold text-2xl text-white mb-3">Message received.</h3>
-                <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">
-                  Thank you for reaching out to VISTAS ACM. We&apos;ll get back to you as soon as possible.
+            <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-5 sm:p-8 lg:p-9 flex flex-col gap-5">
+              <div>
+                <h3 className="font-heading font-semibold text-xl text-white">Write to the chapter</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-[#D5DEEA]">
+                  This form opens a draft in your email app. Your message is not sent or stored by this website.
                 </p>
-                <button
-                  onClick={() => { setFormState("idle"); setForm({ name: "", email: "", branchYear: "", interest: "", message: "" }); }}
-                  className="mt-6 font-mono text-xs text-[#147DCC] hover:text-white transition-colors uppercase tracking-widest"
-                >
-                  Send another →
-                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-5 sm:p-8 lg:p-9 flex flex-col gap-5">
-                {[
-                  { key: "name", label: "Name", type: "text", placeholder: "Your full name", required: true },
-                  { key: "email", label: "College Email", type: "email", placeholder: "you@college.edu", required: true },
-                  { key: "branchYear", label: "Branch & Year", type: "text", placeholder: "CSE, 2nd year", required: false },
-                ].map((field, index) => (
-                  <FadeUp key={field.key} delay={index * 0.045} className="w-full">
-                    <div>
-                      <label htmlFor={`contact-${field.key}`} className="font-mono text-[9px] text-[#D5DEEA] uppercase tracking-widest block mb-2">{field.label}</label>
-                      <input
-                        id={`contact-${field.key}`}
-                        type={field.type}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        value={form[field.key as keyof typeof form]}
-                        onChange={(e) => setForm((f) => ({ ...f, [field.key]: e.target.value }))}
-                        className="w-full min-h-12 bg-[#101B2B] border border-[rgba(200,197,213,0.16)] rounded-xl px-4 py-3 font-body text-sm text-[#F8F7FF] placeholder-[#B7C7DA] focus:outline-none focus:border-[rgba(20,125,204,0.7)] focus:bg-[#13243A] transition-colors"
-                      />
-                    </div>
-                  </FadeUp>
-                ))}
+              {formState === "draft-requested" && (
+                <p role="status" className="rounded-xl border border-[#7DD3FC]/20 bg-[#7DD3FC]/[0.05] px-4 py-3 font-body text-sm text-[#D5DEEA]">
+                  Your email app should open with a draft. Press Send there to deliver it. If it did not open, email{" "}
+                  <a className="text-[#7DD3FC] underline" href="mailto:nudayakumar.se@vistas.ac.in">
+                    nudayakumar.se@vistas.ac.in
+                  </a>.
+                </p>
+              )}
+              {contactFields.map((field, index) => (
+                <FadeUp key={field.key} delay={index * 0.045} className="w-full">
+                  <div>
+                    <label htmlFor={`contact-${field.key}`} className="font-mono text-[9px] text-[#D5DEEA] uppercase tracking-widest block mb-2">{field.label}</label>
+                    <input
+                      id={`contact-${field.key}`}
+                      type={field.type}
+                      required={field.required}
+                      maxLength={field.key === "name" ? 120 : field.key === "email" ? 254 : 100}
+                      placeholder={field.placeholder}
+                      value={form[field.key]}
+                      onChange={(e) => setForm((f) => ({ ...f, [field.key]: e.target.value }))}
+                      className="w-full min-h-12 bg-[#101B2B] border border-[rgba(200,197,213,0.16)] rounded-xl px-4 py-3 font-body text-sm text-[#F8F7FF] placeholder-[#B7C7DA] focus:outline-none focus:border-[rgba(20,125,204,0.7)] focus:bg-[#13243A] transition-colors"
+                    />
+                  </div>
+                </FadeUp>
+              ))}
 
                 <FadeUp delay={0.14} className="w-full">
                   <div>
@@ -143,6 +140,7 @@ export default function ContactPage() {
                     <textarea
                       id="contact-message"
                       rows={4}
+                      required
                       maxLength={2000}
                       placeholder="Tell us what you're interested in..."
                       value={form.message}
@@ -155,16 +153,12 @@ export default function ContactPage() {
                 <FadeUp delay={0.22} className="w-full">
                   <button
                     type="submit"
-                    disabled={formState === "sending"}
                     className="mt-2 px-6 py-3.5 rounded-xl bg-[#147DCC] hover:bg-[#28B8FF] text-[#080B12] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_20px_rgba(20,125,204,0.4)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
-                    {formState === "sending" ? (
-                      <><div className="w-3.5 h-3.5 border-2 border-[#080B12]/30 border-t-[#080B12] rounded-full animate-spin" /> Sending...</>
-                    ) : "Join the chapter ↗"}
+                    Open email draft ↗
                   </button>
                 </FadeUp>
-              </form>
-            )}
+            </form>
           </FadeUp>
         </div>
       </section>

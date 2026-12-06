@@ -3,12 +3,20 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { projects } from "@/data/projects";
+import { projects as fallbackProjects } from "@/data/projects";
 import { FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import Link from "next/link";
+import { usePublicContent } from "@/components/hooks/usePublicContent";
+import { mapPublicProject } from "@/lib/public-content";
 
 export default function ProjectsPage() {
+  const {
+    records: projects,
+    loading,
+    error,
+    configured,
+  } = usePublicContent("projects", fallbackProjects, mapPublicProject);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -78,6 +86,16 @@ export default function ProjectsPage() {
 
       <section className="py-20 sm:py-24 bg-[#080B12]">
         <div className="max-w-6xl mx-auto px-6">
+          {error && (
+            <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
+              Published projects could not be refreshed. Showing the available local content.
+            </p>
+          )}
+          {configured === false && projects.length === 0 && (
+            <p role="status" className="mb-6 font-body text-sm text-[#B7C7DA]">
+              Publishing projects requires the Supabase content service to be configured.
+            </p>
+          )}
           {projects.length > 0 && (
             <div className="mb-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
@@ -121,7 +139,11 @@ export default function ProjectsPage() {
             </div>
           )}
 
-          {projects.length === 0 ? (
+          {loading && projects.length === 0 ? (
+            <p role="status" className="py-12 text-center font-body text-sm text-[#B7C7DA]">
+              Checking for published projects…
+            </p>
+          ) : projects.length === 0 ? (
             <FadeUp>
               <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
                 <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
