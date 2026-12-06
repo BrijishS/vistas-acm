@@ -29,6 +29,7 @@ export default function AtmosphericIntro({
   const completeRef = useRef(onComplete);
   const finishRef = useRef<(() => void) | null>(null);
   const [campusVideoPlaying, setCampusVideoPlaying] = useState(false);
+  const [campusVideoReady, setCampusVideoReady] = useState(false);
   const prefersReducedMotion = useReducedMotion() === true;
 
   useEffect(() => {
@@ -44,12 +45,12 @@ export default function AtmosphericIntro({
       prefersReducedMotion ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canPlayCampusVideo =
-      Boolean(campusVideoSrc && campusPosterSrc && campusVideo) &&
+      Boolean(campusVideoSrc && campusVideo) &&
       !reducedMotion &&
       window.matchMedia("(min-width: 768px)").matches;
     const campusDuration = canPlayCampusVideo
       ? 3
-      : campusPosterSrc
+      : campusPosterSrc || campusVideoSrc
         ? 1.6
         : 1.2;
     const universityStart = campusDuration;
@@ -98,13 +99,18 @@ export default function AtmosphericIntro({
       };
     }
 
+    if (campusVideo && campusVideoSrc) {
+      campusVideo.src = campusVideoSrc;
+      campusVideo.load();
+    }
+
     const handlePlayFailure = (error: unknown) => {
       setCampusVideoPlaying(false);
       if (error instanceof DOMException && error.name === "NotAllowedError") {
         return;
       }
       console.error(
-        "Campus video playback failed; the supplied poster remains visible.",
+        "Campus video playback failed; the available fallback remains visible.",
         error,
       );
     };
@@ -236,8 +242,6 @@ export default function AtmosphericIntro({
       );
 
       if (canPlayCampusVideo && campusVideo && campusVideoSrc) {
-        campusVideo.src = campusVideoSrc;
-        campusVideo.load();
         void campusVideo.play().catch(handlePlayFailure);
       }
     }
@@ -335,23 +339,25 @@ export default function AtmosphericIntro({
           </div>
         )}
       </div>
-      {campusVideoSrc && campusPosterSrc && (
+      {campusVideoSrc && (
         <video
           ref={campusVideoRef}
-          className={`intro-campus-video${campusVideoPlaying ? " intro-campus-video--playing" : ""}`}
+          className={`intro-campus-video${campusVideoReady ? " intro-campus-video--ready" : ""}${campusVideoPlaying ? " intro-campus-video--playing" : ""}`}
           poster={campusPosterSrc}
           muted
           playsInline
           preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
+          onLoadedData={() => setCampusVideoReady(true)}
           onPlaying={() => setCampusVideoPlaying(true)}
           onPause={() => setCampusVideoPlaying(false)}
           onEnded={() => setCampusVideoPlaying(false)}
           onError={(event) => {
             setCampusVideoPlaying(false);
+            setCampusVideoReady(false);
             console.error(
-              "Campus video failed to load; the supplied poster remains visible.",
+              "Campus video failed to load; the available fallback remains visible.",
               event.currentTarget.error,
             );
           }}
@@ -375,7 +381,7 @@ export default function AtmosphericIntro({
         className="intro-campus-caption"
         aria-hidden="true"
       >
-        {campusPosterSrc ? (
+        {campusPosterSrc || campusVideoSrc ? (
           <>
             <span>VISTAS PALLAVARAM</span>
             <span className="intro-campus-caption-divider" />

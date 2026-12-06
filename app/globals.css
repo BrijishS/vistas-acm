@@ -423,6 +423,7 @@ html.lenis { height: auto; }
   transition: opacity 320ms ease;
 }
 
+.intro-campus-video--ready,
 .intro-campus-video--playing {
   opacity: 1;
 }

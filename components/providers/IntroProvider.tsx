@@ -44,7 +44,8 @@ function getLocalIntroAsset(
 }
 
 const campusVideoSrc = getLocalIntroAsset(
-  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_VIDEO,
+  process.env.NEXT_PUBLIC_VISTAS_PALLAVARAM_INTRO_VIDEO ??
+    "/videos/vistas-pallavaram-campus-intro.mp4",
   "/videos/",
   [".mp4", ".webm"],
 );
@@ -53,14 +54,6 @@ const campusPosterSrc = getLocalIntroAsset(
   "/images/",
   [".jpg", ".jpeg", ".png", ".webp"],
 );
-const hasCampusIntroMedia = Boolean(campusVideoSrc && campusPosterSrc);
-const introVideoSrc = hasCampusIntroMedia ? campusVideoSrc : undefined;
-
-if (campusVideoSrc && !campusPosterSrc) {
-  console.error(
-    "The VISTAS campus intro video requires a matching local poster image; video playback is disabled.",
-  );
-}
 
 export function useIntroComplete() {
   return useContext(IntroCompleteContext);
@@ -129,7 +122,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
           {showIntro && (
             <AtmosphericIntro
               onComplete={completeIntro}
-              campusVideoSrc={introVideoSrc}
+              campusVideoSrc={campusVideoSrc}
               campusPosterSrc={campusPosterSrc}
             />
           )}
