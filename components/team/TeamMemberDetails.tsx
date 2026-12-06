@@ -74,11 +74,13 @@ export default function TeamMemberDetails({
   headingLevel = 2,
   scrollReveal = false,
   showFullProfileLink = false,
+  showMemberHeader = true,
 }: {
   member: TeamMember;
   headingLevel?: 1 | 2;
   scrollReveal?: boolean;
   showFullProfileLink?: boolean;
+  showMemberHeader?: boolean;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const Heading = headingLevel === 1 ? "h1" : "h2";
@@ -94,22 +96,24 @@ export default function TeamMemberDetails({
 
   return (
     <div className="mx-auto w-full max-w-4xl px-5 sm:px-10">
-      <motion.header
-        {...getEntranceProps(prefersReducedMotion, scrollReveal, 0)}
-        className="border-b border-white/[0.09] py-8 sm:py-10"
-      >
-        <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
-          {member.category ?? member.department}
-        </p>
-        <Heading
-          className={`break-words font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#F8F7FF] sm:text-4xl lg:text-5xl ${headingLevel === 1 ? "" : "text-3xl sm:text-4xl"}`}
+      {showMemberHeader && (
+        <motion.header
+          {...getEntranceProps(prefersReducedMotion, scrollReveal, 0)}
+          className="border-b border-white/[0.09] py-8 sm:py-10"
         >
-          {member.name}
-        </Heading>
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#28B8FF] sm:text-xs">
-          {member.role}
-        </p>
-      </motion.header>
+          <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+            {member.category ?? member.department}
+          </p>
+          <Heading
+            className={`break-words font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#F8F7FF] sm:text-4xl lg:text-5xl ${headingLevel === 1 ? "" : "text-3xl sm:text-4xl"}`}
+          >
+            {member.name}
+          </Heading>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#28B8FF] sm:text-xs">
+            {member.role}
+          </p>
+        </motion.header>
+      )}
 
       {member.bio?.trim() && (
         <motion.section

@@ -1,10 +1,10 @@
 import { teamDirectoryMembers } from "@/data/team";
 
 const leadershipOrder = [
+  "Faculty Advisor",
   "Student Chairperson",
   "Student Vice Chairperson",
   "Student Secretary",
-  "Faculty Advisor",
   "Student Treasurer",
   "Webmaster",
   "Membership Chair",

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
-import TeamMemberDetails from "@/components/team/TeamMemberDetails";
 import {
   orderedTeamMembers,
   teamCategories,
@@ -115,30 +115,65 @@ export default function TeamPage() {
                 className="scroll-mt-28"
               >
                 <div className="relative xl:h-[120svh]">
-                  <div
-                    className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-[#070B12] shadow-[0_35px_100px_rgba(0,0,0,0.32)] sm:aspect-[4/3] sm:rounded-[1.75rem] lg:aspect-video xl:sticky xl:top-28"
+                  <Link
+                    href={`/team/${member.id}`}
+                    aria-label={`View ${member.name}'s profile`}
+                    className="group/member block rounded-[1.5rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC] sm:rounded-[1.75rem]"
                   >
-                    <CinematicRolePortrait
-                      member={member}
-                      priority={index === 0}
-                      scrollReveal
-                      className="h-full w-full"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/5 bg-gradient-to-t from-[#070B12]/55 to-transparent"
-                    />
-                    <p className="absolute bottom-5 left-5 z-40 font-mono text-[9px] uppercase tracking-[0.2em] text-white/75 sm:bottom-7 sm:left-7">
-                      {member.category ?? member.department}
-                    </p>
-                  </div>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-[#070B12] shadow-[0_35px_100px_rgba(0,0,0,0.32)] transition-[border-color,box-shadow] duration-300 group-hover/member:border-[#147DCC]/50 group-hover/member:shadow-[0_35px_100px_rgba(0,0,0,0.42)] sm:aspect-[4/3] sm:rounded-[1.75rem] lg:aspect-video xl:sticky xl:top-28 motion-reduce:transition-none">
+                      <CinematicRolePortrait
+                        member={member}
+                        priority={index === 0}
+                        scrollReveal
+                        className="h-full w-full"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/5 bg-gradient-to-t from-[#070B12]/55 to-transparent"
+                      />
+                      <p className="absolute bottom-5 left-5 z-40 font-mono text-[9px] uppercase tracking-[0.2em] text-white/75 sm:bottom-7 sm:left-7">
+                        {member.category ?? member.department}
+                      </p>
+                    </div>
+                  </Link>
                 </div>
 
-                <TeamMemberDetails
-                  member={member}
-                  scrollReveal
-                  showFullProfileLink
-                />
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.38,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mx-auto w-full max-w-4xl px-5 sm:px-10"
+                >
+                  <div className="flex flex-col gap-5 border-b border-white/[0.09] py-8 sm:flex-row sm:items-end sm:justify-between sm:py-10">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/team/${member.id}`}
+                        className="inline-block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
+                      >
+                        <h2 className="break-words font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#F8F7FF] transition-colors hover:text-white sm:text-4xl lg:text-5xl">
+                          {member.name}
+                        </h2>
+                      </Link>
+                      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#28B8FF] sm:text-xs">
+                        {member.role}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/team/${member.id}`}
+                      aria-label={`Open full profile for ${member.name}`}
+                      className="inline-flex min-h-11 w-fit items-center gap-3 rounded-full border border-white/15 px-5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#D5DEEA] transition-colors hover:border-[#28B8FF]/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
+                    >
+                      View profile
+                      <span aria-hidden="true" className="text-[#28B8FF]">
+                        ↗
+                      </span>
+                    </Link>
+                  </div>
+                </motion.div>
 
                 {index < visibleMembers.length - 1 && (
                   <div

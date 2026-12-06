@@ -45,10 +45,27 @@ export default function TeamMemberProfilePage({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/4 bg-gradient-to-t from-[#070B12]/65 to-transparent"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 px-5 pb-5 sm:px-8 sm:pb-8">
+                  <div className="mx-auto max-w-4xl">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+                      {member.category ?? member.department}
+                    </p>
+                    <h1 className="mt-2 break-words font-display text-2xl font-semibold leading-tight tracking-[-0.04em] text-[#F8F7FF] sm:text-4xl lg:text-5xl">
+                      {member.name}
+                    </h1>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#28B8FF] sm:text-xs">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             </section>
 
-            <TeamMemberDetails member={member} headingLevel={1} />
+            <TeamMemberDetails
+              member={member}
+              headingLevel={1}
+              showMemberHeader={false}
+            />
 
             <footer className="border-t border-white/[0.09] bg-[#070B12]/70 px-6 py-6 sm:px-10">
               <nav
