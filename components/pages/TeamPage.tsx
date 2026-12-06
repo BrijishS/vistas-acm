@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import type { TeamMember } from "@/data/team";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
 import TeamMemberDetails from "@/components/team/TeamMemberDetails";
 import {
@@ -12,96 +11,8 @@ import {
 
 const ALL_MEMBERS = "All Members";
 
-function TeamScrollProgress({
-  member,
-  index,
-  total,
-}: {
-  member: TeamMember;
-  index: number;
-  total: number;
-}) {
-  if (total === 0) return null;
-
-  const current = String(index + 1).padStart(2, "0");
-  const count = String(total).padStart(2, "0");
-  const progress = (index + 1) / total;
-  const progressBarProps = {
-    role: "progressbar",
-    "aria-label": "Team member scroll progress",
-    "aria-valuemin": 1,
-    "aria-valuemax": total,
-    "aria-valuenow": index + 1,
-    "aria-valuetext": `Member ${index + 1} of ${total}: ${member.name}`,
-  } as const;
-
-  return (
-    <>
-      <aside className="pointer-events-none absolute right-0 top-[calc(50svh-7rem)] hidden -translate-y-1/2 xl:block">
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#080D15]/90 px-4 py-4 shadow-[0_12px_42px_rgba(0,0,0,0.35)] backdrop-blur-md"
-        >
-          <div
-            {...progressBarProps}
-            className="relative h-24 w-px overflow-hidden bg-white/15"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 origin-top bg-gradient-to-b from-[#28B8FF] to-[#147DCC] transition-transform duration-500 motion-reduce:transition-none"
-              style={{ height: "100%", transform: `scaleY(${progress})` }}
-            />
-          </div>
-          <div className="min-w-0 max-w-32">
-            <p className="font-mono text-[8px] uppercase tracking-[0.17em] text-[#7DD3FC]">
-              Leadership
-            </p>
-            <p className="mt-1 font-mono text-sm tracking-[0.1em] text-white">
-              {current} <span className="text-white/40">/ {count}</span>
-            </p>
-            <p className="mt-2 line-clamp-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-[#D5DEEA]/70">
-              {member.role}
-            </p>
-          </div>
-        </div>
-      </aside>
-
-      <aside className="pointer-events-none absolute inset-x-0 top-[calc(100svh-8rem)] px-3 xl:hidden">
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mx-auto flex max-w-sm items-center gap-3 rounded-xl border border-white/10 bg-[#080D15]/95 px-3 py-2 shadow-[0_12px_42px_rgba(0,0,0,0.4)] backdrop-blur-md"
-        >
-          <p className="shrink-0 font-mono text-[10px] tracking-[0.08em] text-white">
-            {current} <span className="text-white/40">/ {count}</span>
-          </p>
-          <div
-            {...progressBarProps}
-            className="relative h-px min-w-8 flex-1 overflow-hidden bg-white/15"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-[#147DCC] to-[#28B8FF] transition-transform duration-500 motion-reduce:transition-none"
-              style={{ width: "100%", transform: `scaleX(${progress})` }}
-            />
-          </div>
-          <p className="min-w-0 truncate font-mono text-[8px] uppercase tracking-[0.1em] text-[#7DD3FC]">
-            {member.role}
-          </p>
-        </div>
-      </aside>
-    </>
-  );
-}
-
 export default function TeamPage() {
   const [selectedCategory, setSelectedCategory] = useState(ALL_MEMBERS);
-  const [activeMemberId, setActiveMemberId] = useState(
-    orderedTeamMembers[0]?.id ?? 0,
-  );
   const prefersReducedMotion = useReducedMotion();
   const visibleMembers = useMemo(
     () =>
@@ -111,54 +22,6 @@ export default function TeamPage() {
       }),
     [selectedCategory],
   );
-  const storyKey = visibleMembers.map((member) => member.id).join(",");
-  const activeMemberIndex = Math.max(
-    0,
-    visibleMembers.findIndex((member) => member.id === activeMemberId),
-  );
-  const activeMember = visibleMembers[activeMemberIndex];
-  useEffect(() => {
-    if (!storyKey) return;
-
-    const portraits = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-team-story-id]"),
-    );
-    const observePortraits = () => {
-      const bottomInset = Math.round(window.innerHeight * 0.18);
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const activeEntry = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort(
-              (first, second) =>
-                second.intersectionRatio - first.intersectionRatio,
-            )[0];
-          const memberId = activeEntry?.target.getAttribute(
-            "data-team-story-id",
-          );
-          if (memberId) setActiveMemberId(Number(memberId));
-        },
-        {
-          rootMargin: `0px 0px -${bottomInset}px 0px`,
-          threshold: [0.2, 0.35, 0.5],
-        },
-      );
-
-      portraits.forEach((portrait) => observer.observe(portrait));
-      return observer;
-    };
-    let observer = observePortraits();
-    const handleResize = () => {
-      observer.disconnect();
-      observer = observePortraits();
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [storyKey]);
 
   return (
     <main className="min-h-screen pb-24 pt-32 text-[#F8F7FF] sm:pt-40">
@@ -236,16 +99,6 @@ export default function TeamPage() {
           </div>
         </div>
 
-        {activeMember && (
-          <div className="pointer-events-none sticky top-28 z-40 h-0">
-            <TeamScrollProgress
-              member={activeMember}
-              index={activeMemberIndex}
-              total={visibleMembers.length}
-            />
-          </div>
-        )}
-
         {visibleMembers.length > 0 ? (
           <div className="space-y-16 sm:space-y-24">
             {visibleMembers.map((member, index) => (
@@ -263,7 +116,6 @@ export default function TeamPage() {
               >
                 <div className="relative xl:h-[120svh]">
                   <div
-                    data-team-story-id={member.id}
                     className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-[#070B12] shadow-[0_35px_100px_rgba(0,0,0,0.32)] sm:aspect-[4/3] sm:rounded-[1.75rem] lg:aspect-video xl:sticky xl:top-28"
                   >
                     <CinematicRolePortrait
