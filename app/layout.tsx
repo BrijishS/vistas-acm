@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
 import { IntroProvider } from "@/components/providers/IntroProvider";
 import { MotionConfig } from "framer-motion";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "VISTAS ACM · STUDENT CHAPTER",
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body className="text-[#F8F7FF] antialiased">
         <MotionConfig reducedMotion="user">
           <GlobalCinematicBackground />
+          <ScrollProgress />
           <div className="site-content">
             <IntroProvider>
               <SmoothScrollProvider>

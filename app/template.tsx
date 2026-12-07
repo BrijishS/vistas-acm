@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const EXIT_DURATION_MS = 100;
+const EXIT_DURATION_MS = 160;
 const NAVIGATION_RECOVERY_MS = 1200;
 
 export default function Template({ children }: { children: ReactNode }) {

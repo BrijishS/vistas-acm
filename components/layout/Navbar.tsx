@@ -57,7 +57,7 @@ function isRouteActive(pathname: string, href: string) {
 
 export default function Navbar() {
   const pathname = usePathname() ?? "/";
-  const prefersReducedMotion = useReducedMotion() !== false;
+  const prefersReducedMotion = useReducedMotion() === true;
   const introComplete = useIntroComplete();
   const replayIntro = useReplayIntro();
   const [navbarVisible, setNavbarVisible] = useState(true);

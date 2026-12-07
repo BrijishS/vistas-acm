@@ -201,3 +201,40 @@ export function StaggerItem({
     </motion.div>
   );
 }
+
+export function CreativeReveal({
+  children,
+  delay = 0,
+  className = "",
+  direction = "up",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  direction?: "up" | "left" | "right";
+}) {
+  const prefersReducedMotion = useReducedMotion() === true;
+  const offset =
+    direction === "left"
+      ? { x: -18, y: 0 }
+      : direction === "right"
+        ? { x: 18, y: 0 }
+        : { x: 0, y: 14 };
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, ...offset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: "-72px 0px" }}
+      transition={getTransition(
+        motionDurations.reveal,
+        delay,
+        prefersReducedMotion,
+        motionEase,
+      )}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}

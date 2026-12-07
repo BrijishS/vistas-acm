@@ -85,6 +85,42 @@ export default function AdminDashboard() {
     "checking" | "connected" | "unconfigured" | "error"
   >("checking");
   const [backendError, setBackendError] = useState("");
+
+  useEffect(() => {
+    const tabIds = new Set<Tab>([
+      "overview",
+      "events",
+      "projects",
+      "team",
+      "gallery",
+      "announcements",
+      "memberships",
+    ]);
+
+    const syncTabWithHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (tabIds.has(hash as Tab)) {
+        setTab(hash as Tab);
+      }
+    };
+
+    syncTabWithHash();
+    window.addEventListener("hashchange", syncTabWithHash);
+    window.addEventListener("popstate", syncTabWithHash);
+    return () => {
+      window.removeEventListener("hashchange", syncTabWithHash);
+      window.removeEventListener("popstate", syncTabWithHash);
+    };
+  }, []);
+
+  const selectTab = (nextTab: Tab) => {
+    setTab(nextTab);
+    const nextHash = `#${nextTab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, "", `${window.location.pathname}${nextHash}`);
+    }
+  };
+
   useEffect(() => {
     let cancelled = false;
 
@@ -257,7 +293,7 @@ export default function AdminDashboard() {
                 duration: prefersReducedMotion ? 0 : motionDurations.fast,
                 delay: prefersReducedMotion ? 0 : 0.06 + index * 0.018,
               }}
-              onClick={() => setTab(n.id)}
+              onClick={() => selectTab(n.id)}
               aria-pressed={tab === n.id}
               className={`relative flex min-h-11 w-auto shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left transition-all duration-200 lg:w-full lg:gap-3 lg:py-2.5 ${
                 tab === n.id
@@ -452,7 +488,7 @@ export default function AdminDashboard() {
                     ].map((a) => (
                       <button
                         key={a.label}
-                        onClick={() => setTab(a.tab)}
+                        onClick={() => selectTab(a.tab)}
                         className="px-5 py-2.5 rounded-xl bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] font-heading font-medium text-sm text-[#147DCC] hover:bg-[rgba(20,125,204,0.2)] transition-all duration-200"
                       >
                         {a.label} <span aria-hidden>→</span>

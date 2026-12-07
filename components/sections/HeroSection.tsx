@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { domains } from "@/data/domains";
@@ -12,12 +13,21 @@ export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion() === true;
   const introComplete = useIntroComplete();
   const revealContent = introComplete || prefersReducedMotion;
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -42]);
+  const heroTextOpacity = useTransform(scrollYProgress, [0, 0.72], [1, prefersReducedMotion ? 1 : 0.18]);
+  const heroLogoY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 30]);
+  const heroLogoScale = useTransform(scrollYProgress, [0, 1], [1, prefersReducedMotion ? 1 : 0.94]);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#080B12]">
+    <section ref={heroRef} className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#080B12]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-24 w-full">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
+          <motion.div style={{ y: heroTextY, opacity: heroTextOpacity }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={
@@ -116,7 +126,7 @@ export default function HeroSection() {
                 </div>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98, y: 8 }}
@@ -131,6 +141,7 @@ export default function HeroSection() {
               ease: "easeOut",
             }}
             className="relative hidden lg:flex"
+            style={{ y: heroLogoY, scale: heroLogoScale }}
           >
             <div className="relative flex min-h-[280px] w-full items-center justify-center lg:min-h-[340px]">
               <div
