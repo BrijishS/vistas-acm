@@ -4,7 +4,7 @@ import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 
 export default function SocialSection() {
   return (
-    <section className="py-28 sm:py-36 bg-[#101B2B] relative overflow-hidden">
+    <section className="section-deep-blend--bottom relative overflow-hidden py-28 sm:py-36">
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <FadeUp className="flex items-center justify-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">07 / Social Connect</span>

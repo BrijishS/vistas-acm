@@ -32,7 +32,7 @@ export default function ContactPage() {
 
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
+      <section className="relative pt-14 pb-24 sm:pt-20 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Connect</p></FadeUp>
           <CreativeReveal variant="editorial" delay={0.04}>
@@ -49,7 +49,7 @@ export default function ContactPage() {
       </section>
 
       <section className="py-16 sm:py-20 bg-[#080B12]">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
           {/* Left: contact info */}
           <div className="lg:pt-2">
             <FadeUp>

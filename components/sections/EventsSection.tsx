@@ -16,7 +16,7 @@ export default function EventsSection() {
   const featured = events.slice(0, 3);
 
   return (
-    <section id="events" className="py-28 sm:py-36 bg-[#101B2B] relative overflow-hidden">
+    <section id="events" className="section-deep-blend relative overflow-hidden py-28 sm:py-36">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
           <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">03 / Events</span>
@@ -42,22 +42,22 @@ export default function EventsSection() {
 
         {featured.length === 0 ? (
           <FadeUp delay={0.1}>
-            <div className="glass-card rounded-3xl overflow-hidden grid md:grid-cols-[0.7fr_1.3fr] min-h-[260px]">
-              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
-                <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-                  <span className="font-display text-6xl text-[#7DD3FC]/80">◎</span>
-                </div>
-                <span className="absolute bottom-5 left-6 font-mono text-[9px] uppercase tracking-[0.2em] text-[#B7C7DA]">Events / Archive</span>
+            <div className="grid gap-8 border-y border-white/[0.1] py-8 sm:py-10 md:grid-cols-[0.45fr_1fr] md:gap-14">
+              <div className="flex items-start gap-4">
+                <span className="font-display text-5xl font-semibold leading-none tracking-[-0.06em] text-white">00</span>
+                <span className="mt-1 h-14 w-px bg-gradient-to-b from-[#28B8FF] to-transparent" aria-hidden="true" />
+                <span className="pt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#AEBBCD]">Published events</span>
               </div>
-              <div className="flex flex-col justify-center p-7 sm:p-9">
-                <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.2em] mb-3">Program updates</p>
-                <h3 className="font-display font-semibold text-2xl text-white mb-3">The next chapter starts here.</h3>
-                <p className="font-body text-[#D8D2DF] text-sm max-w-lg leading-relaxed">
-                  There are no published events to display yet. Confirmed chapter events will appear here when they are added.
+              <div className="max-w-2xl">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">The chapter calendar</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">The next date will be shared here.</h3>
+                <p className="mt-3 font-body text-sm leading-relaxed text-[#D5DEEA]">
+                  No events have been published yet. Visit the program page for confirmed details or contact the chapter with a question.
                 </p>
-                <Link href="/contact" className="inline-flex items-center gap-1.5 mt-5 font-mono text-[10px] text-[#7DD3FC] hover:text-white transition-colors uppercase tracking-widest">
-                  Get involved ↗
-                </Link>
+                <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
+                  <Link href="/events" className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white">View event calendar ↗</Link>
+                  <Link href="/contact" className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D5DEEA] transition-colors hover:text-white">Contact the chapter ↗</Link>
+                </div>
               </div>
             </div>
           </FadeUp>

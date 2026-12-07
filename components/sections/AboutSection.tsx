@@ -2,92 +2,111 @@
 
 import Link from "next/link";
 import { chapterInfo } from "@/data/chapter";
-import { domains } from "@/data/domains";
-import { teamDirectoryMembers } from "@/data/team";
 import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-28 sm:py-36 bg-[#101B2B] relative overflow-hidden">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">01 / About</span>
+    <section
+      id="about"
+      className="section-deep-blend--bottom relative overflow-hidden pb-24 pt-16 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-20"
+    >
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <FadeUp className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC] sm:text-[10px] sm:tracking-[0.34em]">
+            01 / About the chapter
+          </span>
+          <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#AEBBCD] sm:text-[9px] sm:tracking-[0.16em]">
+            {chapterInfo.location} · Chartered {chapterInfo.charterDate}
+          </span>
         </FadeUp>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <div>
-            <CreativeReveal variant="editorial" delay={0.04}>
-              <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-8">
-                Learn it.<br />
-                <span className="gradient-neon">Make it real.</span>
-              </h2>
-            </CreativeReveal>
+        <div className="grid items-end gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <CreativeReveal variant="editorial" delay={0.04}>
+            <h2 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-[0.94] tracking-[-0.06em] text-white">
+              Curiosity,
+              <br />
+              <span className="gradient-neon">made practical.</span>
+            </h2>
+          </CreativeReveal>
 
-            <FadeUp delay={0.2}>
-              <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
-                VISTAS ACM is a place to connect with people who enjoy asking
-                questions and building useful things. We make room for learning
-                at every level and for ideas to grow through collaboration.
+          <FadeUp delay={0.16}>
+            <div className="max-w-xl lg:pb-1">
+              <p className="font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg">
+                VISTAS ACM brings students together to explore computing,
+                develop practical skills, and share what they learn.
               </p>
-            </FadeUp>
+              <Link
+                href="/about"
+                className="link-underline mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7DD3FC] transition-colors hover:text-white sm:text-xs"
+              >
+                Read our story <span aria-hidden>↗</span>
+              </Link>
+            </div>
+          </FadeUp>
+        </div>
 
-            <div className="flex flex-col gap-4">
+        <div className="mt-14 grid gap-12 border-t border-white/[0.12] pt-8 lg:mt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
+            <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+              Our mission / vision
+            </p>
+            <div className="border-y border-white/[0.12]">
               {[
-                { n: "01", label: "Our Mission", text: chapterInfo.mission },
-                { n: "02", label: "Our Vision", text: chapterInfo.vision },
-              ].map((item, i) => (
-                <CreativeReveal key={item.n} variant={i === 0 ? "panel" : "archive"} delay={0.04 * i}>
-                  <div className="glass-card rounded-xl p-6">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">{item.n}</span>
-                      <span className="font-heading text-xs text-[#AEBBCD] uppercase tracking-widest">{item.label}</span>
+                { n: "01", label: "Mission", text: chapterInfo.mission },
+                { n: "02", label: "Vision", text: chapterInfo.vision },
+              ].map((item, index) => (
+                <CreativeReveal
+                  key={item.n}
+                  variant={index === 0 ? "panel" : "archive"}
+                  delay={0.04 * index}
+                >
+                  <div className="grid gap-3 border-b border-white/[0.1] py-5 last:border-b-0 sm:grid-cols-[120px_1fr] sm:gap-6">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-[9px] text-[#7DD3FC]">
+                        {item.n}
+                      </span>
+                      <h3 className="font-heading text-sm font-semibold text-white">
+                        {item.label}
+                      </h3>
                     </div>
-                    <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">{item.text}</p>
+                    <p className="font-body text-sm leading-relaxed text-[#D5DEEA]">
+                      {item.text}
+                    </p>
                   </div>
                 </CreativeReveal>
               ))}
             </div>
-
-            <FadeUp delay={0.5}>
-              <div className="mt-8">
-                <Link href="/about" className="inline-flex items-center gap-2 font-mono text-xs text-[#147DCC] hover:text-white transition-colors link-underline uppercase tracking-widest">
-                  Read our story ↗
-                </Link>
-              </div>
-            </FadeUp>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {chapterInfo.pillars.map((pillar, i) => (
-              <CreativeReveal key={pillar.title} variant={i % 2 === 0 ? "image" : "panel"} delay={Math.min(i * 0.04, 0.12)}>
-                <div className="glass-card rounded-xl p-6 aspect-square flex flex-col justify-between group cursor-default transition-transform duration-300 hover:-translate-y-1">
-                  <div className="w-8 h-8 rounded-lg border border-[rgba(20,125,204,0.2)] flex items-center justify-center group-hover:border-[#147DCC] transition-colors duration-300">
-                    <span className="font-mono text-[10px] text-[#147DCC]">0{i + 1}</span>
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-xl text-white mb-1">{pillar.title}</h3>
-                    <p className="font-body text-xs text-[#AEBBCD] leading-relaxed">{pillar.description}</p>
-                  </div>
-                </div>
-              </CreativeReveal>
-            ))}
+          <div>
+            <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+              Chapter pillars
+            </p>
+            <ol className="border-y border-white/[0.12]">
+              {chapterInfo.pillars.map((pillar, index) => (
+                <CreativeReveal
+                  key={pillar.title}
+                  variant={index % 2 === 0 ? "image" : "panel"}
+                  delay={Math.min(index * 0.04, 0.12)}
+                >
+                  <li className="grid grid-cols-[36px_1fr] gap-3 border-b border-white/[0.1] py-4 last:border-b-0 sm:grid-cols-[48px_1fr] sm:gap-5">
+                    <span className="pt-1 font-mono text-[9px] text-[#7DD3FC]">
+                      0{index + 1}
+                    </span>
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <h3 className="font-heading text-base font-semibold text-white">
+                        {pillar.title}
+                      </h3>
+                      <p className="max-w-sm font-body text-xs leading-relaxed text-[#AEBBCD]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </li>
+                </CreativeReveal>
+              ))}
+            </ol>
           </div>
         </div>
-
-        <FadeUp delay={0.3}>
-          <div className="mt-20 grid grid-cols-3 gap-4 max-w-sm">
-            {[
-              { value: teamDirectoryMembers.length.toString(), label: "Team Members" },
-              { value: domains.length.toString(), label: "Tech Domains" },
-              { value: chapterInfo.charterDate, label: "Chartered" },
-            ].map((s) => (
-              <div key={s.label} className="text-center p-4 glass-card rounded-xl">
-                <p className="font-display font-black text-[clamp(1rem,4vw,1.875rem)] gradient-neon">{s.value}</p>
-                <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest mt-1">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </FadeUp>
       </div>
     </section>
   );

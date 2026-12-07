@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import Navbar from "@/components/layout/Navbar";
+import DomainMarquee from "@/components/layout/DomainMarquee";
 import Footer from "@/components/layout/Footer";
 import GlobalCinematicBackground from "@/components/ui/GlobalCinematicBackground";
 import { IntroProvider } from "@/components/providers/IntroProvider";
@@ -54,6 +55,7 @@ export default function RootLayout({
             <IntroProvider>
               <SmoothScrollProvider>
                 <Navbar />
+                <DomainMarquee />
                 <main>{children}</main>
                 <Footer />
               </SmoothScrollProvider>

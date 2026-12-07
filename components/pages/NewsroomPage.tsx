@@ -25,7 +25,7 @@ export default function NewsroomPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#080B12] pb-24 pt-36 text-[#F8F7FF] sm:pt-40">
+    <div className="min-h-screen bg-[#080B12] pb-24 pt-14 text-[#F8F7FF] sm:pt-20">
       <div className="mx-auto max-w-6xl px-6">
         <CreativeReveal variant="editorial">
           <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.4em] text-[#78C8FF]">
@@ -51,6 +51,6 @@ export default function NewsroomPage() {
           <AnnouncementFeed />
         </CreativeReveal>
       </div>
-    </main>
+    </div>
   );
 }

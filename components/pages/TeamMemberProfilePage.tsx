@@ -15,7 +15,7 @@ export default function TeamMemberProfilePage({
   const prefersReducedMotion = useReducedMotion() === true;
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden pb-20 pt-28 text-[#F8F7FF] sm:pt-36">
+    <div className="relative isolate min-h-screen overflow-hidden pb-20 pt-10 text-[#F8F7FF] sm:pt-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_18%_36%,rgba(20,125,204,0.13),transparent_38%),linear-gradient(180deg,rgba(7,12,20,0.12),rgba(4,8,14,0.5))]"
@@ -106,6 +106,6 @@ export default function TeamMemberProfilePage({
           </motion.article>
         </AnimatePresence>
       </div>
-    </main>
+    </div>
   );
 }

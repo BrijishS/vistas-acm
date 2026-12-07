@@ -95,14 +95,17 @@ website.
 | Token | Value |
 |---|---|
 | Background | `#080B12` |
-| Deep surface | `#070B12` |
-| Surface | `#101B2B` |
-| Raised surface | `#13243A` |
+| Alternating section surface | `#101B2B` |
+| Card surface | Navy gradient with a restrained blue border |
 | ACM blue | `#147DCC` |
 | Cyan accent | `#28B8FF` |
 | Text | `#F8F7FF` |
 | Muted | `#B7C7DA` |
 | Display / heading / body | Sora / Space Grotesk / Inter |
+
+Page surfaces use subtle, route-specific blue/cyan ambient washes. The homepage
+uses the local VISTAS campus still alongside the official chapter logo; the
+campus video remains confined to the skippable introduction.
 
 ## 📰 Newsroom
 
@@ -121,6 +124,7 @@ configured. It does not create sample or fabricated chapter updates.
 - [x] Campus video intro capped at 7 seconds, with skip and Escape controls
 - [x] VISTAS ACM logo can replay the campus intro
 - [x] Responsive design (mobile / tablet / desktop)
+- [x] Editorial homepage hero with genuine VISTAS campus imagery
 - [x] Smooth scroll (Lenis)
 - [x] Shared Framer Motion timing, page-specific reveals, route transitions, and staggered dashboard navigation
 - [x] Scroll-responsive homepage hero and global scroll progress

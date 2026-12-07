@@ -20,13 +20,18 @@ export default function HeroSection() {
   });
   const heroTextY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -42]);
   const heroTextOpacity = useTransform(scrollYProgress, [0, 0.72], [1, prefersReducedMotion ? 1 : 0.18]);
-  const heroLogoY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 30]);
-  const heroLogoScale = useTransform(scrollYProgress, [0, 1], [1, prefersReducedMotion ? 1 : 0.94]);
+  const heroMediaY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 30]);
+  const heroMediaScale = useTransform(scrollYProgress, [0, 1], [1, prefersReducedMotion ? 1 : 0.94]);
 
   return (
-    <section ref={heroRef} className="relative min-h-screen flex flex-col justify-start overflow-hidden bg-[#080B12]">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-24 w-full">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+    <section ref={heroRef} className="relative isolate flex min-h-[calc(min(100svh,52rem)-7.5rem)] flex-col justify-center overflow-hidden bg-[#080B12]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute right-0 top-0 hidden h-full w-[55%] bg-[radial-gradient(ellipse_at_72%_38%,rgba(20,125,204,0.12),transparent_68%)] lg:block" />
+        <div className="absolute left-6 top-[28%] h-px w-12 bg-[#7DD3FC]/45 lg:left-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]" />
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-b from-transparent to-[#101B2B] sm:h-40" />
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-12 pt-10 sm:pb-14 sm:pt-12 lg:py-16">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <motion.div style={{ y: heroTextY, opacity: heroTextOpacity }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -38,11 +43,10 @@ export default function HeroSection() {
                 delay: prefersReducedMotion ? 0 : 0.04,
                 ease: "easeOut",
               }}
-              className="flex items-center gap-3 mb-7"
+              className="mb-7 flex items-center gap-3"
             >
-              <div className="w-7 h-px bg-[#28B8FF]" />
-              <span className="font-mono text-[8px] text-[#A7DFFF] uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.38em]">
-                VISTAS ACM · STUDENT CHAPTER
+              <span className="font-mono text-[9px] text-[#A7DFFF] uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.34em]">
+                VISTAS ACM / STUDENT CHAPTER
               </span>
             </motion.div>
 
@@ -56,11 +60,11 @@ export default function HeroSection() {
                 delay: prefersReducedMotion ? 0 : 0.12,
                 ease: "easeOut",
               }}
-              className="font-display font-black text-[clamp(2.5rem,8vw,3.8rem)] lg:text-[clamp(3rem,6.8vw,6.5rem)] leading-[0.9] tracking-[-0.06em] text-white mb-7"
+              className="mb-7 font-display text-[clamp(2rem,8vw,3rem)] font-semibold leading-[0.94] tracking-[-0.065em] text-white lg:text-[clamp(3.2rem,5vw,5rem)]"
             >
-              BREAK
+              Learn by doing.
               <br />
-              THE <span className="gradient-neon">ORDINARY.</span>
+              <span className="gradient-neon">Build together.</span>
             </motion.h1>
 
             <motion.p
@@ -73,10 +77,10 @@ export default function HeroSection() {
                 delay: prefersReducedMotion ? 0 : 0.24,
                 ease: "easeOut",
               }}
-              className="font-body text-base sm:text-lg text-[#D8D2DF] leading-relaxed max-w-xl mb-9"
+              className="mb-9 max-w-xl font-body text-base leading-relaxed text-[#D5DEEA] sm:text-lg"
             >
-              A student-led computing community where curiosity becomes collaboration
-              and ideas move into practice.
+              Explore computing, develop practical skills, and create through
+              shared experiences at VISTAS ACM.
             </motion.p>
 
             <motion.div
@@ -93,15 +97,15 @@ export default function HeroSection() {
             >
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#28B8FF] hover:bg-[#7DD3FC] text-[#07111F] font-heading font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(40,184,255,0.24)] hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#28B8FF] px-5 py-3 font-heading text-sm font-semibold text-[#07111F] transition-colors duration-200 hover:bg-[#7DD3FC]"
               >
                 Explore the chapter <span aria-hidden>↗</span>
               </Link>
               <Link
-                href="/events"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[rgba(200,197,213,0.2)] text-[#F8F7FF] font-heading font-semibold text-sm hover:border-[#28B8FF] hover:bg-[rgba(40,184,255,0.05)] transition-all duration-300"
+                href="/domains"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-heading text-sm font-semibold text-[#F8F7FF] transition-colors duration-200 hover:border-[#7DD3FC]/60 hover:bg-white/[0.04]"
               >
-                Discover Events <span className="text-[#28B8FF]" aria-hidden>→</span>
+                Explore domains <span className="text-[#7DD3FC]" aria-hidden>↗</span>
               </Link>
             </motion.div>
 
@@ -113,16 +117,16 @@ export default function HeroSection() {
                 delay: prefersReducedMotion ? 0 : 0.52,
                 ease: "easeOut",
               }}
-              className="mt-12 pt-6 grid grid-cols-3 gap-5 max-w-lg"
+              className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-5 sm:mt-12 sm:gap-5 sm:pt-6"
             >
               {[
                 { value: teamDirectoryMembers.length.toString().padStart(2, "0"), label: "Team members" },
                 { value: domains.length.toString().padStart(2, "0"), label: "Tech domains" },
                 { value: chapterInfo.charterDate, label: "Chartered" },
               ].map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display font-bold text-[clamp(1rem,4vw,1.875rem)] text-[#F8F7FF]">{stat.value}</p>
-                  <p className="font-mono text-[9px] sm:text-[10px] text-[#B7C7DA] uppercase tracking-[0.12em] mt-1">{stat.label}</p>
+                <div key={stat.label} className="min-w-0">
+                  <p className="font-display text-[clamp(1rem,4vw,1.75rem)] font-semibold tracking-[-0.04em] text-[#F8F7FF]">{stat.value}</p>
+                  <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.1em] text-[#B7C7DA] sm:text-[9px] sm:tracking-[0.14em]">{stat.label}</p>
                 </div>
               ))}
             </motion.div>
@@ -140,29 +144,42 @@ export default function HeroSection() {
               delay: prefersReducedMotion ? 0 : 0.35,
               ease: "easeOut",
             }}
-            className="relative hidden lg:flex"
-            style={{ y: heroLogoY, scale: heroLogoScale }}
+            className="relative"
+            style={{ y: heroMediaY, scale: heroMediaScale }}
           >
-            <div className="relative flex min-h-[280px] w-full items-center justify-center lg:min-h-[340px]">
-              <div
-                className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#147DCC]/[0.07] blur-[64px]"
-                aria-hidden="true"
+            <figure className="relative aspect-[1.3] w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#101B2B] shadow-[0_30px_90px_rgba(0,0,0,0.28)] sm:aspect-[1.55] lg:aspect-[1.08]">
+              <Image
+                src="/images/vistas-campus-intro-poster.jpg"
+                alt="VISTAS Pallavaram campus in Chennai"
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, (min-width: 640px) 82vw, 100vw"
+                className="object-cover"
               />
-              <div className="relative z-10 flex flex-col items-center text-center">
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#080B12]/95 via-[#080B12]/10 to-[#080B12]/10" />
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-6">
+                <span className="rounded-full border border-white/20 bg-[#080B12]/45 px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm sm:text-[9px]">
+                  Campus / Chennai
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/80">
+                  VISTAS · PALLAVARAM
+                </span>
+              </div>
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7DD3FC]">Ideas into impact</p>
+                  <p className="mt-2 font-display text-xl font-semibold tracking-[-0.04em] text-white sm:text-2xl">Rooted here. Building everywhere.</p>
+                </div>
                 <Image
                   src="/images/vistas-acm-blue-logo-transparent.png"
                   alt="VISTAS ACM Student Chapter official logo"
-                  width={442}
-                  height={374}
-                  sizes="(min-width: 1280px) 192px, 176px"
-                  priority
-                  className="h-auto w-44 object-contain xl:w-48"
+                  width={110}
+                  height={94}
+                  sizes="(min-width: 640px) 88px, 68px"
+                  className="h-auto w-16 shrink-0 object-contain sm:w-[5.5rem]"
                 />
-                <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.32em] text-[#A7DFFF]">
-                  Ideas into impact
-                </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </motion.div>
         </div>
       </div>
@@ -174,7 +191,7 @@ export default function HeroSection() {
           delay: prefersReducedMotion ? 0 : 0.72,
           duration: prefersReducedMotion ? 0 : 0.35,
         }}
-        className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
       >
         <span className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-[rgba(40,184,255,0.5)] to-transparent animate-pulse" />

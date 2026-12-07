@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { events as fallbackEvents, type Event } from "@/data/events";
 import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
@@ -36,48 +37,48 @@ export default function EventsPage() {
 
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Events</p></FadeUp>
-          <CreativeReveal variant="editorial" delay={0.04}>
-            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
-              Make<br /><span className="gradient-neon">something.</span>
-            </h1>
-          </CreativeReveal>
-          <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
-              Workshops, talks, and community moments are where ideas meet people.
-            </p>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* Featured banner */}
-      <section className="py-12 sm:py-14 bg-[#101B2B] border-y border-[rgba(200,197,213,0.08)]">
-        <div className="max-w-6xl mx-auto px-6">
-          <FadeUp>
-            <div className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-7">
-              <div className="flex-1">
-                <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.2em] mb-3">VISTAS ACM / Events</p>
-                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-2">A space to learn, build and connect.</h2>
-                <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">
-                  Discover the workshops, talks and experiences organised by the VISTAS ACM Student Chapter.
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-4 rounded-xl border border-[rgba(200,197,213,0.1)] bg-[#080B12]/60 px-5 py-4">
-                <span className="font-display text-3xl font-semibold text-white">{String(events.length).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.16em]">Published events</p>
-                  <p className="font-body text-xs text-[#B7C7DA] mt-1">Chapter program</p>
-                </div>
-              </div>
+      <section className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-10 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(250px,0.6fr)] lg:gap-16">
+          <div>
+            <FadeUp>
+              <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.35em] text-[#7DD3FC]">
+                VISTAS ACM / Events
+              </p>
+            </FadeUp>
+            <CreativeReveal variant="editorial" delay={0.04}>
+              <h1 className="mb-6 max-w-3xl font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-white">
+                Make room
+                <span className="block text-[#28B8FF]">for what&apos;s next.</span>
+              </h1>
+            </CreativeReveal>
+            <FadeUp delay={0.2}>
+              <p className="max-w-2xl font-body text-lg leading-relaxed text-[#D5DEEA] sm:text-xl">
+                Workshops, talks, and community moments are where ideas meet people.
+              </p>
+            </FadeUp>
+          </div>
+          <FadeUp delay={0.16}>
+            <div className="border-l border-white/15 py-2 pl-5 sm:pl-7">
+              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#AEBBCD]">
+                Published program
+              </p>
+              <p className="mt-3 font-display text-5xl font-semibold leading-none tracking-[-0.06em] text-white">
+                {String(events.length).padStart(2, "0")}
+              </p>
+              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#7DD3FC]">
+                {events.length === 1 ? "event listed" : "events listed"}
+              </p>
+              <p className="mt-4 max-w-xs font-body text-sm leading-relaxed text-[#B7C7DA]">
+                {events.length > 0
+                  ? "Browse the chapter program and open any listing for its details."
+                  : "Only confirmed chapter events appear in this calendar."}
+              </p>
             </div>
           </FadeUp>
         </div>
       </section>
 
-      {/* Filter + listing */}
-      <section className="py-20 sm:py-24 bg-[#080B12]">
+      <section className="bg-[#080B12] pb-24 pt-10 sm:pb-32 sm:pt-14">
         <div className="max-w-6xl mx-auto px-6">
           {error && (
             <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
@@ -89,72 +90,85 @@ export default function EventsPage() {
               Publishing events requires the Supabase content service to be configured.
             </p>
           )}
-          <div className="mb-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-            <div>
-              <h2 className="font-heading font-semibold text-xl text-white">Explore the program.</h2>
-              <label className="mt-4 block max-w-xl">
-                <span className="sr-only">Search events</span>
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                    setSelectedEventId(null);
-                  }}
-                  placeholder="Search events, venue or topic"
-                  className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[rgba(16,27,43,0.72)] px-4 font-body text-sm text-[#E9F2FF] placeholder:text-[#8897AA] focus:border-[#147DCC] focus:outline-none"
-                />
-              </label>
+          {events.length > 0 && (
+            <div className="mb-10 grid gap-4 border-y border-white/[0.09] py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+              <div>
+                <h2 className="font-heading font-semibold text-xl text-white">Explore the program.</h2>
+                <label className="mt-4 block max-w-xl">
+                  <span className="sr-only">Search events</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setSelectedEventId(null);
+                    }}
+                    placeholder="Search events, venue or topic"
+                    className="h-11 w-full rounded-xl border border-[rgba(200,197,213,0.12)] bg-[rgba(16,27,43,0.72)] px-4 font-body text-sm text-[#E9F2FF] placeholder:text-[#8897AA] focus:border-[#147DCC] focus:outline-none"
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {(["all", "upcoming", "past"] as Filter[]).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => {
+                      setFilter(f);
+                      setSelectedEventId(null);
+                    }}
+                    aria-pressed={filter === f}
+                    className={`min-h-10 rounded-full border px-4 font-mono text-[10px] uppercase tracking-widest transition-colors duration-200 ${
+                      filter === f
+                        ? "border-[#28B8FF]/60 bg-[#28B8FF]/10 text-[#7DD3FC]"
+                        : "border-white/[0.12] text-[#D5DEEA] hover:border-[#28B8FF]/35"
+                    }`}
+                  >
+                    {f === "all" ? "All Events" : f === "upcoming" ? "Upcoming" : "Past Events"}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex gap-2">
-              {(["all", "upcoming", "past"] as Filter[]).map((f) => (
-                <button
-                  key={f}
-                  onClick={() => {
-                    setFilter(f);
-                    setSelectedEventId(null);
-                  }}
-                  aria-pressed={filter === f}
-                  className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-widest border transition-all duration-200 ${
-                    filter === f
-                      ? "border-[#147DCC] text-[#147DCC] bg-[rgba(20,125,204,0.08)]"
-                      : "border-[rgba(200,197,213,0.12)] text-[#D5DEEA] hover:border-[rgba(20,125,204,0.3)]"
-                  }`}
-                >
-                  {f === "all" ? "All Events" : f === "upcoming" ? "Upcoming" : "Past Events"}
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
 
           {loading && events.length === 0 ? (
             <p role="status" className="py-12 text-center font-body text-sm text-[#B7C7DA]">
               Checking for published events…
             </p>
           ) : filtered.length === 0 ? (
-            <FadeUp>
-              <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
-                <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
-                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-                    <span className="font-display text-7xl text-[#7DD3FC]/80">◎</span>
+            events.length === 0 ? (
+              <FadeUp>
+                <div className="grid gap-8 border-y border-white/[0.09] py-10 sm:py-14 lg:grid-cols-[0.5fr_1.5fr] lg:gap-16">
+                  <div className="flex items-start gap-4">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-[#7DD3FC]">00</span>
+                    <div className="h-24 w-px bg-gradient-to-b from-[#28B8FF]/70 to-transparent" aria-hidden="true" />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#AEBBCD]">Schedule / open</span>
                   </div>
-                  <span className="absolute bottom-6 left-7 font-mono text-[9px] uppercase tracking-[0.25em] text-[#B7C7DA]">Events / Archive</span>
-                </div>
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.22em] mb-4">Program updates</p>
-                  <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-3">The next chapter starts here.</h3>
-                  <p className="font-body text-[#D8D2DF] text-sm max-w-lg leading-relaxed">
-                    There are no published events to display yet. Confirmed workshops, talks and community moments will appear here when the chapter team adds them.
-                  </p>
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(200,197,213,0.12)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-[#D5DEEA]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#B7C7DA]" /> Awaiting published events
-                    </span>
-                    <span className="font-mono text-[9px] text-[#AEBBCD]">{events.length.toString().padStart(2, "0")} in the archive</span>
+                  <div className="max-w-2xl">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">No confirmed dates</p>
+                    <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+                      The calendar is ready for its next entry.
+                    </h2>
+                    <p className="mt-4 max-w-xl font-body text-sm leading-relaxed text-[#D5DEEA] sm:text-base">
+                      There are no published events to display yet. Confirmed workshops, talks and community moments will appear here when the chapter team adds them.
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
+                      <Link href="/contact" className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#7DD3FC] transition-colors hover:text-white">
+                        Contact the chapter <span aria-hidden="true">↗</span>
+                      </Link>
+                      <a href="https://www.instagram.com/vistas_acm/" target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#D5DEEA] transition-colors hover:text-white">
+                        Follow chapter updates <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
+              </FadeUp>
+            ) : (
+              <div role="status" className="border-y border-white/[0.09] py-10">
+                <p className="font-display text-2xl font-semibold text-white">No matching events.</p>
+                <p className="mt-2 font-body text-sm text-[#D5DEEA]">Try another search or choose a different time period.</p>
               </div>
-            </FadeUp>
+            )
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout" initial={false}>

@@ -21,25 +21,25 @@ type Tab =
   | "announcements"
   | "memberships";
 
-const NAV: { id: Tab; label: string; icon: string }[] = [
-  { id: "overview", label: "Overview", icon: "⬛" },
-  { id: "events", label: "Events", icon: "📅" },
-  { id: "projects", label: "Projects", icon: "🗂" },
-  { id: "team", label: "Team", icon: "👥" },
-  { id: "gallery", label: "Gallery", icon: "🖼" },
-  { id: "announcements", label: "Newsroom", icon: "📰" },
-  { id: "memberships", label: "Memberships", icon: "🪪" },
+const NAV: { id: Tab; label: string; index: string }[] = [
+  { id: "overview", label: "Overview", index: "00" },
+  { id: "events", label: "Events", index: "01" },
+  { id: "projects", label: "Projects", index: "02" },
+  { id: "team", label: "Team", index: "03" },
+  { id: "gallery", label: "Gallery", index: "04" },
+  { id: "announcements", label: "Newsroom", index: "05" },
+  { id: "memberships", label: "Memberships", index: "06" },
 ];
 
-function StatCard({ label, value, icon, sub }: { label: string; value: number | string; icon: string; sub?: string }) {
+function StatCard({ label, value, index, sub }: { label: string; value: number | string; index: string; sub?: string }) {
   return (
-    <div className="glass-card rounded-2xl p-6 flex flex-col gap-4">
+    <div className="flex min-h-40 flex-col justify-between border-t border-white/[0.12] p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest">{label}</span>
-        <span className="text-lg">{icon}</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#AEBBCD]">{label}</span>
+        <span className="font-mono text-[9px] text-[#7DD3FC]">{index}</span>
       </div>
-      <span className="font-display font-black text-[2.5rem] text-white leading-none">{value}</span>
-      {sub && <span className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">{sub}</span>}
+      <span className="font-display text-4xl font-semibold leading-none tracking-[-0.06em] text-white sm:text-5xl">{value}</span>
+      {sub &&       <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#9AABBF]">{sub}</span>}
     </div>
   );
 }
@@ -208,10 +208,10 @@ export default function AdminDashboard() {
   };
 
   const overviewCards = [
-    { label: "Events", value: liveCounts.events ?? "—", icon: "📅", sub: "Database records" },
-    { label: "Projects", value: liveCounts.projects ?? "—", icon: "🗂", sub: "Database records" },
-    { label: "Members", value: liveCounts.members ?? "—", icon: "👥", sub: "Database records" },
-    { label: "Gallery", value: liveCounts.gallery ?? "—", icon: "🖼", sub: "Database records" },
+    { label: "Events", value: liveCounts.events ?? "—", index: "01", sub: "Database records" },
+    { label: "Projects", value: liveCounts.projects ?? "—", index: "02", sub: "Database records" },
+    { label: "Members", value: liveCounts.members ?? "—", index: "03", sub: "Database records" },
+    { label: "Gallery", value: liveCounts.gallery ?? "—", index: "04", sub: "Database records" },
   ];
   const analyticsValues = [
     { label: "Events", value: liveCounts.events },
@@ -253,7 +253,7 @@ export default function AdminDashboard() {
           delay: prefersReducedMotion ? 0 : 0.03,
           ease: motionEase,
         }}
-        className={`w-full transition-all duration-300 bg-[rgba(255,255,255,0.02)] border-b border-[rgba(20,125,204,0.08)] flex flex-col py-3 lg:flex-shrink-0 lg:border-b-0 lg:border-r lg:py-6 ${sidebarOpen ? "lg:w-56" : "lg:w-16"}`}
+        className={`w-full border-b border-white/[0.08] bg-[#0B1422] py-3 transition-all duration-300 lg:flex-shrink-0 lg:border-b-0 lg:border-r lg:py-6 ${sidebarOpen ? "lg:w-56" : "lg:w-16"}`}
       >
         {/* Logo row */}
         <div className={`mb-3 flex items-center gap-3 px-4 lg:mb-8 ${sidebarOpen ? "" : "lg:justify-center"}`}>
@@ -298,7 +298,7 @@ export default function AdminDashboard() {
               className={`relative flex min-h-11 w-auto shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left transition-all duration-200 lg:w-full lg:gap-3 lg:py-2.5 ${
                 tab === n.id
                   ? "text-[#147DCC]"
-                  : "text-[#9B90A7] hover:text-[#D5DEEA] hover:bg-[rgba(255,255,255,0.03)]"
+                  : "text-[#AEBBCD] hover:text-white hover:bg-white/[0.035]"
               }`}
             >
               {tab === n.id && (
@@ -312,7 +312,7 @@ export default function AdminDashboard() {
                   className="absolute inset-0 rounded-xl border border-[rgba(20,125,204,0.2)] bg-[rgba(20,125,204,0.1)]"
                 />
               )}
-              <span className="relative z-10 flex-shrink-0 text-sm">{n.icon}</span>
+              <span className="relative z-10 flex-shrink-0 font-mono text-[9px] text-[#7DD3FC]">{n.index}</span>
               {sidebarOpen && <span className="relative z-10 whitespace-nowrap font-heading font-medium text-xs">{n.label}</span>}
             </motion.button>
           ))}
@@ -333,7 +333,7 @@ export default function AdminDashboard() {
             onClick={handleLogout}
             className="flex min-h-11 flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-[#9B90A7] transition-all duration-200 hover:bg-[rgba(255,0,0,0.04)] hover:text-red-400 lg:w-full lg:flex-none"
           >
-            <span className="text-sm flex-shrink-0">🚪</span>
+            <span aria-hidden="true" className="text-sm flex-shrink-0">↪</span>
             {sidebarOpen && <span className="font-mono text-[10px] uppercase tracking-wider">Sign Out</span>}
           </button>
           {logoutError && <p role="alert" className="self-center px-3 font-mono text-[9px] text-red-300">{logoutError}</p>}
@@ -341,7 +341,7 @@ export default function AdminDashboard() {
       </motion.aside>
 
       {/* Main content */}
-      <main className="min-w-0 flex-1 overflow-auto">
+      <div className="min-w-0 flex-1 overflow-auto">
         {/* Top bar */}
         <motion.div
           initial={
@@ -354,17 +354,17 @@ export default function AdminDashboard() {
             duration: prefersReducedMotion ? 0 : motionDurations.fast,
             delay: prefersReducedMotion ? 0 : 0.04,
           }}
-          className="sticky top-0 z-30 flex items-center justify-between border-b border-[rgba(20,125,204,0.08)] bg-[rgba(7,6,16,0.9)] px-4 py-4 backdrop-blur-xl sm:px-8"
+          className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.08] bg-[#080B12] px-4 py-4 sm:px-8"
         >
           <div>
             <h1 className="font-heading font-semibold text-white text-sm">
               {NAV.find((item) => item.id === tab)?.label ?? tab}
             </h1>
-            <p className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">VISTAS ACM Control Panel</p>
+            <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">VISTAS ACM / Control Panel</p>
           </div>
           <div className="flex items-center gap-2">
-            <div className={`h-1.5 w-1.5 rounded-full ${backendStatus === "connected" ? "bg-emerald-400" : backendStatus === "checking" ? "bg-amber-300" : "bg-red-400"}`} />
-            <span className="font-mono text-[9px] text-[#9B90A7] uppercase tracking-widest">Admin</span>
+            <div className={`h-1.5 w-1.5 rounded-full ${backendStatus === "connected" ? "bg-emerald-400" : backendStatus === "checking" || backendStatus === "unconfigured" ? "bg-amber-300" : "bg-red-400"}`} />
+            <span className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-widest">Authenticated</span>
           </div>
         </motion.div>
 
@@ -386,17 +386,57 @@ export default function AdminDashboard() {
                       : motionDurations.reveal,
                     ease: motionEase,
                   }}
-                  className="pb-1"
+                  className="grid gap-8 border-b border-white/[0.1] pb-7 lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.7fr)] lg:items-end"
                 >
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
-                    VISTAS ACM / Administration
-                  </p>
-                  <h2
-                    id="admin-welcome-title"
-                    className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl"
-                  >
-                    Welcome to your dashboard.
-                  </h2>
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+                      VISTAS ACM / Administration
+                    </p>
+                    <h2
+                      id="admin-welcome-title"
+                      className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl"
+                    >
+                      Chapter workspace
+                    </h2>
+                    <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-[#B7C7DA]">
+                      Review the content currently available to administrators and manage the chapter&apos;s public records.
+                    </p>
+                  </div>
+                  <aside className="flex items-start gap-4 border-l border-[#28B8FF]/50 py-1 pl-4 lg:justify-self-end lg:min-w-[220px]">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                        backendStatus === "connected"
+                          ? "bg-emerald-400"
+                          : backendStatus === "error"
+                            ? "bg-red-400"
+                            : "bg-amber-300"
+                      }`}
+                    />
+                    <div>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#AEBBCD]">
+                        Content service
+                      </p>
+                      <p className="mt-2 font-display text-lg font-semibold tracking-[-0.03em] text-white">
+                        {backendStatus === "connected"
+                          ? "Connected"
+                          : backendStatus === "checking"
+                            ? "Checking"
+                            : backendStatus === "error"
+                              ? "Unavailable"
+                              : "Setup required"}
+                      </p>
+                      <p className="mt-1 max-w-xs font-body text-xs leading-relaxed text-[#9AABBF]">
+                        {backendStatus === "connected"
+                          ? "Live records are available to this workspace."
+                          : backendStatus === "checking"
+                            ? "Checking access to the chapter content source."
+                            : backendStatus === "error"
+                              ? "The content source could not be reached."
+                              : "Configure the content source to manage published records."}
+                      </p>
+                    </div>
+                  </aside>
                 </motion.section>
                 <StaggerGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                   {overviewCards.map((card) => (
@@ -477,9 +517,9 @@ export default function AdminDashboard() {
                     delay: prefersReducedMotion ? 0 : 0.24,
                     ease: motionEase,
                   }}
-                  className="glass-card rounded-2xl p-6"
+                  className="border-y border-white/[0.1] py-6"
                 >
-                  <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-5">Quick Actions</p>
+                  <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#AEBBCD]">Quick actions</p>
                   <div className="flex flex-wrap gap-3">
                     {[
                       { label: "Browse Events", tab: "events" as Tab },
@@ -489,7 +529,7 @@ export default function AdminDashboard() {
                       <button
                         key={a.label}
                         onClick={() => selectTab(a.tab)}
-                        className="px-5 py-2.5 rounded-xl bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] font-heading font-medium text-sm text-[#147DCC] hover:bg-[rgba(20,125,204,0.2)] transition-all duration-200"
+                        className="min-h-11 rounded-lg border border-white/[0.12] px-4 py-2.5 font-heading text-sm font-medium text-[#D5DEEA] transition-colors duration-200 hover:border-[#28B8FF]/45 hover:text-white"
                       >
                         {a.label} <span aria-hidden>→</span>
                       </button>
@@ -510,7 +550,7 @@ export default function AdminDashboard() {
                     delay: prefersReducedMotion ? 0 : 0.3,
                     ease: motionEase,
                   }}
-                  className="glass-card rounded-2xl p-6 border-l-2 border-[#147DCC]"
+                  className="border-l-2 border-[#28B8FF] bg-white/[0.025] p-5 sm:p-6"
                 >
                   <p className="font-heading font-semibold text-white text-sm mb-2">
                     {backendStatus === "connected"
@@ -577,7 +617,7 @@ export default function AdminDashboard() {
             )}
           </AnimatePresence>
         </div>
-      </main>
+      </div>
     </motion.div>
   );
 }

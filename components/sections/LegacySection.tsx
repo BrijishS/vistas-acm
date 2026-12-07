@@ -22,24 +22,17 @@ export default function LegacySection() {
           </div>
         </FadeUp>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="relative grid gap-x-12 md:grid-cols-2">
+          <div aria-hidden="true" className="absolute left-0 right-0 top-[1.15rem] hidden h-px bg-gradient-to-r from-[#28B8FF]/60 via-white/10 to-[#28B8FF]/60 md:block" />
           {milestones.map((milestone, index) => (
             <CreativeReveal key={`${milestone.year}-${milestone.title}`} variant="archive" delay={Math.min(index * 0.045, 0.14)}>
-              <article className="glass-card h-full rounded-2xl p-7 sm:p-8">
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#147DCC]">
-                    {milestone.year}
-                  </span>
-                  <span aria-hidden className="font-mono text-lg text-[#147DCC]">
-                    {milestone.icon}
-                  </span>
+              <article className="relative border-t border-white/[0.1] pt-6 md:border-t-0 md:pt-0">
+                <div className="relative z-10 mb-6 flex items-center justify-between md:justify-start md:gap-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7DD3FC]">{milestone.year}</span>
+                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full border border-[#28B8FF]/50 bg-[#080B12] font-mono text-sm text-[#7DD3FC]">{milestone.icon}</span>
                 </div>
-                <h3 className="font-heading text-xl font-semibold text-[#F8F7FF]">
-                  {milestone.title}
-                </h3>
-                <p className="mt-3 font-body text-sm leading-relaxed text-[#D5DEEA]">
-                  {milestone.description}
-                </p>
+                <h3 className="font-display text-xl font-semibold tracking-[-0.03em] text-[#F8F7FF]">{milestone.title}</h3>
+                <p className="mt-3 max-w-lg font-body text-sm leading-relaxed text-[#D5DEEA]">{milestone.description}</p>
               </article>
             </CreativeReveal>
           ))}

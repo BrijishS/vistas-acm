@@ -7,6 +7,7 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
+import Link from "next/link";
 import { galleryItems as fallbackGalleryItems } from "@/data/gallery";
 import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
@@ -88,23 +89,50 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Gallery</p></FadeUp>
-          <CreativeReveal variant="image" delay={0.04}>
-            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
-              Moments<br /><span className="gradient-neon">together.</span>
-            </h1>
-          </CreativeReveal>
-          <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
-              A visual archive of the people, ideas, and projects that make up the chapter.
-            </p>
+      <section className="relative overflow-hidden pb-12 pt-14 sm:pb-16 sm:pt-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(360px,0.85fr)] lg:gap-16">
+          <div>
+            <FadeUp><p className="mb-6 font-mono text-[10px] uppercase tracking-[0.35em] text-[#7DD3FC]">VISTAS ACM / Gallery</p></FadeUp>
+            <CreativeReveal variant="image" delay={0.04}>
+              <h1 className="mb-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-white">
+                A chapter
+                <span className="block text-[#28B8FF]">in frames.</span>
+              </h1>
+            </CreativeReveal>
+            <FadeUp delay={0.2}>
+              <p className="max-w-xl font-body text-lg leading-relaxed text-[#D5DEEA] sm:text-xl">
+                A visual archive for the people, ideas, and projects shared by the chapter.
+              </p>
+            </FadeUp>
+          </div>
+          <FadeUp delay={0.12}>
+            <figure className="relative overflow-hidden rounded-[1.5rem] border border-white/[0.12] bg-[#101B2B]">
+              <div className="relative aspect-[1.35]">
+                <Image
+                  src="/images/vistas-campus-intro-poster.jpg"
+                  alt="VISTAS campus in Pallavaram, Chennai"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-[#080B12]/10" />
+                <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-[#080B12]/60 px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-white sm:left-6 sm:top-6 sm:text-[9px]">
+                  Campus / Chennai
+                </span>
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
+                  <span className="font-display text-lg font-medium tracking-[-0.02em] text-white sm:text-xl">
+                    VISTAS · Pallavaram
+                  </span>
+                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/70">Campus view</span>
+                </figcaption>
+              </div>
+            </figure>
           </FadeUp>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-[#080B12]">
+      <section className="bg-[#080B12] pb-24 pt-10 sm:pb-32 sm:pt-14">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
@@ -154,29 +182,36 @@ export default function GalleryPage() {
               Checking for published photographs…
             </p>
           ) : filtered.length === 0 ? (
-            <FadeUp>
-              <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
-                <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
-                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-                    <span className="font-display text-7xl text-[#7DD3FC]/80">◌</span>
+            galleryItems.length === 0 ? (
+              <FadeUp>
+                <div className="grid gap-8 border-y border-white/[0.09] py-10 sm:py-14 lg:grid-cols-[0.35fr_1fr] lg:gap-16">
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#AEBBCD]">Public archive</p>
+                    <p className="mt-3 font-display text-6xl font-semibold leading-none tracking-[-0.07em] text-white">00</p>
+                    <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#7DD3FC]">published frames</p>
                   </div>
-                  <span className="absolute bottom-6 left-7 font-mono text-[9px] uppercase tracking-[0.25em] text-[#B7C7DA]">Gallery / Archive</span>
-                </div>
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.22em] mb-4">Chapter archive</p>
-                  <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-3">Frames of what we do.</h3>
-                  <p className="font-body text-[#D8D2DF] text-sm max-w-lg leading-relaxed">
-                    No photographs have been published yet. Images and categories will appear here as the chapter adds them.
-                  </p>
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(200,197,213,0.12)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-[#D5DEEA]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#B7C7DA]" /> Archive awaiting images
-                    </span>
-                    <span className="font-mono text-[9px] text-[#AEBBCD]">{filtered.length.toString().padStart(2, "0")} frames available</span>
+                  <div className="max-w-2xl">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">Chapter archive</p>
+                    <h3 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">The gallery is ready for its first upload.</h3>
+                    <p className="mt-4 font-body text-sm leading-relaxed text-[#D5DEEA]">
+                      No chapter photographs have been published here yet. The campus image above is a location reference, not an event photograph.
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+                      <a href="https://www.instagram.com/vistas_acm/" target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#7DD3FC] transition-colors hover:text-white">
+                        Visit Instagram <span aria-hidden="true">↗</span>
+                      </a>
+                      <Link href="/contact" className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#D5DEEA] transition-colors hover:text-white">
+                        Contact the chapter <span aria-hidden="true">↗</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </FadeUp>
+              </FadeUp>
+            ) : (
+              <p role="status" className="border-y border-white/[0.09] py-8 font-body text-sm text-[#D5DEEA]">
+                No photographs match this category. Choose another filter to explore the archive.
+              </p>
+            )
           ) : (
             <>
               <p className="font-mono text-[9px] text-[#147DCC] mb-6 uppercase tracking-widest">SELECT A FRAME TO EXPAND ↗</p>

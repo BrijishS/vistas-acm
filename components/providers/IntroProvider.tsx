@@ -70,8 +70,8 @@ export function useReplayIntro() {
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const [showIntro, setShowIntro] = useState(true);
-  const [introComplete, setIntroComplete] = useState(false);
+  const [showIntro, setShowIntro] = useState(pathname === "/");
+  const [introComplete, setIntroComplete] = useState(pathname !== "/");
   const navigateHomeAfterIntro = useRef(false);
 
   const completeIntro = useCallback(() => {

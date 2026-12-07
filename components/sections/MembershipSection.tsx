@@ -128,30 +128,28 @@ export default function MembershipSection() {
   };
 
   return (
-    <section id="membership" className="py-28 sm:py-36 bg-[#080B12] relative overflow-hidden">
+    <section id="membership" className="section-deep-blend--top relative overflow-hidden py-24 sm:py-32">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <FadeUp className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em]">08 / Membership</span>
+          <span className="font-mono text-[10px] text-[#7DD3FC] uppercase tracking-[0.35em]">08 / Membership</span>
         </FadeUp>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left: headline */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
             <CreativeReveal variant="editorial" delay={0.04}>
-              <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-6">
-                Be a part of<br /><span className="gradient-neon">VISTAS ACM.</span>
+              <h2 className="mb-6 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.06em] text-white">
+                Find your place<br /><span className="text-[#28B8FF]">in the chapter.</span>
               </h2>
             </CreativeReveal>
             <FadeUp delay={0.2}>
-              <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
+              <p className="mb-10 max-w-xl font-body text-lg leading-relaxed text-[#D5DEEA]">
                 Join our community of builders, researchers and innovators. Gain access to workshops,
                 hackathons, industry events and a network of like-minded technologists.
               </p>
             </FadeUp>
 
-            {/* Benefits */}
             <CreativeReveal variant="archive" delay={0.08}>
-              <StaggerGroup className="space-y-3">
+              <StaggerGroup className="max-w-xl border-t border-white/[0.12]">
                 {[
                   { mark: "01", text: "Exclusive technical workshops and sessions" },
                   { mark: "02", text: "Industry mentorship and networking opportunities" },
@@ -159,11 +157,11 @@ export default function MembershipSection() {
                   { mark: "04", text: "Collaborative projects and research exposure" },
                 ].map((b) => (
                   <StaggerItem key={b.mark}>
-                    <div className="flex items-center gap-3">
-                      <div aria-hidden="true" className="w-8 h-8 rounded-lg bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.2)] flex items-center justify-center font-mono text-[9px] font-medium text-[#7DD3FC] flex-shrink-0">
+                    <div className="flex items-center gap-4 border-b border-white/[0.1] py-4">
+                      <div aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center font-mono text-[9px] font-medium text-[#7DD3FC]">
                         {b.mark}
                       </div>
-                      <span className="font-body text-[#D5DEEA] text-sm">{b.text}</span>
+                      <span className="font-body text-sm leading-relaxed text-[#D5DEEA]">{b.text}</span>
                     </div>
                   </StaggerItem>
                 ))}
@@ -171,9 +169,8 @@ export default function MembershipSection() {
             </CreativeReveal>
           </div>
 
-          {/* Right: form */}
           <CreativeReveal variant="panel" delay={0.06}>
-            <div className="glass-card rounded-2xl p-8">
+            <div className="rounded-2xl border border-white/[0.12] bg-[#080B12]/75 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.22)] sm:p-8 lg:p-9">
               <AnimatePresence mode="wait">
                 {state === "success" ? (
                   <motion.div
@@ -228,9 +225,10 @@ export default function MembershipSection() {
                     aria-busy={state === "sending"}
                     noValidate
                   >
-                    <div className="mb-6">
+                    <div className="mb-6 border-b border-white/[0.1] pb-5">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">Membership / application</p>
                       <h3 className="font-heading font-semibold text-white text-lg mb-1">Register your interest</h3>
-                      <p className="font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest">Free to join · Open to all VISTAS students</p>
+                      <p className="font-mono text-[9px] text-[#AEBBCD] uppercase tracking-[0.12em]">Free to join · Open to all VISTAS students</p>
                     </div>
                     {state === "error" && (
                       <div
@@ -244,7 +242,7 @@ export default function MembershipSection() {
                     {/* Name + Email row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="membership-name" className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-2">Full Name</label>
+                        <label htmlFor="membership-name" className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-2">Full Name</label>
                         <input
                           id="membership-name"
                           type="text"
@@ -262,7 +260,7 @@ export default function MembershipSection() {
                         {errors.name && <p id="membership-name-error" role="alert" aria-live="polite" className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.name}</p>}
                       </div>
                       <div>
-                        <label htmlFor="membership-email" className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-2">Email</label>
+                        <label htmlFor="membership-email" className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-2">Email</label>
                         <input
                           id="membership-email"
                           type="email"
@@ -284,7 +282,7 @@ export default function MembershipSection() {
                     {/* Department + Year row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="membership-department" className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-2">Department</label>
+                        <label htmlFor="membership-department" className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-2">Department</label>
                         <select
                           id="membership-department"
                           value={form.department}
@@ -308,7 +306,7 @@ export default function MembershipSection() {
                         {errors.department && <p id="membership-department-error" role="alert" aria-live="polite" className="mt-1.5 text-red-400 font-mono text-[10px]">{errors.department}</p>}
                       </div>
                       <div>
-                        <label htmlFor="membership-year" className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-2">Year</label>
+                        <label htmlFor="membership-year" className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-2">Year</label>
                         <select
                           id="membership-year"
                           value={form.year}
@@ -332,7 +330,7 @@ export default function MembershipSection() {
 
                     {/* Areas of interest */}
                     <div>
-                      <label className="block font-mono text-[10px] text-[#9B90A7] uppercase tracking-widest mb-3">
+                      <label className="block font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-3">
                         Areas of Interest <span className="text-[#8897AA]">(optional)</span>
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -361,7 +359,7 @@ export default function MembershipSection() {
                     <button
                       type="submit"
                       disabled={state === "sending"}
-                      className="w-full py-4 rounded-xl bg-[#147DCC] text-[#080B12] font-heading font-semibold text-sm tracking-wide hover:bg-white transition-colors duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
+                      className="w-full min-h-12 rounded-xl bg-[#28B8FF] px-5 py-3 font-heading text-sm font-semibold tracking-wide text-[#07111F] transition-colors duration-200 hover:bg-[#7DD3FC] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
                     >
                       {state === "sending" ? (
                         <>

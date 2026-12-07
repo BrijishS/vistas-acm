@@ -37,22 +37,17 @@ export default function ProjectsSection() {
 
         {featured.length === 0 ? (
           <FadeUp delay={0.1}>
-            <div className="glass-card rounded-3xl overflow-hidden grid md:grid-cols-[0.7fr_1.3fr] min-h-[260px]">
-              <div className="relative min-h-[200px] overflow-hidden border-b md:border-b-0 md:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
-                <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-                  <span className="font-mono text-4xl text-[#7DD3FC]/80">&lt;/&gt;</span>
-                </div>
-                <span className="absolute bottom-5 left-6 font-mono text-[9px] uppercase tracking-[0.2em] text-[#B7C7DA]">Projects / Showcase</span>
-              </div>
-              <div className="flex flex-col justify-center p-7 sm:p-9">
-                <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.2em] mb-3">Community showcase</p>
-                <h3 className="font-display font-semibold text-2xl text-white mb-3">More ideas are taking shape.</h3>
-                <p className="font-body text-[#D8D2DF] text-sm max-w-lg leading-relaxed">
-                  There are no published projects to display yet. Verified work and project links will appear here when the community adds them.
+            <div className="grid gap-8 border-y border-white/[0.1] py-8 sm:py-10 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">Project lab / open call</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">No projects are published in the showcase yet.</h3>
+                <p className="mt-3 font-body text-sm leading-relaxed text-[#D5DEEA]">
+                  When community work is submitted and verified, its details and links will be listed here.
                 </p>
-                <Link href="/contact" className="inline-flex items-center gap-1.5 mt-5 font-mono text-[10px] text-[#7DD3FC] hover:text-white transition-colors uppercase tracking-widest">
-                  Submit a project ↗
-                </Link>
+              </div>
+              <div className="flex flex-wrap gap-x-7 gap-y-3 md:flex-col md:items-start">
+                <Link href="/projects" className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white">Open project lab ↗</Link>
+                <Link href="/domains" className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D5DEEA] transition-colors hover:text-white">Explore computing fields →</Link>
               </div>
             </div>
           </FadeUp>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects as fallbackProjects } from "@/data/projects";
+import { domains } from "@/data/domains";
 import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import Link from "next/link";
@@ -47,44 +48,42 @@ export default function ProjectsPage() {
   });
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Projects</p></FadeUp>
-          <CreativeReveal variant="image" delay={0.04}>
-            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
-              Made to<br /><span className="gradient-neon">matter.</span>
-            </h1>
-          </CreativeReveal>
-          <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
-              A showcase for ideas built by curious people, from first prototypes to collaborative projects and experiments.
-            </p>
-          </FadeUp>
-        </div>
-      </section>
-
-      <section className="py-12 sm:py-14 bg-[#101B2B] border-y border-[rgba(200,197,213,0.08)]">
-        <div className="max-w-6xl mx-auto px-6">
-          <FadeUp>
-            <div className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
-              <div className="flex-1">
-                <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.2em] mb-3">VISTAS ACM / Project space</p>
-                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-2">Ideas deserve to be built.</h2>
-                <p className="font-body text-[#D8D2DF] text-sm">A showcase of experiments, useful tools and collaborative work from our community.</p>
-              </div>
-              <div className="flex shrink-0 items-center gap-4 rounded-xl border border-[rgba(200,197,213,0.1)] bg-[#080B12]/60 px-5 py-4">
-                <span className="font-display text-3xl font-semibold text-white">{String(projects.length).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.16em]">Published projects</p>
-                  <p className="font-body text-xs text-[#B7C7DA] mt-1">Community showcase</p>
-                </div>
-              </div>
+      <section className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-10 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(250px,0.6fr)] lg:gap-16">
+          <div>
+            <FadeUp><p className="mb-6 font-mono text-[10px] uppercase tracking-[0.35em] text-[#7DD3FC]">VISTAS ACM / Project Lab</p></FadeUp>
+            <CreativeReveal variant="image" delay={0.04}>
+              <h1 className="mb-6 max-w-3xl font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-white">
+                Make the
+                <span className="block text-[#28B8FF]">next thing.</span>
+              </h1>
+            </CreativeReveal>
+            <FadeUp delay={0.2}>
+              <p className="max-w-2xl font-body text-lg leading-relaxed text-[#D5DEEA] sm:text-xl">
+                A showcase for ideas built by curious people, from first prototypes to collaborative projects and experiments.
+              </p>
+            </FadeUp>
+          </div>
+          <FadeUp delay={0.16}>
+            <div className="border-l border-white/15 py-2 pl-5 sm:pl-7">
+              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#AEBBCD]">Project index</p>
+              <p className="mt-3 font-display text-5xl font-semibold leading-none tracking-[-0.06em] text-white">
+                {String(projects.length).padStart(2, "0")}
+              </p>
+              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#7DD3FC]">
+                {projects.length === 1 ? "project published" : "projects published"}
+              </p>
+              <p className="mt-4 max-w-xs font-body text-sm leading-relaxed text-[#B7C7DA]">
+                {projects.length > 0
+                  ? "Explore the work shared by the VISTAS ACM community."
+                  : "This lab only features projects submitted and verified by the community."}
+              </p>
             </div>
           </FadeUp>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 bg-[#080B12]">
+      <section className="bg-[#080B12] pb-24 pt-10 sm:pb-32 sm:pt-14">
         <div className="max-w-6xl mx-auto px-6">
           {error && (
             <p role="alert" className="mb-6 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-3 text-sm text-amber-100">
@@ -145,24 +144,37 @@ export default function ProjectsPage() {
             </p>
           ) : projects.length === 0 ? (
             <FadeUp>
-              <div className="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-[0.9fr_1.1fr] min-h-[300px]">
-                <div className="relative min-h-[220px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[rgba(200,197,213,0.1)] bg-[#13243A]">
-                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-                    <span className="font-mono text-5xl text-[#7DD3FC]/80">&lt;/&gt;</span>
-                  </div>
-                  <span className="absolute bottom-6 left-7 font-mono text-[9px] uppercase tracking-[0.25em] text-[#B7C7DA]">Projects / Showcase</span>
-                </div>
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <p className="font-mono text-[9px] text-[#7DD3FC] uppercase tracking-[0.22em] mb-4">Community showcase</p>
-                  <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white mb-3">A place for work in progress.</h3>
-                  <p className="font-body text-[#D8D2DF] text-sm max-w-lg leading-relaxed">
-                    There are no published projects to display yet. Verified project details and links will appear here when the community submits them.
+              <div className="grid gap-10 border-y border-white/[0.09] py-10 sm:py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">Project lab / currently unlisted</p>
+                  <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
+                    The showcase is waiting for its first published project.
+                  </h2>
+                  <p className="mt-4 font-body text-sm leading-relaxed text-[#D5DEEA]">
+                    No project records are available in the public directory yet. We will only display work that has been submitted and confirmed by the community.
                   </p>
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(200,197,213,0.12)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-[#D5DEEA]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#B7C7DA]" /> Awaiting published projects
-                    </span>
-                    <span className="font-mono text-[9px] text-[#AEBBCD]">{projects.length.toString().padStart(2, "0")} in the showcase</span>
+                  <Link href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[#7DD3FC] transition-colors hover:text-white">
+                    Share a project idea <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+                <div className="border-t border-white/[0.09] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#AEBBCD]">
+                    Explore a field while the lab grows
+                  </p>
+                  <div className="mt-5 grid gap-x-8 sm:grid-cols-2">
+                    {domains.map((domain, index) => (
+                      <Link
+                        key={domain.id}
+                        href="/domains"
+                        className="group flex min-h-12 items-center justify-between gap-4 border-b border-white/[0.08] py-3 transition-colors hover:border-[#28B8FF]/40"
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <span className="font-mono text-[9px] text-[#7DD3FC]">{String(index + 1).padStart(2, "0")}</span>
+                          <span className="truncate font-heading text-sm text-[#D5DEEA] transition-colors group-hover:text-white">{domain.shortName}</span>
+                        </span>
+                        <span aria-hidden="true" className="text-sm text-[#7DD3FC] transition-transform group-hover:translate-x-1">↗</span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -361,10 +373,10 @@ export default function ProjectsPage() {
             className="mt-16 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.09] pt-7"
           >
             <Link
-              href="/admin"
+              href="/domains"
               className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
             >
-              Continue to Dashboard <span aria-hidden="true">→</span>
+              Explore technical domains <span aria-hidden="true">→</span>
             </Link>
             <Link
               href="/legacy"

@@ -13,7 +13,7 @@ export default function DomainsPage() {
 
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
-      <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
+      <section className="relative pt-14 pb-24 sm:pt-20 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Domains</p></FadeUp>
           <CreativeReveal variant="editorial" delay={0.04}>
@@ -30,7 +30,7 @@ export default function DomainsPage() {
       </section>
 
       {/* Overview */}
-      <section className="py-20 sm:py-24 bg-[#101B2B] border-y border-[rgba(200,197,213,0.06)]">
+      <section className="section-deep-blend py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-6">
           <FadeUp className="text-center mb-14">
             <p className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mb-2">Explore computing</p>

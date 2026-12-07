@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { chapterInfo } from "@/data/chapter";
-import { domains } from "@/data/domains";
-import { teamDirectoryMembers } from "@/data/team";
 import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
@@ -28,39 +27,60 @@ export default function AboutPage() {
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeUp>
-            <p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / About</p>
-          </FadeUp>
-          <CreativeReveal variant="editorial" delay={0.04}>
-            <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
-              Curiosity<br /><span className="gradient-neon">makes.</span>
-            </h1>
-          </CreativeReveal>
-          <FadeUp delay={0.2}>
-            <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
-              A student community where computing is explored through shared learning, ambitious ideas, and hands-on making.
-            </p>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="bg-[#101B2B] border-y border-[rgba(200,197,213,0.06)] py-10">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-3 gap-6">
-          {[
-            { value: teamDirectoryMembers.length.toString(), label: "Team Members" },
-            { value: domains.length.toString(), label: "Computing Domains" },
-            { value: chapterInfo.charterDate, label: "Chartered" },
-          ].map((s, i) => (
-            <FadeUp key={s.label} delay={i * 0.1}>
-              <div className="text-center">
-                <p className="font-display font-black text-[clamp(1.25rem,5vw,3rem)] gradient-neon">{s.value}</p>
-                <p className="font-mono text-[10px] text-[#AEBBCD] uppercase tracking-widest mt-2">{s.label}</p>
+      <section className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(360px,0.85fr)] lg:gap-16">
+          <div>
+            <FadeUp>
+              <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[#7DD3FC]">VISTAS ACM / About</p>
+            </FadeUp>
+            <CreativeReveal variant="editorial" delay={0.04}>
+              <h1 className="mb-6 font-display text-[clamp(3.2rem,8vw,7rem)] font-semibold leading-[0.87] tracking-[-0.07em] text-white">
+                Curious
+                <span className="block text-[#28B8FF]">by design.</span>
+              </h1>
+            </CreativeReveal>
+            <FadeUp delay={0.2}>
+              <p className="max-w-xl font-body text-lg leading-relaxed text-[#D5DEEA] sm:text-xl">
+                VISTAS ACM brings students together to explore computing, build practical skills, and share what they learn.
+              </p>
+            </FadeUp>
+            <FadeUp delay={0.28}>
+              <div className="mt-9 grid max-w-xl grid-cols-[1fr_auto] items-end gap-4 border-t border-white/[0.12] pt-5">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#AEBBCD]">A student chapter at</p>
+                  <p className="mt-2 max-w-sm font-heading text-sm font-semibold leading-relaxed text-white sm:text-base">
+                    {chapterInfo.institution}
+                  </p>
+                  <p className="mt-1 font-body text-sm text-[#B7C7DA]">{chapterInfo.location}</p>
+                </div>
+                <p className="pb-1 text-right font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC]">
+                  Chartered<br />{chapterInfo.charterDate}
+                </p>
               </div>
             </FadeUp>
-          ))}
+          </div>
+          <FadeUp delay={0.16}>
+            <figure className="relative isolate overflow-hidden bg-[#101B2B]">
+              <div className="relative aspect-[1.16] sm:aspect-[1.45] lg:aspect-[0.94]">
+                <Image
+                  src="/images/vistas-campus-intro-poster.jpg"
+                  alt="VISTAS campus in Pallavaram, Chennai"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 46vw"
+                  className="object-cover"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#080B12]/90 via-[#080B12]/10 to-transparent" />
+                <div aria-hidden="true" className="absolute inset-x-5 top-5 h-px bg-white/40 sm:inset-x-7 sm:top-7" />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 sm:p-7">
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7DD3FC]">Our home / Chennai</p>
+                    <p className="mt-2 font-display text-xl font-semibold tracking-[-0.035em] text-white sm:text-2xl">VISTAS · Pallavaram</p>
+                  </div>
+                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.15em] text-white/75">VISTAS ACM</span>
+                </figcaption>
+              </div>
+            </figure>
+          </FadeUp>
         </div>
       </section>
 
@@ -89,7 +109,7 @@ export default function AboutPage() {
                       <motion.div
                         whileHover={prefersReducedMotion ? undefined : { x: 4 }}
                         transition={{ duration: motionDurations.fast, ease: motionEase }}
-                        className="glass-card rounded-xl p-5 flex gap-4"
+                        className="flex items-start gap-4 border-l border-white/10 py-2 pl-4 transition-colors hover:border-[#7DD3FC]/50"
                       >
                       <span className="font-mono text-[#147DCC] font-bold text-sm">{item.n}</span>
                       <div>
@@ -150,12 +170,12 @@ export default function AboutPage() {
                   </AnimatePresence>
                 </CreativeReveal>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-8">
                 {chapterInfo.pillars.map((p, i) => (
                   <FadeUp key={p.title} delay={0.2 + i * 0.08}>
-                    <div className="glass-card rounded-xl p-5">
+                    <div className="min-w-0">
                       <h4 className="font-heading font-semibold text-white mb-1">{p.title}</h4>
-                      <p className="font-body text-[10px] text-[#D5DEEA] leading-relaxed">{p.description}</p>
+                      <p className="font-body text-xs text-[#D5DEEA] leading-relaxed">{p.description}</p>
                     </div>
                   </FadeUp>
                 ))}
@@ -166,7 +186,7 @@ export default function AboutPage() {
       </section>
 
       {/* How we move forward */}
-      <section className="py-24 bg-[#101B2B]">
+      <section className="section-deep-blend py-24">
         <div className="max-w-6xl mx-auto px-6">
           <FadeUp className="text-center mb-16">
             <p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-4">How We Move Forward</p>
@@ -175,17 +195,16 @@ export default function AboutPage() {
             </h2>
           </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {chapterInfo.principles.map((p, i) => (
               <FadeUp key={p.step} delay={i * 0.1}>
-                <div className="glass-card rounded-2xl p-7 relative overflow-hidden group h-full">
-                  <span className="absolute top-4 right-4 font-mono text-5xl text-white/[0.03] font-black">{p.step}</span>
-                  <div className="mb-4">
-                    <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">{p.step} / {p.title}</span>
-                  </div>
-                  <h3 className="font-heading font-semibold text-white text-lg mb-3">{p.subtitle}</h3>
-                  <p className="font-body text-sm text-[#D5DEEA] leading-relaxed">{p.description}</p>
-                </div>
+                <article className="h-full border-t border-white/10 pt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7DD3FC]">
+                    {p.step} / {p.title}
+                  </p>
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-white">{p.subtitle}</h3>
+                  <p className="mt-3 font-body text-sm leading-relaxed text-[#D5DEEA]">{p.description}</p>
+                </article>
               </FadeUp>
             ))}
           </div>

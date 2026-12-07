@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   NEWS_CATEGORIES,
@@ -144,9 +145,52 @@ export default function AnnouncementFeed({
           Loading chapter updates…
         </p>
       ) : loadError ? (
-        <p className="rounded-xl border border-red-300/15 bg-red-300/[0.04] p-4 font-body text-sm text-red-200" role="alert">
-          {loadError}
-        </p>
+        compact ? (
+          <p className="rounded-xl border border-red-300/15 bg-red-300/[0.04] p-4 font-body text-sm text-red-200" role="alert">
+            {loadError}
+          </p>
+        ) : (
+          <section
+            aria-labelledby="newsroom-status-heading"
+            className="grid gap-6 border-y border-white/[0.1] py-7 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:gap-10 sm:py-9"
+          >
+            <div className="flex items-start justify-between gap-4 sm:block">
+              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+                Publication status
+              </p>
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#AEBBCD]">
+                Unavailable
+              </span>
+            </div>
+            <div>
+              <h2
+                id="newsroom-status-heading"
+                className="max-w-2xl font-display text-2xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-3xl"
+              >
+                Chapter updates will appear here when the newsroom is available.
+              </h2>
+              <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-[#D5DEEA]" role="alert">
+                {loadError}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                <Link
+                  href="/contact"
+                  className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
+                >
+                  Contact the chapter ↗
+                </Link>
+                <a
+                  href="https://www.instagram.com/vistas_acm/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#B7C7DA] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
+                >
+                  Chapter Instagram ↗
+                </a>
+              </div>
+            </div>
+          </section>
+        )
       ) : visibleAnnouncements.length === 0 ? (
         <p className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 font-body text-sm leading-relaxed text-[#D5DEEA]">
           No published chapter updates are available yet. Confirmed news and

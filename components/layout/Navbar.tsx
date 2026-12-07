@@ -235,7 +235,7 @@ export default function Navbar() {
         aria-label="Primary navigation"
         inert={!navbarVisible}
       >
-        <div className="mx-auto flex w-[calc(100%-2rem)] max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 max-[359px]:gap-x-2 max-[359px]:px-2 sm:px-5 xl:flex-nowrap xl:gap-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-3 max-[359px]:gap-x-2 max-[359px]:px-4 xl:flex-nowrap xl:gap-4">
           <Link
             href="/"
             aria-label="Replay the VISTAS ACM introduction and go to home"
