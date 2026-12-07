@@ -87,6 +87,57 @@ body {
   --route-entry-opacity: 0.96;
 }
 
+.page-transition-shell[data-page-motion="about"] {
+  --route-entry-transform: translate3d(0, 14px, 0);
+  --route-entry-opacity: 0.92;
+}
+
+.page-transition-shell[data-page-motion="team"] {
+  --route-entry-transform: translate3d(14px, 0, 0);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="events"] {
+  --route-entry-transform: translate3d(0, 10px, 0);
+  --route-entry-opacity: 0.93;
+}
+
+.page-transition-shell[data-page-motion="projects"] {
+  --route-entry-transform: translate3d(0, 8px, 0) scale(0.99);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="gallery"] {
+  --route-entry-transform: scale(0.985);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="legacy"] {
+  --route-entry-transform: translate3d(-12px, 0, 0);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="contact"] {
+  --route-entry-transform: translate3d(12px, 0, 0);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="news"] {
+  --route-entry-transform: translate3d(0, -10px, 0);
+  --route-entry-opacity: 0.93;
+}
+
+.page-transition-shell[data-page-motion="domains"] {
+  --route-entry-transform: translate3d(0, 10px, 0) scale(0.99);
+  --route-entry-opacity: 0.94;
+}
+
+.page-transition-shell[data-page-motion="courses"],
+.page-transition-shell[data-page-motion="reports"] {
+  --route-entry-transform: translate3d(-8px, 8px, 0);
+  --route-entry-opacity: 0.94;
+}
+
 body.route-transition-exiting .page-transition-shell {
   animation: none;
   opacity: 0;
@@ -301,6 +352,21 @@ html.lenis { height: auto; }
 /* ─── Focus ─────────────────────────────────────────────── */
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
 
+input:not([type="checkbox"]),
+textarea,
+select {
+  transition:
+    border-color var(--motion-duration-fast) ease,
+    background-color var(--motion-duration-fast) ease,
+    box-shadow var(--motion-duration-fast) ease;
+}
+
+input:not([type="checkbox"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(40, 184, 255, 0.12);
+}
+
 /* ─── Cinematic Intro ───────────────────────────────────── */
 .intro-screen {
   isolation: isolate;
@@ -426,11 +492,11 @@ html.lenis { height: auto; }
 @keyframes intro-lockup-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.985);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
   }
 }
 
@@ -645,6 +711,12 @@ html.lenis { height: auto; }
     clip-path: none !important;
     transform: none !important;
     transition: none !important;
+  }
+  .intro-campus-poster,
+  .intro-campus-video,
+  .intro-campus-caption,
+  .intro-brand-lockup {
+    animation: none !important;
   }
 }
 

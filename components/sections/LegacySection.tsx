@@ -1,5 +1,5 @@
 import { milestones } from "@/data/milestones";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import Link from "next/link";
 
 export default function LegacySection() {
@@ -24,7 +24,7 @@ export default function LegacySection() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {milestones.map((milestone, index) => (
-            <FadeUp key={`${milestone.year}-${milestone.title}`} delay={index * 0.1}>
+            <CreativeReveal key={`${milestone.year}-${milestone.title}`} variant="archive" delay={Math.min(index * 0.045, 0.14)}>
               <article className="glass-card h-full rounded-2xl p-7 sm:p-8">
                 <div className="mb-6 flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#147DCC]">
@@ -41,7 +41,7 @@ export default function LegacySection() {
                   {milestone.description}
                 </p>
               </article>
-            </FadeUp>
+            </CreativeReveal>
           ))}
         </div>
 

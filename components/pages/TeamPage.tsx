@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CinematicRolePortrait from "@/components/team/CinematicRolePortrait";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import { sortTeamMembers } from "@/components/team/orderedTeamMembers";
@@ -139,12 +139,19 @@ export default function TeamPage() {
           </p>
         ) : visibleMembers.length > 0 ? (
           <div className="space-y-16 sm:space-y-24">
+            <AnimatePresence mode="popLayout" initial={false}>
             {visibleMembers.map((member, index) => (
               <motion.article
                 key={member.id}
                 id={`team-member-${member.id}`}
+                layout={!prefersReducedMotion}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: 0, x: -18, scale: 0.99 }
+                }
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : motionDurations.reveal,
@@ -221,6 +228,7 @@ export default function TeamPage() {
                 )}
               </motion.article>
             ))}
+            </AnimatePresence>
           </div>
         ) : (
           <div

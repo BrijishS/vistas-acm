@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { teamDirectoryMembers } from "@/data/team";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { usePublicContent } from "@/components/hooks/usePublicContent";
 import { mapPublicTeamMember } from "@/lib/public-content";
 
@@ -41,7 +41,7 @@ export default function TeamSection() {
         ) : featured.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {featured.map((member, i) => (
-              <FadeUp key={member.id} delay={i * 0.08}>
+              <CreativeReveal key={member.id} variant={i % 2 === 0 ? "panel" : "archive"} delay={Math.min(i * 0.045, 0.14)}>
                 <div className="glass-card group rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1">
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(20,125,204,0.15)] bg-[rgba(20,125,204,0.08)] transition-colors duration-300 group-hover:border-[rgba(20,125,204,0.4)]">
                     <span className="font-heading text-xl font-bold text-[#147DCC]">
@@ -79,7 +79,7 @@ export default function TeamSection() {
                     </a>
                   )}
                 </div>
-              </FadeUp>
+              </CreativeReveal>
             ))}
           </div>
         ) : (

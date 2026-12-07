@@ -1,6 +1,6 @@
 "use client";
 
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 
 export default function SocialSection() {
   return (
@@ -23,7 +23,7 @@ export default function SocialSection() {
           </p>
         </FadeUp>
 
-        <FadeUp delay={0.3}>
+        <CreativeReveal variant="image" delay={0.08}>
           <a
             href="https://www.instagram.com/vistas_acm/"
             target="_blank"
@@ -48,7 +48,7 @@ export default function SocialSection() {
               Follow on Instagram ↗
             </span>
           </a>
-        </FadeUp>
+        </CreativeReveal>
       </div>
     </section>
   );

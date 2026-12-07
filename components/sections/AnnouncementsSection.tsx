@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal } from "@/components/ui/Animated";
 import AnnouncementFeed from "@/components/news/AnnouncementFeed";
 
 export default function AnnouncementsSection() {
   return (
     <section id="announcements" className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <FadeUp>
+        <CreativeReveal variant="archive">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#78C8FF]">
@@ -24,7 +24,7 @@ export default function AnnouncementsSection() {
             </Link>
           </div>
           <AnnouncementFeed compact />
-        </FadeUp>
+        </CreativeReveal>
       </div>
     </section>
   );

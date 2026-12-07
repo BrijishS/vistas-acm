@@ -249,6 +249,7 @@ export default function Navbar() {
               width={442}
               height={374}
               sizes="(min-width: 640px) 44px, 40px"
+              loading="eager"
               className="h-10 w-10 shrink-0 object-contain max-[359px]:h-8 max-[359px]:w-8 sm:h-11 sm:w-11"
             />
             <span className="flex flex-col leading-none">

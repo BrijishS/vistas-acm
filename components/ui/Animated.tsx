@@ -206,32 +206,45 @@ export function CreativeReveal({
   children,
   delay = 0,
   className = "",
-  direction = "up",
+  variant = "story",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  direction?: "up" | "left" | "right";
+  variant?: "story" | "editorial" | "image" | "archive" | "panel";
 }) {
   const prefersReducedMotion = useReducedMotion() === true;
-  const offset =
-    direction === "left"
-      ? { x: -18, y: 0 }
-      : direction === "right"
-        ? { x: 18, y: 0 }
-        : { x: 0, y: 14 };
+  const initial =
+    variant === "editorial"
+      ? { opacity: 0, y: 10, scaleX: 0.975 }
+      : variant === "image"
+        ? { opacity: 0, x: 10, y: 6, scale: 1.025 }
+        : variant === "archive"
+          ? { opacity: 0, y: -12, scale: 0.985 }
+          : variant === "panel"
+            ? { opacity: 0, x: 18 }
+            : { opacity: 0, y: 18 };
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-72px 0px" }}
+      initial={prefersReducedMotion ? false : initial}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        scaleX: 1,
+      }}
+      viewport={{ once: true, amount: 0.12, margin: "-72px 0px" }}
       transition={getTransition(
-        motionDurations.reveal,
+        variant === "image" || variant === "editorial"
+          ? motionDurations.heading
+          : motionDurations.reveal,
         delay,
         prefersReducedMotion,
         motionEase,
       )}
+      style={variant === "editorial" ? { transformOrigin: "left center" } : undefined}
       className={className}
     >
       {children}

@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { FadeUp, StaggerGroup, StaggerItem } from "@/components/ui/Animated";
+import {
+  CreativeReveal,
+  FadeUp,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 type FormState = "idle" | "sending" | "success" | "error";
@@ -132,11 +137,11 @@ export default function MembershipSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left: headline */}
           <div>
-            <FadeUp delay={0.1}>
+            <CreativeReveal variant="editorial" delay={0.04}>
               <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-6">
                 Be a part of<br /><span className="gradient-neon">VISTAS ACM.</span>
               </h2>
-            </FadeUp>
+            </CreativeReveal>
             <FadeUp delay={0.2}>
               <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
                 Join our community of builders, researchers and innovators. Gain access to workshops,
@@ -145,7 +150,7 @@ export default function MembershipSection() {
             </FadeUp>
 
             {/* Benefits */}
-            <FadeUp delay={0.3}>
+            <CreativeReveal variant="archive" delay={0.08}>
               <StaggerGroup className="space-y-3">
                 {[
                   { mark: "01", text: "Exclusive technical workshops and sessions" },
@@ -163,11 +168,11 @@ export default function MembershipSection() {
                   </StaggerItem>
                 ))}
               </StaggerGroup>
-            </FadeUp>
+            </CreativeReveal>
           </div>
 
           {/* Right: form */}
-          <FadeUp delay={0.2}>
+          <CreativeReveal variant="panel" delay={0.06}>
             <div className="glass-card rounded-2xl p-8">
               <AnimatePresence mode="wait">
                 {state === "success" ? (
@@ -374,7 +379,7 @@ export default function MembershipSection() {
                 )}
               </AnimatePresence>
             </div>
-          </FadeUp>
+          </CreativeReveal>
         </div>
       </div>
     </section>

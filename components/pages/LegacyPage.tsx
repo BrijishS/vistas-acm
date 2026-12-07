@@ -2,9 +2,36 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll } from "framer-motion";
 import { milestones } from "@/data/milestones";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
+
+function MilestoneIndicator({ isExpanded }: { isExpanded: boolean }) {
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const hasReached = useInView(markerRef, { once: true, amount: 0.75 });
+  const prefersReducedMotion = useReducedMotion() === true;
+  const highlighted = isExpanded || hasReached;
+
+  return (
+    <motion.span
+      ref={markerRef}
+      aria-hidden="true"
+      initial={false}
+      animate={{
+        scale: highlighted ? 1 : 0.82,
+        borderColor: highlighted ? "#7DD3FC" : "rgba(40,184,255,0.55)",
+        backgroundColor: highlighted ? "#147DCC" : "#080B12",
+      }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : motionDurations.tab,
+        ease: motionEase,
+      }}
+      className="absolute left-0 top-5 flex h-[15px] w-[15px] items-center justify-center rounded-full border"
+    >
+      <span className="h-1 w-1 rounded-full bg-[#D5F3FF]" />
+    </motion.span>
+  );
+}
 
 export default function LegacyPage() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -94,16 +121,7 @@ export default function LegacyPage() {
                     }}
                     className="relative pl-8 sm:pl-10"
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 top-5 flex h-[15px] w-[15px] items-center justify-center rounded-full border ${
-                        isExpanded
-                          ? "border-[#7DD3FC] bg-[#147DCC] shadow-[0_0_12px_rgba(40,184,255,0.45)]"
-                          : "border-[#28B8FF]/55 bg-[#080B12]"
-                      }`}
-                    >
-                      <span className="h-1 w-1 rounded-full bg-[#D5F3FF]" />
-                    </span>
+                    <MilestoneIndicator isExpanded={isExpanded} />
 
                     <div className="rounded-2xl border border-white/[0.09] bg-white/[0.02] transition-colors hover:border-[#147DCC]/40">
                       <button

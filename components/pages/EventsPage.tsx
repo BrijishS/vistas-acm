@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { events as fallbackEvents, type Event } from "@/data/events";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import { usePublicContent } from "@/components/hooks/usePublicContent";
 import { mapPublicEvent } from "@/lib/public-content";
@@ -39,11 +39,11 @@ export default function EventsPage() {
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Events</p></FadeUp>
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="editorial" delay={0.04}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Make<br /><span className="gradient-neon">something.</span>
             </h1>
-          </FadeUp>
+          </CreativeReveal>
           <FadeUp delay={0.2}>
             <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
               Workshops, talks, and community moments are where ideas meet people.

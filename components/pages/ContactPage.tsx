@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { buildContactMailto } from "@/lib/contact";
 
 const interests = [
@@ -35,11 +35,11 @@ export default function ContactPage() {
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Connect</p></FadeUp>
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="editorial" delay={0.04}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Find your<br /><span className="gradient-neon">way in.</span>
             </h1>
-          </FadeUp>
+          </CreativeReveal>
           <FadeUp delay={0.2}>
             <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
               Have a question, an event idea, or a project to share? Reach out to the chapter team.
@@ -83,7 +83,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right: form */}
-          <FadeUp delay={0.2}>
+          <CreativeReveal variant="panel" delay={0.08}>
             <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-5 sm:p-8 lg:p-9 flex flex-col gap-5">
               <div>
                 <h3 className="font-heading font-semibold text-xl text-white">Write to the chapter</h3>
@@ -159,7 +159,7 @@ export default function ContactPage() {
                   </button>
                 </FadeUp>
             </form>
-          </FadeUp>
+          </CreativeReveal>
         </div>
       </section>
     </div>

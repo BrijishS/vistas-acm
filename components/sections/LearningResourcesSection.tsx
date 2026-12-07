@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 
 export default function LearningResourcesSection() {
   return (
@@ -22,7 +22,7 @@ export default function LearningResourcesSection() {
         </FadeUp>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="panel" delay={0.04}>
             <a
               href="https://dl.acm.org/"
               target="_blank"
@@ -45,9 +45,9 @@ export default function LearningResourcesSection() {
                 Visit the library ↗
               </span>
             </a>
-          </FadeUp>
+          </CreativeReveal>
 
-          <FadeUp delay={0.18}>
+          <CreativeReveal variant="image" delay={0.08}>
             <Link
               href="/courses"
               className="group flex h-full min-h-48 flex-col justify-between rounded-2xl border border-[rgba(200,197,213,0.12)] bg-white/[0.02] p-7 transition-colors hover:border-[rgba(20,125,204,0.4)] hover:bg-white/[0.035] sm:p-8"
@@ -68,7 +68,7 @@ export default function LearningResourcesSection() {
                 Explore learning sessions →
               </span>
             </Link>
-          </FadeUp>
+          </CreativeReveal>
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ A premium, production-ready website for the VISTAS ACM Student Chapter at Vels I
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion with shared timing and reduced-motion support |
+| Animation | Framer Motion with page-specific reveal styles, shared timing, and reduced-motion support |
 | Campus intro | Native HTML video with a 7-second maximum |
 | Smooth Scroll | Lenis |
 | Fonts | Space Grotesk, Sora, Inter, IBM Plex Mono |
@@ -122,8 +122,9 @@ configured. It does not create sample or fabricated chapter updates.
 - [x] VISTAS ACM logo can replay the campus intro
 - [x] Responsive design (mobile / tablet / desktop)
 - [x] Smooth scroll (Lenis)
-- [x] Shared Framer Motion timing, reduced-motion-aware reveals, and staggered admin dashboard transitions
-- [x] Animated homepage sections with scroll triggers
+- [x] Shared Framer Motion timing, page-specific reveals, route transitions, and staggered dashboard navigation
+- [x] Scroll-responsive homepage hero and global scroll progress
+- [x] Contextual interactions for mission/vision, domain selection, team filters, event/project details, timeline, gallery lightbox, and membership states
 - [x] Interactive domains explorer
 - [x] Team directory with member profiles and verified local roster fallback
 - [x] Gallery lightbox and category filter when images are published

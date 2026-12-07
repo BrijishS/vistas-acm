@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal } from "@/components/ui/Animated";
 
 export default function ActivityReportsPage() {
   return (
     <div className="min-h-screen">
       <section className="relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-40">
         <div className="relative z-10 mx-auto max-w-6xl px-6">
-          <FadeUp>
+          <CreativeReveal variant="editorial">
             <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.5em] text-[#147DCC]">
               VISTAS ACM / Chapter record
             </p>
@@ -18,13 +18,13 @@ export default function ActivityReportsPage() {
               A record of chapter activities, published when verified reports
               are available.
             </p>
-          </FadeUp>
+          </CreativeReveal>
         </div>
       </section>
 
       <section className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-6xl px-6">
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="archive" delay={0.08}>
             <div className="glass-card rounded-3xl p-7 sm:p-10 lg:p-12">
               <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-[#147DCC]">
                 Activity reports
@@ -52,7 +52,7 @@ export default function ActivityReportsPage() {
                 </Link>
               </div>
             </div>
-          </FadeUp>
+          </CreativeReveal>
         </div>
       </section>
     </div>

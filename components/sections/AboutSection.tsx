@@ -4,7 +4,7 @@ import Link from "next/link";
 import { chapterInfo } from "@/data/chapter";
 import { domains } from "@/data/domains";
 import { teamDirectoryMembers } from "@/data/team";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 
 export default function AboutSection() {
   return (
@@ -16,12 +16,12 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <div>
-            <FadeUp delay={0.1}>
+            <CreativeReveal variant="editorial" delay={0.04}>
               <h2 className="font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] tracking-tight text-white mb-8">
                 Learn it.<br />
                 <span className="gradient-neon">Make it real.</span>
               </h2>
-            </FadeUp>
+            </CreativeReveal>
 
             <FadeUp delay={0.2}>
               <p className="font-body text-[#D5DEEA] text-lg leading-relaxed mb-10">
@@ -36,7 +36,7 @@ export default function AboutSection() {
                 { n: "01", label: "Our Mission", text: chapterInfo.mission },
                 { n: "02", label: "Our Vision", text: chapterInfo.vision },
               ].map((item, i) => (
-                <FadeUp key={item.n} delay={0.3 + i * 0.1}>
+                <CreativeReveal key={item.n} variant={i === 0 ? "panel" : "archive"} delay={0.04 * i}>
                   <div className="glass-card rounded-xl p-6">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest">{item.n}</span>
@@ -44,7 +44,7 @@ export default function AboutSection() {
                     </div>
                     <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">{item.text}</p>
                   </div>
-                </FadeUp>
+                </CreativeReveal>
               ))}
             </div>
 
@@ -59,8 +59,8 @@ export default function AboutSection() {
 
           <div className="grid grid-cols-2 gap-4">
             {chapterInfo.pillars.map((pillar, i) => (
-              <FadeUp key={pillar.title} delay={i * 0.1}>
-                <div className="glass-card rounded-xl p-6 aspect-square flex flex-col justify-between group cursor-default">
+              <CreativeReveal key={pillar.title} variant={i % 2 === 0 ? "image" : "panel"} delay={Math.min(i * 0.04, 0.12)}>
+                <div className="glass-card rounded-xl p-6 aspect-square flex flex-col justify-between group cursor-default transition-transform duration-300 hover:-translate-y-1">
                   <div className="w-8 h-8 rounded-lg border border-[rgba(20,125,204,0.2)] flex items-center justify-center group-hover:border-[#147DCC] transition-colors duration-300">
                     <span className="font-mono text-[10px] text-[#147DCC]">0{i + 1}</span>
                   </div>
@@ -69,7 +69,7 @@ export default function AboutSection() {
                     <p className="font-body text-xs text-[#AEBBCD] leading-relaxed">{pillar.description}</p>
                   </div>
                 </div>
-              </FadeUp>
+              </CreativeReveal>
             ))}
           </div>
         </div>

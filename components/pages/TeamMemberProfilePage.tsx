@@ -60,7 +60,18 @@ export default function TeamMemberProfilePage({
                       {member.category ?? member.department}
                     </p>
                     <h1 className="mt-2 break-words font-display text-2xl font-semibold leading-tight tracking-[-0.04em] text-[#F8F7FF] sm:text-4xl lg:text-5xl">
-                      {member.name}
+                      <motion.span
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : motionDurations.heading,
+                          delay: prefersReducedMotion ? 0 : 0.12,
+                          ease: motionEase,
+                        }}
+                        className="block"
+                      >
+                        {member.name}
+                      </motion.span>
                     </h1>
                     <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#28B8FF] sm:text-xs">
                       {member.role}

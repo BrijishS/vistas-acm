@@ -8,7 +8,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { galleryItems as fallbackGalleryItems } from "@/data/gallery";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 import { usePublicContent } from "@/components/hooks/usePublicContent";
 import { mapPublicGalleryItem } from "@/lib/public-content";
@@ -91,11 +91,11 @@ export default function GalleryPage() {
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Gallery</p></FadeUp>
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="image" delay={0.04}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Moments<br /><span className="gradient-neon">together.</span>
             </h1>
-          </FadeUp>
+          </CreativeReveal>
           <FadeUp delay={0.2}>
             <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
               A visual archive of the people, ideas, and projects that make up the chapter.
@@ -186,7 +186,7 @@ export default function GalleryPage() {
                   <motion.div
                     key={item.id}
                     layout={!prefersReducedMotion}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 5, scale: 1.025 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8, scale: 1.025 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.985 }}
                     viewport={{ once: true, margin: "-64px 0px" }}

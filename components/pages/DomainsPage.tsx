@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { domains } from "@/data/domains";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 export default function DomainsPage() {
   const [activeTab, setActiveTab] = useState(0);
+  const prefersReducedMotion = useReducedMotion() === true;
   const active = domains[activeTab];
 
   return (
@@ -14,11 +16,11 @@ export default function DomainsPage() {
       <section className="relative pt-36 pb-24 sm:pt-40 sm:pb-28 overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <FadeUp><p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / Domains</p></FadeUp>
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="editorial" delay={0.04}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Explore<br /><span className="gradient-neon">what&apos;s next.</span>
             </h1>
-          </FadeUp>
+          </CreativeReveal>
           <FadeUp delay={0.2}>
             <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
               From intelligent systems to digital experiences, explore the fields that make computing an endless space to learn and build.
@@ -39,12 +41,14 @@ export default function DomainsPage() {
           </FadeUp>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {domains.map((d, i) => (
-              <FadeUp key={d.id} delay={i * 0.08}>
-                <button
+              <CreativeReveal key={d.id} variant={i % 2 === 0 ? "panel" : "image"} delay={Math.min(i * 0.035, 0.14)}>
+                <motion.button
                   type="button"
                   onClick={() => setActiveTab(i)}
                   aria-pressed={activeTab === i}
-                  className={`glass-card rounded-2xl p-6 sm:p-7 w-full min-h-[220px] text-left cursor-pointer hover:-translate-y-1 transition-all duration-300 ${activeTab === i ? "border-[rgba(20,125,204,0.5)] bg-[#1A1230]" : ""}`}
+                  whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  className={`glass-card rounded-2xl p-6 sm:p-7 w-full min-h-[220px] text-left cursor-pointer transition-colors duration-300 ${activeTab === i ? "border-[rgba(20,125,204,0.5)] bg-[#1A1230]" : ""}`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-5">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[rgba(20,125,204,0.25)] bg-[rgba(20,125,204,0.1)] font-mono text-lg text-[#7DD3FC]">{d.icon}</span>
@@ -57,8 +61,8 @@ export default function DomainsPage() {
                       <span key={a} className="font-mono text-[9px] text-[#7DD3FC] bg-[rgba(20,125,204,0.1)] border border-[rgba(20,125,204,0.15)] px-2.5 py-1 rounded-md uppercase tracking-wider">{a}</span>
                     ))}
                   </div>
-                </button>
-              </FadeUp>
+                </motion.button>
+              </CreativeReveal>
             ))}
           </div>
         </div>
@@ -94,10 +98,13 @@ export default function DomainsPage() {
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18, clipPath: "inset(0 100% 0 0)" }}
+              animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0 0)" }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12, clipPath: "inset(0 0 0 100%)" }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : motionDurations.page,
+                ease: motionEase,
+              }}
               className="glass-card rounded-3xl p-6 sm:p-10 md:p-14"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">

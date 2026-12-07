@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { projects as fallbackProjects } from "@/data/projects";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { usePublicContent } from "@/components/hooks/usePublicContent";
 import { mapPublicProject } from "@/lib/public-content";
 
@@ -59,7 +59,7 @@ export default function ProjectsSection() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {featured.map((p, i) => (
-              <FadeUp key={p.id} delay={i * 0.1}>
+              <CreativeReveal key={p.id} variant="image" delay={Math.min(i * 0.06, 0.12)}>
                 <article className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 h-full">
                   {p.image && (
                     <div className="relative aspect-video bg-[#13243A] overflow-hidden">
@@ -87,7 +87,7 @@ export default function ProjectsSection() {
                     )}
                   </div>
                 </article>
-              </FadeUp>
+              </CreativeReveal>
             ))}
           </div>
         )}

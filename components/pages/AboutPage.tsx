@@ -1,12 +1,30 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { chapterInfo } from "@/data/chapter";
 import { domains } from "@/data/domains";
 import { teamDirectoryMembers } from "@/data/team";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
+import { motionDurations, motionEase } from "@/components/ui/motionTokens";
 
 export default function AboutPage() {
+  const [activePurpose, setActivePurpose] = useState(0);
+  const prefersReducedMotion = useReducedMotion() === true;
+  const purposeStatements = [
+    {
+      label: "Our Mission",
+      heading: "Make learning active.",
+      text: chapterInfo.mission,
+    },
+    {
+      label: "Our Vision",
+      heading: "Make ideas matter.",
+      text: chapterInfo.vision,
+    },
+  ];
+
   return (
     <div className="bg-[#080B12] text-[#F8F7FF] min-h-screen">
       {/* Hero */}
@@ -15,11 +33,11 @@ export default function AboutPage() {
           <FadeUp>
             <p className="font-mono text-[10px] text-[#147DCC] uppercase tracking-[0.5em] mb-6">VISTAS ACM / About</p>
           </FadeUp>
-          <FadeUp delay={0.1}>
+          <CreativeReveal variant="editorial" delay={0.04}>
             <h1 className="font-display font-black text-[clamp(3rem,9vw,7rem)] leading-[0.9] tracking-tight text-white mb-6">
               Curiosity<br /><span className="gradient-neon">makes.</span>
             </h1>
-          </FadeUp>
+          </CreativeReveal>
           <FadeUp delay={0.2}>
             <p className="font-body text-xl text-[#D5DEEA] max-w-2xl leading-relaxed">
               A student community where computing is explored through shared learning, ambitious ideas, and hands-on making.
@@ -67,32 +85,70 @@ export default function AboutPage() {
                   { n: "02", title: "Make", desc: "Turn a thought into a prototype, a project, or a shared experience." },
                   { n: "03", title: "Share", desc: "Exchange what you know and make the community stronger for the next person." },
                 ].map((item, i) => (
-                  <FadeUp key={item.n} delay={0.2 + i * 0.1}>
-                    <div className="glass-card rounded-xl p-5 flex gap-4">
+                    <CreativeReveal key={item.n} variant={i === 1 ? "image" : "panel"} delay={0.06 * i}>
+                      <motion.div
+                        whileHover={prefersReducedMotion ? undefined : { x: 4 }}
+                        transition={{ duration: motionDurations.fast, ease: motionEase }}
+                        className="glass-card rounded-xl p-5 flex gap-4"
+                      >
                       <span className="font-mono text-[#147DCC] font-bold text-sm">{item.n}</span>
                       <div>
                         <h3 className="font-heading font-semibold text-white mb-1">{item.title}</h3>
                         <p className="font-body text-sm text-[#D5DEEA] leading-relaxed">{item.desc}</p>
                       </div>
-                    </div>
-                  </FadeUp>
+                      </motion.div>
+                    </CreativeReveal>
                 ))}
               </div>
             </div>
 
             <div className="flex flex-col gap-6">
-              {[
-                { n: "01", label: "Our Mission", heading: "Make learning active.", text: chapterInfo.mission },
-                { n: "02", label: "Our Vision", heading: "Make ideas matter.", text: chapterInfo.vision },
-              ].map((item, i) => (
-                <FadeUp key={item.n} delay={i * 0.15}>
-                  <div className="glass-card rounded-2xl p-7">
-                    <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest block mb-3">{item.n} / {item.label}</span>
-                    <h3 className="font-heading font-semibold text-white text-xl mb-3">{item.heading}</h3>
-                    <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">{item.text}</p>
+                <CreativeReveal variant="archive">
+                  <div
+                    role="group"
+                    aria-label="Chapter purpose"
+                    className="mb-3 flex gap-2"
+                  >
+                    {purposeStatements.map((item, index) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        aria-pressed={activePurpose === index}
+                        onClick={() => setActivePurpose(index)}
+                        className={`min-h-11 rounded-lg border px-4 font-mono text-[9px] uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] ${
+                          activePurpose === index
+                            ? "border-[#147DCC]/60 bg-[#147DCC]/10 text-[#7DD3FC]"
+                            : "border-white/10 text-[#D5DEEA] hover:border-[#28B8FF]/40"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
                   </div>
-                </FadeUp>
-              ))}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activePurpose}
+                      initial={prefersReducedMotion ? false : { opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, x: -10 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : motionDurations.tab,
+                        ease: motionEase,
+                      }}
+                      className="glass-card rounded-2xl p-7"
+                    >
+                      <span className="font-mono text-[9px] text-[#147DCC] uppercase tracking-widest block mb-3">
+                        0{activePurpose + 1} / {purposeStatements[activePurpose].label}
+                      </span>
+                      <h3 className="font-heading font-semibold text-white text-xl mb-3">
+                        {purposeStatements[activePurpose].heading}
+                      </h3>
+                      <p className="font-body text-[#D5DEEA] text-sm leading-relaxed">
+                        {purposeStatements[activePurpose].text}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </CreativeReveal>
 
               <div className="grid grid-cols-2 gap-3">
                 {chapterInfo.pillars.map((p, i) => (

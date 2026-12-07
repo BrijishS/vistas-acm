@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { events as fallbackEvents } from "@/data/events";
-import { FadeUp } from "@/components/ui/Animated";
+import { CreativeReveal, FadeUp } from "@/components/ui/Animated";
 import { usePublicContent } from "@/components/hooks/usePublicContent";
 import { mapPublicEvent } from "@/lib/public-content";
 
@@ -64,8 +64,8 @@ export default function EventsSection() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {featured.map((event, i) => (
-              <FadeUp key={event.id} delay={i * 0.1}>
-                <article className="glass-card rounded-2xl overflow-hidden group h-full">
+              <CreativeReveal key={event.id} variant="image" delay={Math.min(i * 0.06, 0.12)}>
+                <article className="glass-card rounded-2xl overflow-hidden group h-full transition-transform duration-300 hover:-translate-y-1">
                   {event.poster && (
                     <div className="aspect-video bg-[#13243A] relative overflow-hidden">
                       <Image
@@ -93,7 +93,7 @@ export default function EventsSection() {
                     )}
                   </div>
                 </article>
-              </FadeUp>
+              </CreativeReveal>
             ))}
           </div>
         )}
